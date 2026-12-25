@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SMT 마인드맵 - Conventional Package Process Guide Book</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%232563c9'/%3e%3cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M16 11C13.5 9 10.5 8.6 7.5 9v13.5c3-.4 6 0 8.5 2 2.5-2 5.5-2.4 8.5-2V9c-3-.4-6 0-8.5 2v13.5'/%3e%3c/svg%3e">
+<style>
+body{font-family:sans-serif;padding:24px}
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 236, c: 1024, h: 'cb5a8966' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__pgbGo']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__pgbGo'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<p><a href="../common/mindmap.html?p=smt#mindmap">SMT 마인드맵 열기</a></p>
+<script data-main>
+var q = location.search.slice(1).split('&').filter(function (x) { return x && !/^p=/.test(x); });
+location.replace('../common/mindmap.html?' + ['p=smt'].concat(q).join('&') + (location.hash || '#mindmap'));
+window.__pgbGo = Date.now();
+
+</script>
+</body>
+</html>

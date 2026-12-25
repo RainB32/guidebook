@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "process": "PKG",
+ "note": "패키징 전반 과정과 깊이 보기가 참고한 교과서 · 원 논문 · 규격 · 로드맵 · 보도 (2026-12-23 정리). 주소는 앞머리 없이.",
+ "refs": [
+  {
+   "rid": "PKG-T1",
+   "area": "교과서",
+   "title": "Fundamentals of Microsystems Packaging",
+   "by": "R. R. Tummala (ed.)",
+   "year": "2001",
+   "type": "교과서",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-T2",
+   "area": "교과서",
+   "title": "Semiconductor Advanced Packaging",
+   "by": "J. H. Lau",
+   "year": "2021",
+   "type": "교과서",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-T3",
+   "area": "교과서",
+   "title": "Grinding Technology: Theory and Applications of Machining with Abrasives (2nd ed.)",
+   "by": "S. Malkin, C. Guo",
+   "year": "2008",
+   "type": "교과서",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-R1",
+   "area": "로드맵",
+   "title": "Heterogeneous Integration Roadmap (HIR)",
+   "by": "IEEE Electronics Packaging Society",
+   "year": "2019~",
+   "type": "로드맵",
+   "grade": "A",
+   "url": "eps.ieee.org/technology/heterogeneous-integration-roadmap.html"
+  },
+  {
+   "rid": "PKG-R2",
+   "area": "로드맵",
+   "title": "Next Generation Advanced Substrate Technologies for Heterogeneous Integration",
+   "by": "IEEE EPS",
+   "year": "2026",
+   "type": "기술 기사",
+   "grade": "B",
+   "url": "eps.ieee.org/wp-content/uploads/2026/08/Next-Generation-Advanced-Substrate-Technologies-for-Heterogeneous-Integration-Article-July26-Substrates-ET.pdf"
+  },
+  {
+   "rid": "PKG-S1",
+   "area": "규격",
+   "title": "J-STD-020: Moisture/Reflow Sensitivity Classification for Nonhermetic SMDs",
+   "by": "IPC/JEDEC",
+   "year": "현행판",
+   "type": "규격",
+   "grade": "A",
+   "url": "www.jedec.org"
+  },
+  {
+   "rid": "PKG-S2",
+   "area": "규격",
+   "title": "JESD22-A104: Temperature Cycling",
+   "by": "JEDEC",
+   "year": "현행판",
+   "type": "규격",
+   "grade": "A",
+   "url": "www.jedec.org"
+  },
+  {
+   "rid": "PKG-P1",
+   "area": "원 논문",
+   "title": "Analysis of bi-metal thermostats",
+   "by": "S. Timoshenko",
+   "year": "1925",
+   "type": "논문 (J. Opt. Soc. Am.)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-P2",
+   "area": "원 논문",
+   "title": "Reliability of controlled collapse interconnections",
+   "by": "K. C. Norris, A. H. Landzberg",
+   "year": "1969",
+   "type": "논문 (IBM J. Res. Dev.)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-P3",
+   "area": "원 논문",
+   "title": "Comprehensive model for humidity testing correlation",
+   "by": "D. S. Peck",
+   "year": "1986",
+   "type": "학회 (IRPS)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-P4",
+   "area": "원 논문",
+   "title": "Simple technique for measurements of pulsed Gaussian-beam spot sizes",
+   "by": "J. M. Liu",
+   "year": "1982",
+   "type": "논문 (Optics Letters)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-P5",
+   "area": "원 논문",
+   "title": "A mechanism for non-Newtonian flow in suspensions of rigid spheres",
+   "by": "I. M. Krieger, T. J. Dougherty",
+   "year": "1959",
+   "type": "논문 (Trans. Soc. Rheol.)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-P6",
+   "area": "원 논문",
+   "title": "Ductile-regime grinding: a new technology for machining brittle materials",
+   "by": "T. G. Bifano, T. A. Dow, R. O. Scattergood",
+   "year": "1991",
+   "type": "논문 (J. Eng. Ind.)",
+   "grade": "A",
+   "url": ""
+  },
+  {
+   "rid": "PKG-N1",
+   "area": "보도",
+   "title": "The current state of Hybrid Bonding in 2026",
+   "by": "Tom's Hardware",
+   "year": "2026",
+   "type": "보도",
+   "grade": "C",
+   "url": "www.tomshardware.com/tech-industry/semiconductors/hybrid-bonding-roadmap-examined"
+  },
+  {
+   "rid": "PKG-N2",
+   "area": "보도",
+   "title": "2026 Advanced Packaging Outlook Report",
+   "by": "TechInsights",
+   "year": "2026",
+   "type": "시장 보고서 소개",
+   "grade": "C",
+   "url": "www.techinsights.com/outlook-reports-2026/advanced-packaging-outlook-report"
+  }
+ ]
+}

@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Unit Converter - Tool Kit</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%23d9730d'/%3e%3cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M8 24V16M16 24V8M24 24V13'/%3e%3c/svg%3e">
+<meta name="color-scheme" content="light dark">
+<style>
+
+:root{--bg:#f6f7f9;--surface:#fff;--surface2:#f1f3f6;--ink:#20252c;--muted:#69727e;--line:#dfe3e8;--accent:#2457a6;--accent-ink:#fff;--soft:#edf2fa;--danger:#b3261e;--top:#fff}
+:root[data-theme="dark"]{--bg:#14181d;--surface:#1c2128;--surface2:#252c35;--ink:#e6e9ee;--muted:#a3adb9;--line:#303740;--accent:#8aafe8;--accent-ink:#101722;--soft:#263449;--danger:#ffaaa5;--top:#1c2128}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.top[hidden]{display:none}
+.top{height:54px;border-bottom:1px solid var(--line);background:var(--top);display:flex;align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 820px)/2));position:sticky;top:0;z-index:5}
+.back{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--ink)}
+.brand{font-weight:700;font-size:14px}
+.spacer{flex:1}
+.theme{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:6px 10px}
+.wrap{max-width:820px;margin:0 auto;padding:22px 18px 32px}
+.heading{display:flex;align-items:baseline;gap:10px;margin:2px 0 16px}
+.heading h1{font-size:22px;letter-spacing:-.035em;margin:0}
+.id{font-size:11px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}
+.category-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.category-row label{font-size:12px;color:var(--muted);white-space:nowrap}
+.select,.value-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);padding:10px 11px;outline:none}
+.select:focus,.value-input:focus{border-color:var(--accent)}
+.category-select{max-width:260px}
+.converter-grid{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:12px}
+.field{min-width:0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.value-input{font-size:21px;text-align:right;height:54px;font-weight:600}
+.unit-select{margin-top:8px}
+.swap{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--ink);font-size:19px}
+.swap:hover{border-color:var(--accent);color:var(--accent)}
+.result-box{height:54px;display:flex;align-items:center;justify-content:flex-end;border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:8px 11px;font-size:21px;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.result-box.empty{font-size:14px;font-weight:400;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:8px;margin-top:13px}
+.spacer2{flex:1}
+.small-btn{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:7px 10px;font-size:12px}
+.status{font-size:11px;color:var(--muted);min-height:16px}
+.note{margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:11px;line-height:1.6;color:var(--muted);min-height:18px}
+.foot{margin-top:14px;color:var(--muted);font-size:10px}
+
+@media(max-width:600px){.wrap{padding:16px 12px 26px}.top{padding:0 12px}.panel{padding:12px}.converter-grid{grid-template-columns:minmax(0,1fr);gap:9px}.swap{justify-self:center;transform:rotate(90deg);width:34px;height:34px}.category-select{max-width:none}}
+
+/* v1.5.0 shared user-facing navigation */
+.id{display:none!important}
+.tool-nav{height:34px;max-width:158px;min-width:116px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px}
+.tool-nav:focus{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:560px){.top .brand{display:none}.tool-nav{max-width:132px;min-width:110px;font-size:11px;padding:5px 6px}.top{gap:7px}}
+
+/* v1.14.0 Design System: shared surfaces, controls, focus and theme-aware scrollbars */
+:root{--scroll-track:var(--surface2,#eef1f5);--scroll-thumb:#c6ced9;--scroll-thumb-hover:#aab5c4;--surface-shadow:0 1px 3px rgba(24,36,52,.055)}
+:root[data-theme="dark"]{--scroll-track:var(--surface2,#20262e);--scroll-thumb:#465261;--scroll-thumb-hover:#5b6879;--surface-shadow:0 1px 3px rgba(0,0,0,.18)}
+*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:var(--scroll-track);border-radius:9px}
+*::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid var(--scroll-track);border-radius:9px}
+*::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+button,.btn,.file-label,.tab,.source-tab,.theme,.settings-btn{transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .14s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:not(.primary):not(.danger):hover:not(:disabled){background:var(--soft,var(--surface2,#f1f3f6));border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.045)}
+.field,select,textarea{color-scheme:light}
+:root[data-theme="dark"] .field,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{color-scheme:dark}
+.top{backdrop-filter:saturate(1.05)}
+
+
+/* v1.16.0 shared application chrome */
+.top{position:relative}.top-right-tools{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto}.capture-screen-btn{font-size:10px;padding:3px 8px;line-height:1.25;min-height:22px}.tool-nav{max-width:190px}.heading h1{display:flex;align-items:center;gap:8px}.title-icon{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.top-right-tools{gap:2px}.capture-screen-btn{font-size:9px;padding:2px 6px}.tool-nav{max-width:135px}}
+/* Theme is controlled centrally from the Toolkit hub. */ #themeToggle{display:none!important}
+
+
+
+/* v1.18.0 shared frame alignment — common chrome, flexible module interiors */
+.et-global-top{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:54px!important;
+  min-height:54px!important;
+  padding:0 max(16px,calc((100vw - 1600px)/2 + 16px))!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+  position:sticky!important;top:0!important;z-index:100!important;
+  background:var(--top)!important;border-bottom:1px solid var(--line)!important;
+}
+.et-global-top .brand-home{display:inline-flex!important;align-items:center;flex:none;color:var(--ink);font-weight:750;font-size:15px;text-decoration:none;white-space:nowrap;letter-spacing:-.02em}
+.et-global-top .brand-home:hover{color:var(--accent)}
+.et-global-top .tool-nav{display:block!important;box-sizing:border-box!important;flex:0 1 230px!important;width:230px!important;height:34px!important;min-width:150px!important;max-width:260px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:5px 9px!important;background:var(--surface)!important;color:var(--ink)!important;font:inherit!important;font-size:12px!important}
+.et-global-top .top-spacer{flex:1 1 auto}
+.et-global-top .capture-screen-btn{display:inline-flex!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:none!important;min-width:82px!important;height:34px!important;min-height:34px!important;padding:6px 10px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--surface)!important;color:var(--ink)!important;font:inherit!important;font-size:12px!important;line-height:1!important}
+.et-global-top .capture-screen-btn:hover{border-color:var(--accent)!important;background:var(--soft)!important}
+.et-global-top .capture-screen-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.et-global-top #themeToggle{display:none!important}
+/* Shared outer frame. Module-specific grids and card proportions remain untouched. */
+main.wrap{box-sizing:border-box;width:100%;max-width:1600px!important;margin:0 auto!important;padding-left:clamp(14px,2vw,24px)!important;padding-right:clamp(14px,2vw,24px)!important}
+@media(max-width:620px){.et-global-top{gap:7px!important;padding:0 9px!important}.et-global-top .brand-home{font-size:12px}.et-global-top .tool-nav{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;font-size:11px!important}.et-global-top .capture-screen-btn{min-width:38px!important;width:38px!important;padding:6px!important}.et-global-top .capture-screen-btn span{display:none!important}main.wrap{padding-left:12px!important;padding-right:12px!important}}
+
+
+/* 단위 접두어 개념표 (BK 2026-12-22) */
+.prefix-panel{margin-top:14px}.prefix-panel h2{font-size:15px;margin:0 0 4px}.prefix-panel p.sub{margin:0 0 10px;color:var(--muted);font-size:12px}
+.prefix-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:900px){.prefix-wrap{grid-template-columns:1fr}}
+.prefix-tbl{width:100%;border-collapse:collapse;font-size:13px}.prefix-tbl th,.prefix-tbl td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.prefix-tbl th{font-size:11.5px;color:var(--muted);font-weight:650}.prefix-tbl td.sym{font-weight:750;font-size:14px;white-space:nowrap}.prefix-tbl td.pw{white-space:nowrap;font-variant-numeric:tabular-nums}
+.prefix-tbl tr.base td{background:var(--soft)}.prefix-tips{margin:10px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6}.prefix-tips b{font-weight:700}
+
+/* Tool Kit 1단 머리글 (세 앱 공통 규칙 spec/62 1장): [C.PKG 로고 + 앱 이름] · 기능 단추 · (오른쪽) 붉은 보안 문구 */
+.tk-logo { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .5px; line-height: 1.2;
+  color: #ffffff; background: #2563eb; border-radius: 7px; padding: 4px 8px; margin-right: 9px; }
+:root[data-theme="dark"] .tk-logo { color: #04121c; background: #3fd6ff; }
+.tk-app { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+.tk-brand, .brand-home { display: inline-flex !important; align-items: center; text-decoration: none; }
+.tk-link { display: inline-flex; align-items: center; min-height: 34px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px;
+  font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ink); background: var(--surface, transparent);
+  text-decoration: none; white-space: nowrap; }
+/* 앱 이동 단추 = 옅은 파랑, 기능 단추와 구분 (BK 2026-12-24) */
+.tk-link[data-tk-app] { background: #e8f0fd; border-color: #b9cff5; color: #1d4a94; }
+:root[data-theme="dark"] .tk-link[data-tk-app] { background: #16304f; border-color: #2c5486; color: #a9ceff; }
+.tk-digs { display: inline-flex; gap: 12px; margin-left: auto; }
+.pgb-dig { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.pgb-dig select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.tk-link:hover { border-color: var(--accent); }
+.tk-link[hidden], .tk-mark[hidden] { display: none !important; }
+/* hidden 속성은 늘 숨김 (BK 2026-12-23: Pouch Time 그림 아래 "파일을 찾을 수 없습니다"가 display:flex 때문에 같이 보였음) */
+[hidden] { display: none !important; }
+.tk-mark { color: #d32f2f; font-weight: 700; font-size: 13px; white-space: nowrap; margin-left: 6px; }
+:root[data-theme="dark"] .tk-mark { color: #ff7b72; }
+.et-global-top { gap: 8px; }
+@media (max-width: 760px) { .tk-link { display: none; } .tk-app { font-size: 15px; } }
+/* 첫 화면 설정 › 추가 칸 */
+.tk-sec { margin: 18px 0 6px; font-size: 15px; }
+.tk-grid { display: grid; grid-template-columns: 160px 1fr; gap: 6px 10px; align-items: center; max-width: 720px; }
+.tk-grid input, .tk-grid select, .tk-fb textarea, .tk-fb input, .tk-fb select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+.tk-fb { display: grid; gap: 6px; max-width: 720px; margin-top: 8px; }
+.tk-tbl { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+.tk-tbl th, .tk-tbl td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+.tk-small { color: var(--muted); font-size: 12.5px; }
+.tk-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+/* v1.21.0 설정 화면 (BK 2026-12-22): 도구 목록을 가리지 않게 따로 한 화면(#/settings), 왼쪽 = 도구 순서 · 켜기, 오른쪽 = 테마 · 개선 요청 · 관리자 모드 */
+.settings-panel { margin: 18px 0 14px !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+.tk-sethead { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.tk-sethead h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.tk-sethead .btn { text-decoration: none; }
+.tk-setgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 980px) { .tk-setgrid { grid-template-columns: minmax(0, 1fr); } }
+.tk-col { display: grid; gap: 14px; }
+.tk-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 16px; }
+.tk-card .tk-sec { margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.tk-card .tk-sec .muted { margin-left: auto; font-weight: 400; }
+.tk-card > .tk-small { margin: 0 0 8px; }
+.tk-sub { margin: 14px 0 4px; font-size: 13.5px; }
+.tk-card .setting-row { padding: 5px 0; }
+.tk-card .settings-actions { margin-top: 8px; }
+.tk-about { margin: 2px 4px 0; }
+#tkPin { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); max-width: 150px; }
+.app-state:empty { display: none; }
+#appGrid[hidden], .intro[hidden] { display: none !important; }
+.app { min-height: 0 !important; }
+/* v1.22.0 도구 카드 (BK 2026-12-22): 번호 대신 아이콘 · 색, Main 카드와 같은 모양 (아이콘 칸 · 이름 · 한 줄) */
+:root { --tk-data: #2563eb; --tk-image: #7c3aed; --tk-calc: #0f9d8a; --tk-life: #c2410c; }
+:root[data-theme="dark"] { --tk-data: #5b9bff; --tk-image: #b18cff; --tk-calc: #34d1b6; --tk-life: #ff9b5e; }
+.tk-g-data { --cc: var(--tk-data); } .tk-g-image { --cc: var(--tk-image); } .tk-g-calc { --cc: var(--tk-calc); } .tk-g-life { --cc: var(--tk-life); }
+#appGrid .app { flex-direction: row !important; align-items: center !important; gap: 14px !important; padding: 16px 18px !important; border-radius: 14px !important; }
+#appGrid .app:hover { border-color: var(--cc) !important; }
+.tk-ico { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--cc); background: color-mix(in srgb, var(--cc) 12%, transparent); }
+.tk-ico svg { width: 26px; height: 26px; }
+.tk-ico.sm { width: 26px; height: 26px; border-radius: 7px; } .tk-ico.sm svg { width: 16px; height: 16px; }
+.tk-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#appGrid .app-name { font-size: 15px; }
+.tk-rowt { display: flex; align-items: center; gap: 10px; }
+
+.tk-org{font-size:12px;color:var(--muted);margin-left:2px;white-space:nowrap}
+#tkAbout p{margin:4px 0}
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 60412, c: 1024, h: 'd18521b8d7d34c8505595f58bdfcfae40bcf3ec8aaa5a095076342faacdcc64e7b706ad4fe83c9ccb8e7aaf4694946e6787ae565f72e9dbcc7326fe54e26d8c92179f9603139fa07570ef372d771750c8efdea3ae1b04d33f32f955483c742824c3db94a278f3e2d0ed115fbcdc6319b9202c53b6aa0d0cc3ee5be6a32616484' +
+    '90059bf9c11cc0020b8970879c6e8b42228273b429a71c9a8d4c90bcc75bbb4421a3157acebd04a999952dc179fe653c8afcce6812ff2c2ae5c20fe905a3a443eb98e330bfce8d8efa1831af2fa6fce99ae6ca0d1d746fdd87b9cd519eac87d4140c51ecc7950271dfb45b02' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__tkReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__tkReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<header class="top et-global-top" id="appTop">
+  <a class="brand-home" id="backBtn" href="../index.html" title="Tool Kit 첫 화면"><span class="tk-logo">C.PKG</span><span class="tk-app">Tool Kit</span></a>
+  <select class="tool-nav" id="toolNavigator" aria-label="도구 이동" title="다른 도구로 이동"><option value="" selected>도구 선택…</option></select>
+  <span class="top-spacer"></span>
+  <a class="tk-link" data-tk-app="main" title="Main 열기">Main</a>
+  <a class="tk-link" data-tk-app="guide" title="Guide Book 열기">Guide Book</a>
+  <a class="tk-link" data-tk-app="tour" title="Line Tour 열기">Line Tour</a>
+  <button class="btn capture-screen-btn" id="captureScreenBtn" type="button" title="현재 앱 화면을 PNG로 저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>캡처</span></button>
+  <span class="tk-mark" id="tkMark"></span>
+  <button type="button" id="themeToggle" hidden aria-hidden="true" tabindex="-1">테마</button>
+</header>
+<main class="wrap">
+  <div class="heading"><h1><svg class="title-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-4 3 2 4-5M7 18h10"/></svg>단위 환산</h1><span class="id">ET-02</span></div>
+  <section class="panel" aria-label="단위 환산">
+    <div class="category-row">
+      <label for="category">분류</label>
+      <select class="select category-select" id="category"></select>
+    </div>
+    <div class="converter-grid">
+      <div class="field">
+        <label for="inputValue">변환 전</label>
+        <input class="value-input" id="inputValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1" aria-label="변환할 값">
+        <select class="select unit-select" id="fromUnit" aria-label="변환 전 단위"></select>
+      </div>
+      <button class="swap" id="swapBtn" type="button" aria-label="단위 바꾸기" title="단위 바꾸기">⇄</button>
+      <div class="field">
+        <label for="resultValue">변환 후</label>
+        <div class="result-box" id="resultValue" aria-live="polite">1000</div>
+        <select class="select unit-select" id="toUnit" aria-label="변환 후 단위"></select>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="status" id="status" aria-live="polite">값을 입력하면 자동으로 변환됩니다.</div>
+      <div class="spacer2"></div>
+      <button class="small-btn" id="copyBtn" type="button">결과 복사</button>
+    </div>
+
+  </section>
+  <section class="panel prefix-panel" id="prefixPanel" aria-label="단위 접두어">
+    <h2>단위 접두어 개념 (SI prefix)</h2>
+    <div class="prefix-wrap"><table class="prefix-tbl"><caption style="text-align:left;font-weight:700;padding:0 0 6px">큰 쪽 (k · M · G · T …)</caption><tr><th>기호</th><th>이름</th><th>배수</th><th>숫자</th><th>공정에서 보는 예</th></tr><tr><td class="sym">E</td><td>exa (엑사)</td><td class="pw">10<sup>18</sup></td><td class="pw">1 000 000 000 000 000 000</td><td></td></tr><tr><td class="sym">P</td><td>peta (페타)</td><td class="pw">10<sup>15</sup></td><td class="pw">1 000 000 000 000 000</td><td></td></tr><tr><td class="sym">T</td><td>tera (테라)</td><td class="pw">10<sup>12</sup></td>
+<td class="pw">1 000 000 000 000</td><td>TB 저장 용량, THz</td></tr><tr><td class="sym">G</td><td>giga (기가)</td><td class="pw">10<sup>9</sup></td><td class="pw">1 000 000 000</td><td>GPa 탄성률, GHz</td></tr><tr><td class="sym">M</td><td>mega (메가)</td><td class="pw">10<sup>6</sup></td><td class="pw">1 000 000</td><td>MPa 강도 · 응력</td></tr><tr><td class="sym">k</td><td>kilo (킬로)</td><td class="pw">10<sup>3</sup></td><td class="pw">1 000</td><td>kgf, kHz, kV (소문자 k)</td></tr><tr><td class="sym">h</td><td>hecto (헥토)</td><td class="pw">10<sup>2</sup></td><td class="pw">100</td><td>hPa 기압</td></tr><tr>
+<td class="sym">da</td><td>deca (데카)</td><td class="pw">10<sup>1</sup></td><td class="pw">10</td><td></td></tr><tr class="base"><td class="sym">—</td><td>기본 단위</td><td class="pw">10<sup>0</sup></td><td class="pw">1</td><td>m, g, Pa, Hz, s</td></tr></table><table class="prefix-tbl"><caption style="text-align:left;font-weight:700;padding:0 0 6px">작은 쪽 (m · µ · n · p …)</caption><tr><th>기호</th><th>이름</th><th>배수</th><th>숫자</th><th>공정에서 보는 예</th></tr><tr><td class="sym">d</td><td>deci (데시)</td><td class="pw">10<sup>-1</sup></td><td class="pw">0.1</td><td>dL</td></tr><tr><td class="sym">c</td>
+<td>centi (센티)</td><td class="pw">10<sup>-2</sup></td><td class="pw">0.01</td><td>cm, cP 점도</td></tr><tr><td class="sym">m</td><td>milli (밀리)</td><td class="pw">10<sup>-3</sup></td><td class="pw">0.001</td><td>mm, mg, mbar, mA</td></tr><tr><td class="sym">µ</td><td>micro (마이크로)</td><td class="pw">10<sup>-6</sup></td><td class="pw">0.000 001</td><td>µm Ball 직경 · Warpage, µs</td></tr><tr><td class="sym">n</td><td>nano (나노)</td><td class="pw">10<sup>-9</sup></td><td class="pw">0.000 000 001</td><td>nm 도금 · IMC 두께, ns</td></tr><tr><td class="sym">p</td><td>pico (피코)</td>
+<td class="pw">10<sup>-12</sup></td><td class="pw">0.000 000 000 001</td><td>pF, ps</td></tr><tr><td class="sym">f</td><td>femto (펨토)</td><td class="pw">10<sup>-15</sup></td><td class="pw">0.000 000 000 000 001</td><td>fF, fs 레이저</td></tr><tr><td class="sym">a</td><td>atto (아토)</td><td class="pw">10<sup>-18</sup></td><td class="pw">0.000 000 000 000 000 001</td><td></td></tr><tr class="base"><td class="sym">—</td><td>기본 단위</td><td class="pw">10<sup>0</sup></td><td class="pw">1</td><td>m, g, Pa, Hz, s</td></tr></table></div>
+    <ul class="prefix-tips">
+      <li><b>m · µ · n · p 한 단계 = 1000 배</b>: 1 mm = 1 000 µm, 1 µm = 1 000 nm, 1 nm = 1 000 pm. 1 m = 10<sup>6</sup> µm = 10<sup>9</sup> nm.</li>
+      <li><b>대소문자가 다르면 다른 뜻</b>: m(밀리, 10<sup>-3</sup>) ≠ M(메가, 10<sup>6</sup>). k 는 소문자가 SI 이고, 대문자 K 는 켈빈(온도)입니다.</li>
+      <li><b>µ 쓰는 법</b>: µm = ㎛ = um(키보드로 칠 때). 엑셀 · CSV 에서는 um 으로 적으면 글자가 깨지지 않습니다.</li>
+      <li><b>ppm · ppb</b>: 접두어가 아니라 비율입니다. 1 ppm = 10<sup>-6</sup> (1 % = 10 000 ppm), 1 ppb = 10<sup>-9</sup>. CTE 의 ppm/°C = 10<sup>-6</sup>/°C.</li>
+      <li><b>mil · inch</b>: SI 가 아닙니다. 1 mil = 0.001 inch = 25.4 µm, 1 inch = 25.4 mm.</li>
+      <li><b>저장 용량</b>: 1 kB = 1 000 B(SI), 1 KiB = 1 024 B(2<sup>10</sup>). 윈도우 탐색기의 KB · MB 는 1 024 배로 셉니다.</li>
+    </ul>
+  </section>
+</main>
+<script data-main>
+window.TK = {"ver":"1.27.0","built":"2026-12-25 05:37 KST","apps":{"main":"../Main/","guide":"../GuideBook/","tour":"../LineTour/"},"tools":[{"id":"ET-06","en":"Statistical Analysis","file":"et-06-statistical-analysis.html"},{"id":"ET-07","en":"Data Comparison","file":"et-07-data-comparison.html"},{"id"
+:"ET-11","en":"Dummy Data Generator","file":"et-11-dummy-data-generator.html"},{"id":"ET-05","en":"Excel Data Processor","file":"et-05-excel-data-processor.html"},{"id":"ET-09","en":"Image Metrology","file":"et-09-image-metrology.html"},{"id":"ET-01","en":"Engineering Calculator","file":"et-01-engineering-calculator.html"
+},{"id":"ET-02","en":"Unit Converter","file":"et-02-unit-converter.html"},{"id":"ET-03","en":"Physical Constants","file":"et-03-physical-constants.html"},{"id":"ET-14","en":"Pouch Time","file":"et-14-pouch-time.html"},{"id":"ET-12","en":"Ladder Game","file":"et-12-ladder-game.html"}],"page":"tool","id"
+:"ET-02"};
+// \uc571 \uc8fc\uc18c \ube14\ub85d (BK 2026-12-22): \uc138 \uc571(Main \u00b7 Line Tour \u00b7 Tool Kit) \uacf5\ud1b5.
+// index.html \uc704\ucabd <script type="text/plain" id="APP_LINKS"> \uc548\uc5d0 "\uc774\ub984 = \uc8fc\uc18c" \ub97c \ud55c \uc904\uc529 \uc801\ub294\ub2e4.
+// \uba54\ubaa8\uc7a5\uc5d0\uc11c \uace0\uce58\ub2e4 \ub530\uc634\ud45c \u00b7 \uc27c\ud45c \u00b7 \ucf5c\ub860\uc744 \ube7c\uba39\uac70\ub098 \ub354 \ub123\uc5b4\ub3c4 \uc77d\ud788\uac8c \ub108\uadf8\ub7fd\uac8c \uc77d\ub294\ub2e4 (\uc608\uc804 JSON \ubaa8\uc591\ub3c4 \uc77d\uc74c).
+// \uccab \ud654\uba74(index.html)\uc774 \uc77d\uc740 \uc8fc\uc18c\ub294 \uc774 PC \uc5d0 \ub0a8\uaca8 \ub450\uace0, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+(function () {
+  // ---- \ub124 \uc571 \uacf5\uc6a9 \uc124\uc815 (BK 2026-12-23): \ub124 \ud3f4\ub354 \uc606 Settings/settings.html ----
+  // \uccab \ud654\uba74(APP_BRAND \ube14\ub85d\uc774 \uc788\ub294 \ud654\uba74)\uc774 \uadf8 \ud654\uba74\uc744 \uc228\uc740 \ucc3d(iframe)\uc73c\ub85c \uc5f0\ub2e4. \uadf8 \ud654\uba74\uc774 \uac19\uc740 \ud3f4\ub354\uc758 settings.json \u00b7 Work_link.csv \u00b7 eqp_*.csv \u2026 \ub97c \uc77d\uc5b4 \uae00\uc790\ub97c \ub118\uaca8 \uc8fc\uba74 \uc774 PC \uc5d0 \ub0a8\uae34\ub2e4.
+  // \ubc1b\uc740 \uae00\uc790\uac00 \uc9c0\ub09c\ubc88\uacfc \ub2e4\ub974\uba74 \ud55c \ubc88\ub9cc \ub2e4\uc2dc \uc5f4\uc5b4 \ubc14\ub85c \ubc18\uc601\ud55c\ub2e4. \uacf5\uc6a9 \uc124\uc815\uc5d0 \uc801\uc740 \uac12\uc774 index.html \uac12\ubcf4\ub2e4 \uc6b0\uc120\uc774\uace0, \ube44\uc6b4 \uce78\uc740 index.html \uac12\uc744 \uc4f4\ub2e4.
+  // \ud30c\uc77c\uc774 \uc5c6\uc73c\uba74 \uc544\ubb34 \uc77c\ub3c4 \uc5c6\ub2e4 (\uc571\ub9c8\ub2e4 index.html \uac12 \uadf8\ub300\ub85c).
+  var SK = 'pgb.shared', SHARED = {};
+  try { SHARED = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { SHARED = {}; }
+  function sharedText(id) { return typeof SHARED[id] === 'string' ? SHARED[id] : ''; }
+  // \uacf5\uc6a9 \uc790\ub8cc \ud30c\uc77c(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u00b7 SOP \u2026)\uc740 DATA_<\ud30c\uc77c \uc774\ub984> \ube14\ub85d (BK 2026-12-23: \ud3f4\ub354\ub97c \uace0\ub974\uc9c0 \uc54a\uc544\ub3c4 \ubaa8\ub450\uc5d0\uac8c \ubcf4\uc774\uac8c)
+  function sharedData(name) { return sharedText('DATA_' + String(name).toUpperCase()); }
+  function sharedSync() {
+    if (window.PGB_NOSYNC || !document.getElementById('APP_BRAND') || window.parent !== window) return;
+    var f = document.createElement('iframe'), got = false, t0 = 0;
+    f.hidden = true; f.title = 'settings'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    function put(o) { // \ub2ec\ub77c\uc84c\uc744 \ub54c\ub9cc \uc800\uc7a5 \u2192 \ub2e4\uc2dc \uc5f4\uae30. \uc800\uc7a5\uc774 \uc548 \ub418\ub294 PC \uc5d0\uc11c\ub294 \ub2e4\uc2dc \uc5f4\uc9c0 \uc54a\ub294\ub2e4 (\ub418\ud480\uc774 \ubc29\uc9c0)
+      var t = JSON.stringify(o);
+      if (t === JSON.stringify(SHARED)) return;
+      try { localStorage.setItem(SK, t); if (localStorage.getItem(SK) === t) location.reload(); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    }
+    function end(o) { if (got) return; got = true; clearTimeout(t0); if (o) put(o); f.remove(); }
+    window.addEventListener('message', function (e) {
+      if (got || e.source !== f.contentWindow || !e.data) return;
+      if (e.data.type === 'pgb-shared-wait') { clearTimeout(t0); t0 = setTimeout(end, 30000); f.dataset.wait = '1'; return; } // \ud30c\uc77c\uc744 \uc77d\ub294 \uc911. \ub05d\ub0b4 \ub2f5\uc774 \uc5c6\uc73c\uba74 \uc9c0\ub09c\ubc88 \uac12 \uadf8\ub300\ub85c
+      if (e.data.type !== 'pgb-shared' || !e.data.blocks) return;
+      var o = {}, k;
+      for (k in e.data.blocks) if (/^[A-Z][A-Z0-9_-]{2,40}$/.test(k) && typeof e.data.blocks[k] === 'string' && e.data.blocks[k].length <= 3000000) o[k] = e.data.blocks[k];
+      (e.data.keep || []).forEach(function (x) { if (typeof SHARED[x] === 'string') o[x] = SHARED[x]; }); // \uc5f0\uacb0\uc774 \ub04a\uaca8 \ubabb \uc77d\uc740 \ud30c\uc77c\uc740 \uc9c0\ub09c\ubc88 \uac12
+      var q = {}; Object.keys(o).sort().forEach(function (x) { q[x] = o[x]; });
+      end(q);
+    });
+    f.addEventListener('load', function () { if (!got && !f.dataset.wait) t0 = setTimeout(function () { end({}); }, 1500); }); // \ud30c\uc77c\uc744 \uce58\uc6e0\uc73c\uba74 \uc608\uc804 \uac12\ub3c4 \ubc84\ub9b0\ub2e4
+    f.src = '../Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); // \uc6f9\uc5d0\uc11c\ub294 \ube0c\ub77c\uc6b0\uc800\uac00 \uc608\uc804 \uae00\uc790\ub97c \uae30\uc5b5\ud574 \ub450\uc9c0 \uc54a\uac8c
+    document.body.appendChild(f);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sharedSync); else sharedSync();
+  function clean(v) {
+    var s = String(v || '').trim();
+    s = s.replace(/[,;]+\s*$/, '').trim();          // \ub05d \uc27c\ud45c
+    s = s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim(); // \uc55e\ub4a4 \ub530\uc634\ud45c (\ud55c\ucabd\ub9cc \uc788\uc5b4\ub3c4)
+    s = s.replace(/\\/g, '/');                          // \uc5ed\uc2ac\ub798\uc2dc \u2192 /
+    if (/^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/|$)/i.test(s) && !/^[a-z]+:\/\//i.test(s)) s = 'https://' + s; // https:// \ube60\uc9d0
+    return s;
+  }
+  function parse(text) {
+    var out = {}, bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (line, n) {
+      var t = line.trim();
+      if (!t || /^[{}\[\]]+,?$/.test(t) || /^(#|\/\/)/.test(t)) return;
+      var m = /^["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*(=|:(?!\/\/))\s*(.*)$/.exec(t);
+      if (!m) { bad.push(n + 1); return; }
+      var v = clean(m[3]);
+      if (v) out[m[1].toLowerCase()] = v; else bad.push(n + 1);
+    });
+    return { links: out, bad: bad };
+  }
+  /** \uc8fc\uc18c + \uadf8 \uc571 \uc548\uc758 \ud654\uba74(hash). \ud3f4\ub354 \uc8fc\uc18c\uba74 index.html \uc744 \ubd99\uc778\ub2e4 */
+  function join(base, hash) {
+    var u = String(base || '');
+    if (!/\.html?(\?|#|$)/i.test(u)) u = u.replace(/\/?$/, '/') + 'index.html';
+    return u + (hash || '');
+  }
+  /** key = \uc800\uc7a5 \ud0a4(\uc608: pgb.linetour.links). \ube14\ub85d\uc774 \uc788\uc73c\uba74 \uc77d\uc5b4\uc11c \uc800\uc7a5, \uc5c6\uc73c\uba74 \uc800\uc7a5\ub41c \uac12. defs = \ube4c\ub4dc \uae30\ubcf8\uac12 */
+  function read(key, defs) {
+    var el = document.getElementById('APP_LINKS'), got = null, res = { links: {}, bad: [], from: 'default' };
+    if (el) {
+      res = parse(el.textContent); res.from = 'file';
+      try { localStorage.setItem(key, JSON.stringify(res.links)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    } else {
+      try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; }
+      if (got && typeof got === 'object') { res.links = got; res.from = 'saved'; }
+    }
+    var all = {};
+    Object.keys(defs || {}).forEach(function (k) { all[k] = defs[k]; });
+    Object.keys(res.links).forEach(function (k) { all[k] = res.links[k]; });
+    res.all = all;
+    return res;
+  }
+  window.PGB_LINKS = { parse: parse, clean: clean, join: join, read: read };
+
+  // ---- \ud45c\uc2dc \ubb38\uad6c \ube14\ub85d APP_BRAND (BK 2026-12-23) ----
+  // index.html \uc704\ucabd <script type="text/plain" id="APP_BRAND"> \uc548\uc5d0 "\uc774\ub984 = \ubb38\uad6c" \ud55c \uc904\uc529 (mark = \ubcf4\uc548 \ubb38\uad6c \u00b7 org = \uc18c\uc18d \u00b7 credit = \uc81c\uc791 \u2026).
+  // \uad00\ub9ac\uc790\uac00 GitHub \uc5d0 \uc62c\ub9ac\uae30 \uc804\uc5d0 \uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce5c\ub2e4. \ud654\uba74 \uc124\uc815\uc5d0\uc11c\ub294 \ubc14\uafb8\uc9c0 \uc54a\ub294\ub2e4.
+  // \uc774 \uac12\uc774 \ud56d\uc0c1 \uc774\uae34\ub2e4: \uc608\uc804\uc5d0 \uc774 PC \uc5d0 \uc800\uc7a5\ub41c \ubb38\uad6c(\uc124\uc815 \u00b7 \uad00\ub9ac\uc790 \uc785\ub825)\ub294 \uc77d\uc9c0 \uc54a\ub294\ub2e4. \ube44\uc6b4 \uce78\uc740 \ud654\uba74\uc5d0 \uc548 \ub098\uc628\ub2e4.
+  // key \ub97c \uc8fc\uba74 \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc744 \uadf8 \ud0a4\uc5d0 \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function text(v) {
+    var s = String(v || '').trim().replace(/[,;]+\s*$/, '').trim();
+    return s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim();
+  }
+  function parseBrand(src, names) {
+    var out = {};
+    names.forEach(function (n) { out[n] = ''; });
+    String(src || '').split(/\r?\n/).forEach(function (line) {
+      var m = /^\s*["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*[=:]\s*(.*)$/.exec(line);
+      if (m && Object.prototype.hasOwnProperty.call(out, m[1].toLowerCase())) out[m[1].toLowerCase()] = text(m[2]);
+    });
+    return out;
+  }
+  // blockId: \uae30\ubcf8 APP_BRAND. \uac19\uc740 "\uc774\ub984 = \uac12" \uaf34\uc758 \ub2e4\ub978 \ube14\ub85d(\uc608: Tool Kit APP_POUCH)\ub3c4 \uac19\uc740 \uaddc\uce59\uc73c\ub85c \uc77d\ub294\ub2e4
+  function readBrand(key, names, blockId) {
+    var el = document.getElementById(blockId || 'APP_BRAND'), out = {}, got = null, i, sh = parseBrand(sharedText(blockId || 'APP_BRAND'), names);
+    function over(o) { names.forEach(function (n) { if (sh[n]) o[n] = sh[n]; }); return o; } // \uacf5\uc6a9 \uc124\uc815\uc774 \uc6b0\uc120
+    names.forEach(function (n) { out[n] = ''; });
+    if (el) {
+      out = over(parseBrand(el.textContent, names));
+      if (key) try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      out.from = 'file';
+      return out;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object') for (i = 0; i < names.length; i++) if (typeof got[names[i]] === 'string') out[names[i]] = got[names[i]];
+    over(out);
+    out.from = got ? 'saved' : 'none';
+    return out;
+  }
+  window.PGB_BRAND = { parse: parseBrand, read: readBrand };
+  // \uae30\ubcf8 \uc124\uc815\uac12 \ube14\ub85d (BK 2026-12-23): index.html \uc704\ucabd APP_DEFAULTS \ube14\ub85d (application/json).
+  // \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c [\uae30\ubcf8\uac12 \ub0b4\ubcf4\ub0b4\uae30] \ub85c \ub9cc\ub4e0 \uae00\uc744 \ubd99\uc5ec \ub123\uace0 GitHub \uc5d0 \uc62c\ub9ac\uba74 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc758 \uae30\ubcf8\uac12\uc774 \ub41c\ub2e4.
+  // stamp = \ube14\ub85d \uae00\uc790\uc758 \uc9c0\ubb38. \uc774 PC \uc5d0 \ub0a8\uc740 \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uac19\uc740 stamp \uc77c \ub54c\ub9cc \uc4f0\uace0, \uc0c8 \uae30\ubcf8\uac12\uc774 \uc62c\ub77c\uc624\uba74 \ubb34\uc2dc\ud55c\ub2e4.
+  // \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc740 key \uc5d0 {stamp, data} \ub85c \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(MTS \ub4f1)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; }
+  function readDefaults(key) {
+    var el = document.getElementById('APP_DEFAULTS'), got = null, data = {}, txt;
+    if (el) {
+      txt = sharedText(/toolkit/.test(key || '') ? 'TOOLKIT_DEFAULTS' : 'GUIDE_DEFAULTS').trim() || el.textContent.trim(); var bad = false;
+      if (txt) { try { data = JSON.parse(txt); if (!data || typeof data !== 'object' || Array.isArray(data)) { data = {}; bad = true; } } catch (e) { data = {}; bad = true; } }
+      var o = { stamp: bad ? '' : stampOf(txt), data: data, from: 'file', bad: bad };
+      if (key) try { localStorage.setItem(key, JSON.stringify({ stamp: o.stamp, data: data })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      return o;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object' && got.data && typeof got.data === 'object') return { stamp: String(got.stamp || ''), data: got.data, from: 'saved', bad: false };
+    return { stamp: '', data: {}, from: 'none', bad: false };
+  }
+  // \uc774 PC \uac12(local)\uc744 \uc4f8\uc9c0: \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uc9c0\uae08 \uae30\ubcf8\uac12(stamp) \uc704\uc5d0\uc11c \uc800\uc7a5\ud55c \uac83\ub9cc \uc4f4\ub2e4
+  function fresh(local, stamp) { return !!(local && typeof local === 'object' && (local.__base || '') === (stamp || '')); }
+  // \ub0b4\ubcf4\ub0b4\uae30 \uae00: \uc0ac\ub78c\uc774 \uc77d\uae30 \uc26c\uc6b4 JSON (\ud55c \ub2e8\uacc4 \ub4e4\uc5ec\uc4f0\uae30)
+  function exportText(data) { return JSON.stringify(data, null, 1); }
+  window.PGB_SHARED = { on: Object.keys(SHARED).length > 0, text: sharedText, data: sharedData };
+  window.PGB_DEFAULTS = { read: readDefaults, fresh: fresh, stamp: stampOf, text: exportText };
+})();
+
+;
+// \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12: \ud5c8\ube0c \u00b7 \uacf5\uc815 \ud654\uba74 \u00b7 \uc9dd \uc571 \u00b7 \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \uac19\uc774 \uc4f4\ub2e4 (spec/62 10\uc7a5)
+(function () {
+  // ---- \uc2dc\ud5d8 \uac12 (BK 2026-12-23): \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c \ubc14\uafbc \uac12\uc740 \uc774 PC \uc5d0\uc11c\ub9cc \ubcf4\uc774\ub294 '\uc2dc\ud5d8 \uac12'\uc774\ub2e4 ----
+  // \uc9c0\uae08 \uacf5\uc6a9 \uac12(\uc9c0\ubb38) \uc704\uc5d0\uc11c \ub9cc\ub4e0 \uac83\ub9cc \uc4f0\uc778\ub2e4. \uc0c8 \uacf5\uc6a9 \ud30c\uc77c\uc744 \uc62c\ub9ac\uba74 \uc9c0\ubb38\uc774 \ub2ec\ub77c\uc838 \uc800\uc808\ub85c \ubc84\ub824\uc9c4\ub2e4 \u2192 \uc61b \uac12\uc774 \uc0c8 \uacf5\uc6a9 \uac12\uc744 \uc774\uae30\uc9c0 \uc54a\ub294\ub2e4.
+  //   pgb.test.<\uc774\ub984> = {base, v}   registry(\uba54\ub274) \u00b7 DATA_<\ud30c\uc77c>(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u2026)
+  //   pgb.mts.<\uacf5\uc815>.conf \u00b7 pgb.comm.<\uacf5\uc815> = {\u2026, __base, __src}   __src 'folder' = \ub370\uc774\ud130 \ud3f4\ub354\uc5d0\uc11c \uc77d\uc740 \uc0ac\ubcf8 (\uc2dc\ud5d8 \uac12 \uc544\ub2d8)
+  //   pgb.toolkit.hub = {order, enabled, __base, __test}
+  var TP = 'pgb.test.', SH = ls('pgb.shared') || {};
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; } // applinks.js \uc640 \uac19\uc740 \uc9c0\ubb38
+  function sharedText(id) { return typeof SH[id] === 'string' ? SH[id] : ''; }
+  function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function baseOf(id) { return id.indexOf('DATA_') === 0 ? stampOf(sharedText(id)) : (ls('pgb.guide.defaults') || {}).stamp || ''; }
+  function testGet(id) { var x = ls(TP + id); return x && x.v != null && (x.base || '') === baseOf(id) ? x.v : null; }
+  function testPut(id, v) { try { localStorage.setItem(TP + id, JSON.stringify({ base: baseOf(id), v: v })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ } testBar(); }
+  function testList() {
+    var out = [], i, k, m, v, keys = [];
+    try { for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return out; }
+    keys.sort().forEach(function (k) {
+      if (k.indexOf(TP) === 0) { m = k.slice(TP.length); v = testGet(m); if (v != null) out.push({ key: k, kind: m === 'registry' ? 'registry' : 'data', id: m, name: m === 'registry' ? '\uba54\ub274' : m === 'DATA_WORK_LINK' ? '\uc5c5\ubb34 \uc0ac\uc774\ud2b8' : m.replace(/^DATA_EQP_/, '\uc124\ube44 '
+).replace(/^DATA_NEWCHECK_/, '\uc2e0\uc81c\ud488 \uc810\uac80\ud45c ').replace(/^DATA_/, '').replace('STANDARD', '\ud45c\uc900\uc815\ubcf4').replace('CHECKLIST', '\uccb4\ud06c\ub9ac\uc2a4\ud2b8'), v: v }); return; }
+      m = /^pgb\.mts\.([a-z0-9-]+)\.conf$/.exec(k);
+      if (m) { v = ls(k); if (v && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'mts', id: m[1], name: m[1].toUpperCase() + ' MTS', v: v }); return; }
+      m = /^pgb\.comm\.([a-z0-9-]+)$/.exec(k);
+      if (m) { v = ls(k); if (v && Array.isArray(v.rows) && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'comm', id: m[1], name: m[1].toUpperCase() + ' Commonality', v: v.rows }); return; }
+      if (k === 'pgb.toolkit.hub') { v = ls(k); if (v && v.__test && (v.__base || '') === ((ls('pgb.toolkit.defaults') || {}).stamp || '')) out.push({ key: k, kind: 'hub', id: '', name: 'Tool Kit \ub3c4\uad6c \uc21c\uc11c', v: v }); }
+    });
+    return out;
+  }
+  /** \uc774 \uc571\uc5d0\uc11c \ubcf4\uc774\ub294 \uc2dc\ud5d8 \uac12\ub9cc (Tool Kit = \ub3c4\uad6c \uc21c\uc11c, Guide Book = \ub098\uba38\uc9c0, \ub2e4\ub978 \uc571\uc740 \uc5c6\uc74c) */
+  function mine() { var tk = !!window.TK, gb = !!(window.PGB_APP || document.getElementById('pgb-registry')); return testList().filter(function (x) { return x.kind === 'hub' ? tk : gb && !tk; }); }
+  function testClear() { mine().forEach(function (x) { try { localStorage.removeItem(x.key); } catch (e) { /* \ubb34\uc2dc */ } }); }
+  /** \ub124 \uc571 \ud3f4\ub354 \uc606 \uacf5\uc6a9 \uc124\uc815 \ud30c\uc77c\uc758 \uc0c1\ub300 \uc8fc\uc18c (\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74\uc740 \ub354 \uc548\ucabd \ud3f4\ub354\uc5d0 \uc788\ub2e4) */
+  function settingsHref() { var p = location.pathname; return (/\/apps\/[^/]+\/[^/]*$/.test(p) ? '../../../' : /\/modules\/[^/]*$/.test(p) ? '../../' : '../') + 'Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); } // \uc6f9\uc5d0\uc11c\ub294 \ub298 \uc0c8 \ud30c\uc77c\uc744 \uc5f0\ub2e4
+  // ---- [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5] (BK 2026-12-24): \uc2dc\ud5d8 \uac12\uc744 \uc9c0\uae08 \uacf5\uc6a9 \uac12\uc5d0 \ud569\uccd0 settings.json \ud558\ub098\ub85c \ubc1b\ub294\ub2e4. \ud45c \u00b7 \uac8c\uc2dc\ud310\uc740 \uc6d0\ub798 \uc774\ub984\uc758 \ud30c\uc77c\ub85c \ub530\ub85c ----
+  /** settings.json \uc758 \uae00 \u2192 \uc571\uc774 \uc77d\ub294 \ube14\ub85d \uae00\uc790 */
+  function toBlocks(o) {
+    var out = {}, g = o.guide || {}, tk = o.toolkit || {}, k;
+    function lines(x) { return Object.keys(x || {}).map(function (n) { return n + ' = ' + String(x[n] == null ? '' : x[n]).replace(/[\r\n]+/g, ' ').trim(); }).join('\n'); }
+    if (o.brand) out.APP_BRAND = lines(o.brand);
+    if (o.pouch) out.APP_POUCH = lines(o.pouch);
+    for (k in g) { out.GUIDE_DEFAULTS = JSON.stringify(g); break; }
+    if (tk.hub) out.TOOLKIT_DEFAULTS = JSON.stringify({ toolkit: tk });
+    return out;
+  }
+  function parseSet(t) { try { var o = JSON.parse(String(t || '').replace(/^\uFEFF/, '') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function fileOf(id) { var n = id.replace(/^DATA_/, ''); return { WORK_LINK: 'Work_link.csv', SOP: 'SOP.json', STANDARD: 'Standard.json', CHECKLIST: 'Checklist.json' }[n] || n.toLowerCase() + '.csv'; }
+  /** \uc9c0\uae08 settings.json(\uae00) + \uc2dc\ud5d8 \uac12 \u2192 { json, took: [\uc774\ub984], files: [{name, text}] } */
+  function merge(base, list) {
+    var o = JSON.parse(JSON.stringify(base || {})), took = [], files = [], g = o.guide || {}, k;
+    list.forEach(function (x) {
+      var before = JSON.stringify([g, o.toolkit]), v;
+      if (x.kind === 'data') { files.push({ name: fileOf(x.id), text: (/json$/.test(fileOf(x.id)) ? '' : '\ufeff') + String(x.v).replace(/^\uFEFF/, '') }); took.push(x.name); return; }
+      if (x.kind === 'registry') { g.registry = JSON.parse(JSON.stringify(x.v)); delete g.registry.updated_by; }
+      else if (x.kind === 'mts') { v = {}; for (k in x.v) if (k.slice(0, 2) !== '__') v[k] = x.v[k]; (g.mts = g.mts || {})[x.id] = v; }
+      else if (x.kind === 'comm') (g.comm = g.comm || {})[x.id] = x.v;
+      else if (x.kind === 'hub') (o.toolkit = o.toolkit || {}).hub = { order: x.v.order, enabled: x.v.enabled };
+      if (JSON.stringify([g, o.toolkit]) !== before) took.push(x.name);
+    });
+    if (Object.keys(g).length) o.guide = g;
+    var top = { type: 'pgb-settings', schema: 1 };
+    for (k in o) if (!(k in top)) top[k] = o[k];
+    return { json: top, took: took, files: files, set: list.some(function (x) { return x.kind !== 'data'; }) };
+  }
+  function give(files) { // \uc5ec\ub7ec \uac1c\uba74 \uc870\uae08\uc529 \ub744\uc6cc \ub0b4\ub824\ubc1b\ub294\ub2e4 (\ud55c\uaebc\ubc88\uc5d0 \ub204\ub974\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \ub4a4\uc758 \uac83\uc744 \ubc84\ub9b0\ub2e4)
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.text], { type: 'application/octet-stream' })); a.download = f.name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }, i * 400);
+    });
+  }
+  /** \uc2dc\ud5d8 \uac12 \uc804\ubd80(\ub124 \uc571)\ub97c \ud30c\uc77c\ub85c \ubc1b\ub294\ub2e4. base \u00b7 extra = \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \ub118\uae30\ub294 \uac12 */
+  function save(base, force, more) {
+    var m = merge(base || parseSet(sharedText('SETTINGS_JSON')), testList()), out = m.files.slice(), has = {};
+    out.forEach(function (f) { has[f.name] = 1; });
+    (more || []).forEach(function (f) { if (!has[f.name]) out.push(f); });
+    if (m.set || force) out.unshift({ name: 'settings.json', text: JSON.stringify(m.json, null, 2) + '\n' });
+    give(out);
+    return out.map(function (f) { return f.name; });
+  }
+  function saved(names) { return '\ubc1b\uc740 \ud30c\uc77c: ' + names.join(', ') + '\nGitHub\uc758 Settings \ud3f4\ub354\uc5d0 \uc774 \uc774\ub984 \uadf8\ub300\ub85c \uc62c\ub9ac\uba74 \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ub429\ub2c8\ub2e4. (\uc774\ub984\uc5d0 (1)\uc774 \ubd99\uc5c8\uc73c\uba74 \uc9c0\uc6b0\uc138\uc694)'
+; }
+  /** \uc2dc\ud5d8 \uac12\uc774 \uc788\ub294 \ub3d9\uc548 \ud654\uba74 \uc544\ub798 \uac00\uc6b4\ub370\uc5d0 \uc54c\ub824 \uc900\ub2e4 */
+  function testBar() {
+    if (window.PGB_NOSYNC || !document.body) return;
+    try { if (window.top !== window) return; } catch (e) { return; }
+    var old = document.getElementById('pgbTest'), l = mine(), b, a, d;
+    if (old) old.remove();
+    if (!l.length) return;
+    b = document.createElement('div'); b.id = 'pgbTest'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 24px);display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:8px;background:#7a4b00;color:#fff;white-space:pre-line;font:13px/1.4 "Malgun Gothic",system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.25)'
+;
+    var t = document.createElement('span'), names = l.map(function (x) { return x.name; });
+    t.textContent = '\uc2dc\ud5d8 \uc911, \uc774 PC\uc5d0\uc11c\ub9cc \ubcf4\uc784: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' \uc678 ' + (names.length - 3) + '\uac1c' : ''); b.appendChild(t);
+    var css = 'font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap';
+    a = document.createElement('button'); a.type = 'button'; a.id = 'pgbTestGo'; a.textContent = '\uc124\uc815 \ud30c\uc77c \uc800\uc7a5'; a.style.cssText = css;
+    a.addEventListener('click', function () { t.textContent = saved(save()); }); b.appendChild(a);
+    d = document.createElement('button'); d.type = 'button'; d.id = 'pgbTestDrop'; d.textContent = '\uc2dc\ud5d8 \uac12 \ubc84\ub9ac\uae30'; d.style.cssText = css;
+    d.addEventListener('click', function () { if (!d.dataset.sure) { d.dataset.sure = '1'; d.textContent = '\ud55c \ubc88 \ub354 \ub204\ub974\uba74 \ubc84\ub9bd\ub2c8\ub2e4'; return; } testClear(); location.reload(); });
+    b.appendChild(d);
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'complete') testBar(); else window.addEventListener('load', testBar);
+  window.PGB_TEST = { get: testGet, put: testPut, list: testList, clear: testClear, show: testBar, href: settingsHref, blocks: toBlocks, parse: parseSet, merge: merge, save: save, saved: saved, give: give, file: fileOf };
+})();
+
+;
+// \uacb0\uacfc \uc22b\uc790\uc758 \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (BK 2026-12-24): \uacc4\uc0b0 \uc571 \u00b7 Tool Kit \ud654\uba74\ub9c8\ub2e4 [\uc18c\uc218\uc810] \uace0\ub974\uae30. \uc774 PC \uc5d0 \ub0a8\ub294\ub2e4 (pgb.digits \uc758 app \uce78).
+// \uc790\ub3d9 = \uc571\uc774 \uac12 \ud06c\uae30\uc5d0 \ub9de\ucdb0 \uc815\ud55c \uc790\ub9ac\uc218. \ud45c\uc2dc\ub9cc \ubc14\uafb8\uace0, \ud310\uc815\uacfc \uacc4\uc0b0\uc740 \ub298 \ubc18\uc62c\ub9bc \uc804 \uac12\uc73c\ub85c \ud55c\ub2e4.
+(function () {
+  var K = 'pgb.digits', ID = window.TK && window.TK.id ? window.TK.id : (/\/apps\/(.+?)\.html/.exec(location.pathname) || [])[1] || '';
+  function all() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
+  var cur = null;
+  function get(sub) { cur = cur || all().app || {}; var v = cur[ID + (sub || '')]; return Number.isInteger(v) && v >= 0 && v <= 6 ? v : null; }
+  function set(v, sub) {
+    var o = all(), k = ID + (sub || ''); o.app = o.app || {};
+    if (v == null) delete o.app[k]; else o.app[k] = v;
+    cur = o.app;
+    try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00: \uc774 \ud654\uba74\uc5d0\uc11c\ub9cc */ }
+  }
+  /** \uace0\ub978 \uc790\ub9ac\uc218\uac00 \uc788\uc73c\uba74 \uadf8 \uc790\ub9ac\uc218, \uc5c6\uc73c\uba74 auto. \uc6d0\ub798 \uc815\uc218\uc778 \uac12(\uac1c\uc218 \u00b7 \uce35\uc218)\uc740 \uadf8\ub300\ub85c \ub454\ub2e4 */
+  function n(v, auto, sub) { var d = get(sub); return d == null || (auto === 0 && Number.isInteger(v)) ? auto : d; }
+  /** \uace0\ub974\uae30 \uce78. redraw = \uac12\uc774 \ubc14\ub00c\uba74 \ub2e4\uc2dc \uadf8\ub9ac\ub294 \ud568\uc218 */
+  function pick(redraw, sub, label) {
+    var l = document.createElement('label'), s = document.createElement('select');
+    l.className = 'pgb-dig'; l.title = '\uacb0\uacfc \uc22b\uc790\uc758 \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (\uc774 PC\uc5d0 \ub0a8\uc74c, \ud310\uc815\uc740 \ubc18\uc62c\ub9bc \uc804 \uac12)';
+    l.appendChild(document.createTextNode((label || '\uc18c\uc218\uc810') + ' '));
+    s.setAttribute('data-dig', sub || '');
+    ['\uc790\ub3d9', 0, 1, 2, 3, 4, 5, 6].forEach(function (x, i) { var o = document.createElement('option'); o.value = i ? x : ''; o.textContent = i ? x + '\uc790\ub9ac' : x; s.appendChild(o); });
+    s.value = get(sub) == null ? '' : get(sub);
+    s.addEventListener('change', function () { set(s.value === '' ? null : +s.value, sub); redraw(); });
+    l.appendChild(s);
+    return l;
+  }
+  window.PGB_NUM = { get: get, set: set, n: n, pick: pick };
+})();
+
+;
+// Tool Kit \uacf5\ud1b5 (\ubaa8\ub4c8 \uc2a4\ud06c\ub9bd\ud2b8\ubcf4\ub2e4 \uba3c\uc800): \uc608\uc804 \uc800\uc7a5 \ud0a4(et.*)\ub97c \uc0c8 \ud0a4(pgb.toolkit.*)\ub85c \ud55c \ubc88 \uc62e\uae34\ub2e4 (spec/62 3\uc7a5: \uc800\uc7a5 \ud0a4 pgb. \uc811\ub450\uc5b4)
+(function () {
+  var MAP = { 'et.theme': 'pgb.toolkit.theme', 'et.hub.settings': 'pgb.toolkit.hub', 'et.pouchtime.dataset': 'pgb.toolkit.pouch',
+    'et.ladder.draft': 'pgb.toolkit.ladder.draft', 'et.ladder.presets': 'pgb.toolkit.ladder.presets', 'et.calcKeysCollapsed': 'pgb.toolkit.calcKeys',
+    'et.et10.userWords': 'pgb.toolkit.et10.userWords', 'et.et10.userPatterns': 'pgb.toolkit.et10.userPatterns' };
+  try {
+    Object.keys(MAP).forEach(function (k) {
+      var v = localStorage.getItem(k);
+      if (v !== null && localStorage.getItem(MAP[k]) === null) localStorage.setItem(MAP[k], v);
+    });
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+// \ub3c4\uad6c \uc21c\uc11c (BK 2026-12-22 \uc0c8 \uc21c\uc11c 10\uac1c): \uc608\uc804 \uc21c\uc11c\uac00 \uc800\uc7a5\ub3fc \uc788\uc73c\uba74 \ud55c \ubc88\ub9cc \uc0c8 \uae30\ubcf8 \uc21c\uc11c\ub85c \ubc14\uafbc\ub2e4. \ucf1c\uace0 \ub048 \uac12\uc740 \uadf8\ub300\ub85c
+(function () {
+  try {
+    var k = 'pgb.toolkit.hub', x = JSON.parse(localStorage.getItem(k) || 'null');
+    if (x && x.v !== 2 && window.TK && window.TK.tools) {
+      x.order = window.TK.tools.map(function (t) { return t.id; }); x.v = 2;
+      localStorage.setItem(k, JSON.stringify(x));
+    }
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+// \uae30\ubcf8 \uc124\uc815\uac12 (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_DEFAULTS \uc758 toolkit.hub = {order, enabled}.
+// \uad00\ub9ac\uc790\uac00 \uc0c8 \uae30\ubcf8\uac12\uc744 \uc62c\ub9ac\uba74(\uc9c0\ubb38 stamp \uac00 \ubc14\ub00c\uba74) \uc774 PC \uc5d0 \ub0a8\uc740 \ub3c4\uad6c \uc21c\uc11c \u00b7 \ucf1c\uc9d0\uc740 \ud55c \ubc88 \uc0c8 \uae30\ubcf8\uac12\uc73c\ub85c \ubc14\ub010\ub2e4.
+// \uacf5\uc6a9 \uc21c\uc11c\uac00 \uc5c6\uc73c\uba74 \uac01\uc790 \ubc14\uafbc \uc21c\uc11c\ub97c \uadf8 PC \uc5d0\uc11c \uc4f0\uace0, \uc788\uc73c\uba74 \ubaa8\ub450 \uacf5\uc6a9 \uc21c\uc11c\ub97c \ubcf8\ub2e4 (\uad00\ub9ac\uc790\uac00 \uc2dc\ud5d8 \uc911\uc778 PC \ub9cc \uc608\uc678, BK 2026-12-23)
+(function () {
+  try {
+    if (!window.PGB_DEFAULTS) return;
+    var D = window.PGB_DEFAULTS.read('pgb.toolkit.defaults'), k = 'pgb.toolkit.hub';
+    window.TKBASE = D.stamp;
+    var def = D.data && D.data.toolkit && D.data.toolkit.hub, x = JSON.parse(localStorage.getItem(k) || 'null');
+    window.TKDEF = !!(def && Array.isArray(def.order) && def.enabled && typeof def.enabled === 'object'); // \uacf5\uc6a9 \uc21c\uc11c\uac00 \uc788\uc73c\uba74 \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12\ub9cc \uadf8\ubcf4\ub2e4 \uc6b0\uc120
+    if (window.PGB_DEFAULTS.fresh(x, D.stamp) && (!window.TKDEF || x.__test)) return;
+    if (def && Array.isArray(def.order) && def.enabled && typeof def.enabled === 'object') x = { order: def.order.slice(), enabled: def.enabled, v: 2 };
+    if (!x) return;
+    x.__base = D.stamp; localStorage.setItem(k, JSON.stringify(x));
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+
+;
+
+(function(){
+  'use strict';
+  var params=new URLSearchParams(location.search);
+  var host=params.get('host')==='cpkg'?'cpkg':'toolkit';
+  var root=document.documentElement;
+  var theme='light';
+  try{
+    if(host==='cpkg'){
+      var look=JSON.parse(localStorage.getItem('pgb.look')||'null');
+      theme=look&&look.theme==='dark'?'dark':'light';
+    }else theme=localStorage.getItem('pgb.toolkit.theme')==='dark'?'dark':'light';
+  }catch(e){theme='light';}
+  function applyTheme(t,save){
+    theme=t==='dark'?'dark':'light';root.setAttribute('data-theme',theme);
+    var b=document.getElementById('themeToggle');
+    b.textContent='\ud14c\ub9c8: '+(theme==='dark'?'Dark':'Light');
+    b.setAttribute('aria-label','\ud604\uc7ac \ud14c\ub9c8: '+(theme==='dark'?'Dark':'Light')+'. \ud074\ub9ad\ud558\uc5ec \uc804\ud658');
+    if(save){try{localStorage.setItem('pgb.toolkit.theme',theme);}catch(e){}}
+  }
+  applyTheme(theme,false);
+  if(host==='cpkg'){document.querySelector('.top').hidden=true;}
+  document.getElementById('themeToggle').addEventListener('click',function(){applyTheme(theme==='dark'?'light':'dark',true);});
+  document.getElementById('backBtn').addEventListener('click',function(){location.href=host==='cpkg'?'../../index.html#/com/util':'../index.html';});
+
+  // Factors convert each unit to the category's base unit.
+  var groups=[
+    {id:'length',name:'\uae38\uc774',units:[['mm','mm \u00b7 \ubc00\ub9ac\ubbf8\ud130',1e-3],['\u00b5m','\u00b5m \u00b7 \ub9c8\uc774\ud06c\ub85c\ubbf8\ud130',1e-6],['nm','nm \u00b7 \ub098\ub178\ubbf8\ud130',1e-9],['cm','cm \u00b7 \uc13c\ud2f0\ubbf8\ud130',1e-2],['m','m \u00b7 \ubbf8\ud130',1],['km','km \u00b7 \ud0ac\ub85c\ubbf8\ud130'
+,1e3],['\u00c5','\u00c5 \u00b7 \uc639\uc2a4\ud2b8\ub86c',1e-10],['mil','mil \u00b7 0.001 inch',2.54e-5],['in','in \u00b7 \uc778\uce58',0.0254],['ft','ft \u00b7 \ud53c\ud2b8',0.3048]]},
+    {id:'area',name:'\uba74\uc801',units:[['mm\u00b2','mm\u00b2 \u00b7 \uc81c\uacf1\ubc00\ub9ac\ubbf8\ud130',1e-6],['cm\u00b2','cm\u00b2 \u00b7 \uc81c\uacf1\uc13c\ud2f0\ubbf8\ud130',1e-4],['m\u00b2','m\u00b2 \u00b7 \uc81c\uacf1\ubbf8\ud130',1],['\u00b5m\u00b2','\u00b5m\u00b2 \u00b7 \uc81c\uacf1\ub9c8\uc774\ud06c\ub85c\ubbf8\ud130'
+,1e-12],['in\u00b2','in\u00b2 \u00b7 \uc81c\uacf1\uc778\uce58',0.00064516],['ft\u00b2','ft\u00b2 \u00b7 \uc81c\uacf1\ud53c\ud2b8',0.09290304]]},
+    {id:'volume',name:'\ubd80\ud53c',units:[['mL','mL \u00b7 \ubc00\ub9ac\ub9ac\ud130',1e-6],['cm\u00b3','cm\u00b3 \u00b7 \uc138\uc81c\uacf1\uc13c\ud2f0\ubbf8\ud130',1e-6],['mm\u00b3','mm\u00b3 \u00b7 \uc138\uc81c\uacf1\ubc00\ub9ac\ubbf8\ud130',1e-9],['L','L \u00b7 \ub9ac\ud130',1e-3],['m\u00b3','m\u00b3 \u00b7 \uc138\uc81c\uacf1\ubbf8\ud130'
+,1],['in\u00b3','in\u00b3 \u00b7 \uc138\uc81c\uacf1\uc778\uce58',1.6387064e-5]]},
+    {id:'mass',name:'\uc9c8\ub7c9',units:[['g','g \u00b7 \uadf8\ub7a8',1e-3],['mg','mg \u00b7 \ubc00\ub9ac\uadf8\ub7a8',1e-6],['\u00b5g','\u00b5g \u00b7 \ub9c8\uc774\ud06c\ub85c\uadf8\ub7a8',1e-9],['kg','kg \u00b7 \ud0ac\ub85c\uadf8\ub7a8',1],['t','t \u00b7 \ud1a4',1e3],['oz','oz \u00b7 \uc628\uc2a4'
+,0.028349523125],['lb','lb \u00b7 \ud30c\uc6b4\ub4dc',0.45359237]]},
+    {id:'time',name:'\uc2dc\uac04',units:[['s','s \u00b7 \ucd08',1],['ms','ms \u00b7 \ubc00\ub9ac\ucd08',1e-3],['\u00b5s','\u00b5s \u00b7 \ub9c8\uc774\ud06c\ub85c\ucd08',1e-6],['min','min \u00b7 \ubd84',60],['h','h \u00b7 \uc2dc\uac04',3600],['day','day \u00b7 \uc77c',86400]]},
+    {id:'temperature',name:'\uc628\ub3c4',units:[['\u00b0C','\u00b0C \u00b7 \uc12d\uc528'],['\u00b0F','\u00b0F \u00b7 \ud654\uc528'],['K','K \u00b7 \ucf08\ube48']]},
+    {id:'pressure',name:'\uc555\ub825',units:[['MPa','MPa \u00b7 \uba54\uac00\ud30c\uc2a4\uce7c',1e6],['kPa','kPa \u00b7 \ud0ac\ub85c\ud30c\uc2a4\uce7c',1e3],['Pa','Pa \u00b7 \ud30c\uc2a4\uce7c',1],['GPa','GPa \u00b7 \uae30\uac00\ud30c\uc2a4\uce7c',1e9],['bar','bar \u00b7 \ubc14',1e5],['mbar','mbar \u00b7 \ubc00\ub9ac\ubc14'
+,100],['atm','atm \u00b7 \uae30\uc555',101325],['Torr','Torr \u00b7 \ud1a0\ub974',101325/760],['mTorr','mTorr \u00b7 \ubc00\ub9ac\ud1a0\ub974',101325/760/1000],['psi','psi \u00b7 \ud30c\uc6b4\ub4dc/\uc81c\uacf1\uc778\uce58',6894.757293168]]},
+    {id:'force',name:'\ud798',units:[['N','N \u00b7 \ub274\ud134',1],['kN','kN \u00b7 \ud0ac\ub85c\ub274\ud134',1e3],['mN','mN \u00b7 \ubc00\ub9ac\ub274\ud134',1e-3],['kgf','kgf \u00b7 \ud0ac\ub85c\uadf8\ub7a8\ud798',9.80665],['lbf','lbf \u00b7 \ud30c\uc6b4\ub4dc\ud798',4.4482216152605]]},
+    {id:'energy',name:'\uc5d0\ub108\uc9c0',units:[['J','J \u00b7 \uc904',1],['kJ','kJ \u00b7 \ud0ac\ub85c\uc904',1e3],['MJ','MJ \u00b7 \uba54\uac00\uc904',1e6],['cal','cal \u00b7 \uce7c\ub85c\ub9ac',4.184],['kcal','kcal \u00b7 \ud0ac\ub85c\uce7c\ub85c\ub9ac',4184],['Wh','Wh \u00b7 \uc640\ud2b8\uc2dc'
+,3600],['kWh','kWh \u00b7 \ud0ac\ub85c\uc640\ud2b8\uc2dc',3600000],['eV','eV \u00b7 \uc804\uc790\ubcfc\ud2b8',1.602176634e-19]]},
+    {id:'power',name:'\uc77c\ub960',units:[['W','W \u00b7 \uc640\ud2b8',1],['mW','mW \u00b7 \ubc00\ub9ac\uc640\ud2b8',1e-3],['kW','kW \u00b7 \ud0ac\ub85c\uc640\ud2b8',1e3],['MW','MW \u00b7 \uba54\uac00\uc640\ud2b8',1e6],['hp','hp \u00b7 \ub9c8\ub825(\uae30\uacc4\uc2dd)',745.6998715822702]]},
+    {id:'speed',name:'\uc18d\ub3c4',units:[['m/s','m/s \u00b7 \ubbf8\ud130/\ucd08',1],['mm/s','mm/s \u00b7 \ubc00\ub9ac\ubbf8\ud130/\ucd08',1e-3],['cm/s','cm/s \u00b7 \uc13c\ud2f0\ubbf8\ud130/\ucd08',1e-2],['km/h','km/h \u00b7 \ud0ac\ub85c\ubbf8\ud130/\uc2dc',1/3.6],['mph','mph \u00b7 \ub9c8\uc77c/\uc2dc'
+,0.44704]]},
+    {id:'density',name:'\ubc00\ub3c4',units:[['g/cm\u00b3','g/cm\u00b3 \u00b7 \uadf8\ub7a8/\uc138\uc81c\uacf1\uc13c\ud2f0\ubbf8\ud130',1000],['kg/m\u00b3','kg/m\u00b3 \u00b7 \ud0ac\ub85c\uadf8\ub7a8/\uc138\uc81c\uacf1\ubbf8\ud130',1],['g/L','g/L \u00b7 \uadf8\ub7a8/\ub9ac\ud130',1],['mg/mL','mg/mL \u00b7 \ubc00\ub9ac\uadf8\ub7a8/\ubc00\ub9ac\ub9ac\ud130'
+,1]]},
+    {id:'dynamic-viscosity',name:'\uc810\ub3c4(\ub3d9\uc810\ub3c4 \uc544\ub2d8)',units:[['mPa\u00b7s','mPa\u00b7s \u00b7 \ubc00\ub9ac\ud30c\uc2a4\uce7c\ucd08',1e-3],['Pa\u00b7s','Pa\u00b7s \u00b7 \ud30c\uc2a4\uce7c\ucd08',1],['\u00b5Pa\u00b7s','\u00b5Pa\u00b7s \u00b7 \ub9c8\uc774\ud06c\ub85c\ud30c\uc2a4\uce7c\ucd08'
+,1e-6],['cP','cP \u00b7 \uc13c\ud2f0\ud478\uc544\uc988',1e-3],['P','P \u00b7 \ud478\uc544\uc988',0.1]]},
+    {id:'kinematic-viscosity',name:'\ub3d9\uc810\ub3c4',units:[['cSt','cSt \u00b7 \uc13c\ud2f0\uc2a4\ud1a0\ud06c\uc2a4',1e-6],['mm\u00b2/s','mm\u00b2/s \u00b7 \uc81c\uacf1\ubc00\ub9ac\ubbf8\ud130/\ucd08',1e-6],['m\u00b2/s','m\u00b2/s \u00b7 \uc81c\uacf1\ubbf8\ud130/\ucd08',1],['St','St \u00b7 \uc2a4\ud1a0\ud06c\uc2a4'
+,1e-4],['cm\u00b2/s','cm\u00b2/s \u00b7 \uc81c\uacf1\uc13c\ud2f0\ubbf8\ud130/\ucd08',1e-4]]},
+    {id:'frequency',name:'\uc8fc\ud30c\uc218',units:[['GHz','GHz \u00b7 \uae30\uac00\ud5e4\ub974\uce20',1e9],['MHz','MHz \u00b7 \uba54\uac00\ud5e4\ub974\uce20',1e6],['kHz','kHz \u00b7 \ud0ac\ub85c\ud5e4\ub974\uce20',1e3],['Hz','Hz \u00b7 \ud5e4\ub974\uce20',1]]},
+    {id:'angle',name:'\uac01\ub3c4',units:[['deg','\u00b0 \u00b7 \ub3c4',Math.PI/180],['rad','rad \u00b7 \ub77c\ub514\uc548',1],['mrad','mrad \u00b7 \ubc00\ub9ac\ub77c\ub514\uc548',1e-3],['rev','rev \u00b7 \ud68c\uc804',2*Math.PI],['arcmin','arcmin \u00b7 \uac01\ubd84',Math.PI/(180*60)],['arcsec','arcsec \u00b7 \uac01\ucd08'
+,Math.PI/(180*3600)]]},
+    {id:'voltage',name:'\uc804\uc555',units:[['V','V \u00b7 \ubcfc\ud2b8',1],['mV','mV \u00b7 \ubc00\ub9ac\ubcfc\ud2b8',1e-3],['\u00b5V','\u00b5V \u00b7 \ub9c8\uc774\ud06c\ub85c\ubcfc\ud2b8',1e-6],['kV','kV \u00b7 \ud0ac\ub85c\ubcfc\ud2b8',1e3]]},
+    {id:'current',name:'\uc804\ub958',units:[['A','A \u00b7 \uc554\ud398\uc5b4',1],['mA','mA \u00b7 \ubc00\ub9ac\uc554\ud398\uc5b4',1e-3],['\u00b5A','\u00b5A \u00b7 \ub9c8\uc774\ud06c\ub85c\uc554\ud398\uc5b4',1e-6],['kA','kA \u00b7 \ud0ac\ub85c\uc554\ud398\uc5b4',1e3]]},
+    {id:'resistance',name:'\uc800\ud56d',units:[['\u03a9','\u03a9 \u00b7 \uc634',1],['m\u03a9','m\u03a9 \u00b7 \ubc00\ub9ac\uc634',1e-3],['k\u03a9','k\u03a9 \u00b7 \ud0ac\ub85c\uc634',1e3],['M\u03a9','M\u03a9 \u00b7 \uba54\uac00\uc634',1e6]]},
+    {id:'capacitance',name:'\uc815\uc804\uc6a9\ub7c9',units:[['\u00b5F','\u00b5F \u00b7 \ub9c8\uc774\ud06c\ub85c\ud328\ub7ff',1e-6],['nF','nF \u00b7 \ub098\ub178\ud328\ub7ff',1e-9],['pF','pF \u00b7 \ud53c\ucf54\ud328\ub7ff',1e-12],['mF','mF \u00b7 \ubc00\ub9ac\ud328\ub7ff',1e-3],['F','F \u00b7 \ud328\ub7ff'
+,1]]}
+  ];
+
+  var category=document.getElementById('category');
+  var input=document.getElementById('inputValue');
+  var fromSelect=document.getElementById('fromUnit');
+  var toSelect=document.getElementById('toUnit');
+  var output=document.getElementById('resultValue');
+  var status=document.getElementById('status');
+  var note=document.getElementById('note')||{};
+  var currentGroup=groups.find(function(g){return g.id==='length';})||groups[0];
+
+  function addOption(select,unit){var option=document.createElement('option');option.value=unit[0];option.textContent=unit[1];select.appendChild(option);}
+  function getUnit(group,symbol){return group.units.find(function(u){return u[0]===symbol;});}
+  function fillUnits(group,fromSymbol,toSymbol){
+    fromSelect.textContent='';toSelect.textContent='';
+    group.units.forEach(function(unit){addOption(fromSelect,unit);addOption(toSelect,unit);});
+    fromSelect.value=fromSymbol||group.units[0][0];
+    toSelect.value=toSymbol||group.units[Math.min(1,group.units.length-1)][0];
+  }
+  function toBase(value,unit,group){
+    if(group.id==='temperature'){
+      if(unit[0]==='\u00b0C')return value+273.15;
+      if(unit[0]==='\u00b0F')return (value+459.67)*5/9;
+      return value;
+    }
+    return value*unit[2];
+  }
+  function fromBase(value,unit,group){
+    if(group.id==='temperature'){
+      if(unit[0]==='\u00b0C')return value-273.15;
+      if(unit[0]==='\u00b0F')return value*9/5-459.67;
+      return value;
+    }
+    return value/unit[2];
+  }
+  function formatNumber(value){
+    if(Object.is(value,-0)||value===0)return '0';
+    var dg=PGB_NUM.get();if(dg!=null&&Math.abs(value)<1e15&&Math.abs(value)>=0.5*Math.pow(10,-dg))return value.toFixed(dg);
+    return Number(value.toPrecision(10)).toString().replace('e+','e');
+  }
+  window.TKDIG=[[function(){convert();}]];
+  function convert(){
+    var raw=input.value.trim();
+    if(raw===''){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\ubcc0\ud658\ud560 \uac12\uc744 \uc785\ub825\ud558\uc138\uc694.';return null;}
+    if(!/^[+-]?(?:(?:\d+\.?\d*)|(?:\.\d+))(?:e[+-]?\d+)?$/i.test(raw)){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\uc22b\uc790 \ud615\uc2dd\uc744 \ud655\uc778\ud558\uc138\uc694.';return null;}
+    var value=Number(raw);
+    if(!Number.isFinite(value)){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\uc22b\uc790 \ud615\uc2dd\uc744 \ud655\uc778\ud558\uc138\uc694.';return null;}
+    var from=getUnit(currentGroup,fromSelect.value),to=getUnit(currentGroup,toSelect.value);
+    if(!from||!to){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\ub2e8\uc704\ub97c \uc120\ud0dd\ud558\uc138\uc694.';return null;}
+    var base=toBase(value,from,currentGroup);
+    if(currentGroup.id==='temperature'&&base<0){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\uc808\ub300\uc601\ub3c4\ubcf4\ub2e4 \ub0ae\uc740 \uc628\ub3c4\ub294 \ubcc0\ud658\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.';return null;}
+    var result=fromBase(base,to,currentGroup);
+    if(!Number.isFinite(result)){output.textContent='\u2014';output.classList.add('empty');output.dataset.value='';status.textContent='\ubcc0\ud658 \uacb0\uacfc\uac00 \ubc94\uc704\ub97c \ubc97\uc5b4\ub0ac\uc2b5\ub2c8\ub2e4.';return null;}
+    var formatted=formatNumber(result);
+    output.textContent=formatted;output.classList.remove('empty');output.dataset.value=formatted;
+    status.textContent='\ubcc0\ud658 \uc644\ub8cc';
+    return {value:result,formatted:formatted,from:from[0],to:to[0]};
+  }
+  groups.forEach(function(group){var option=document.createElement('option');option.value=group.id;option.textContent=group.name;category.appendChild(option);});
+  function selectGroup(id){
+    currentGroup=groups.find(function(g){return g.id===id;})||groups[0];
+    var defaultFrom=currentGroup.id==='length'?'mil':null;
+    var defaultTo=currentGroup.id==='length'?'\u00b5m':null;
+    fillUnits(currentGroup,defaultFrom,defaultTo);
+    convert();
+    note.textContent=currentGroup.id==='temperature'?'\uc628\ub3c4\ub294 \uc12d\uc528\u00b7\ud654\uc528\u00b7\ucf08\ube48\uc758 \uae30\uc900\uac12 \ucc28\uc774\ub97c \ubc18\uc601\ud574 \ubcc0\ud658\ud569\ub2c8\ub2e4.':
+      currentGroup.id==='dynamic-viscosity'?'\ub3d9\uc801 \uc810\ub3c4(\uc808\ub300\uc810\ub3c4) \ub2e8\uc704\uc785\ub2c8\ub2e4. \ub3d9\uc810\ub3c4\uc640 \uad6c\ubd84\ud574\uc11c \uc0ac\uc6a9\ud558\uc138\uc694.':
+      currentGroup.id==='kinematic-viscosity'?'\ub3d9\uc810\ub3c4 \ub2e8\uc704\uc785\ub2c8\ub2e4. \ub3d9\uc801 \uc810\ub3c4\uc640\ub294 \ubc00\ub3c4 \uc815\ubcf4 \uc5c6\uc774 \uc9c1\uc811 \ud658\uc0b0\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.':
+      currentGroup.id==='pressure'?'\uc9c4\uacf5 \ub2e8\uc704 Torr\uc640 mTorr\ub97c \ud3ec\ud568\ud569\ub2c8\ub2e4.':
+      currentGroup.id==='length'?'\ubc18\ub3c4\uccb4 \uce58\uc218\uc5d0 \uc0ac\uc6a9\ud558\ub294 nm, \u00b5m, mm, \u00c5, mil \ub2e8\uc704\ub97c \ud3ec\ud568\ud569\ub2c8\ub2e4.':
+      '\uc120\ud0dd\ud55c \ub2e8\uc704 \uc0ac\uc774\uc758 \uac12\uc744 \uc2e4\uc2dc\uac04\uc73c\ub85c \ubcc0\ud658\ud569\ub2c8\ub2e4.';
+  }
+  category.value='length';
+  category.addEventListener('change',function(){selectGroup(category.value);});
+  selectGroup('length');
+  input.addEventListener('input',convert);
+  fromSelect.addEventListener('change',convert);
+  toSelect.addEventListener('change',convert);
+  document.getElementById('swapBtn').addEventListener('click',function(){var from=fromSelect.value;fromSelect.value=toSelect.value;toSelect.value=from;convert();});
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var value=output.dataset.value;if(!value){status.textContent='\ubcf5\uc0ac\ud560 \uacb0\uacfc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4.';return;}
+    var text=value+' '+toSelect.value;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){status.textContent='\uacb0\uacfc\ub97c \ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4.';},fallback);}
+    else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');status.textContent='\uacb0\uacfc\ub97c \ubcf5\uc0ac\ud588\uc2b5\ub2c8\ub2e4.';}catch(e){status.textContent='\ubcf5\uc0ac\ub97c \uc9c0\uc6d0\ud558\uc9c0 \uc54a\ub294 \ud658\uacbd\uc785\ub2c8\ub2e4.'
+;}ta.remove();}
+  });
+
+  var themePalette={light:{bg:'#f6f7f9',card:'#ffffff',ink:'#20252c',muted:'#69727e',line:'#dfe3e8',accent:'#2457a6','accent-ink':'#ffffff','accent-bg':'#edf2fa',off:'#f1f3f6',offink:'#69727e',err:'#b3261e',ok:'#1e7b3a',top:'#ffffff',topink:'#20252c'},dark:{bg:'#14181d',card:'#1c2128',ink:'#e6e9ee',muted
+:'#a3adb9',line:'#303740',accent:'#8aafe8','accent-ink':'#101722','accent-bg':'#263449',off:'#252c35',offink:'#a3adb9',err:'#ffaaa5',ok:'#7fd39a',top:'#1c2128',topink:'#e6e9ee'}};
+  window.PGB_APP={path:'COM \u203a Utilities \u203a ET-02',leaf:'\ub2e8\uc704 \ud658\uc0b0',ver:'0.1.0',back:'#/com/util',keys:[],hub:'../../index.html',gb:'2.4.0-alpha.20',themes:themePalette,skin:'hub',home:'#/com/util'};
+  window.ET_MODULE={id:'ET-02',title:'\ub2e8\uc704 \ud658\uc0b0',version:'0.1.0',host:host,theme:theme,ready:true,convert:convert,groups:groups};
+})();
+
+;
+
+(function(){
+'use strict';
+var select=document.getElementById('toolNavigator');
+if(!select)return;
+var tools=[{"id":"ET-01","name":"Engineering Calculator","file":"et-01-engineering-calculator.html"},{"id":"ET-02","name":"Unit Converter","file":"et-02-unit-converter.html"},{"id":"ET-03","name":"Physical Constants","file":"et-03-physical-constants.html"},{"id":"ET-04","name":"Defect & Yield","file"
+:"et-04-defect-yield.html"},{"id":"ET-05","name":"Excel Data Processor","file":"et-05-excel-data-processor.html"},{"id":"ET-06","name":"Statistical Analysis","file":"et-06-statistical-analysis.html"},{"id":"ET-07","name":"Data Comparison","file":"et-07-data-comparison.html"},{"id":"ET-09","name":"Image Metrology"
+,"file":"et-09-image-metrology.html"},{"id":"ET-10","name":"Image OCR","file":"et-10-image-ocr.html"},{"id":"ET-11","name":"Dummy Data Generator","file":"et-11-dummy-data-generator.html"},{"id":"ET-12","name":"Ladder Game","file":"et-12-ladder-game.html"},{"id":"ET-13","name":"Pouch Time","file":"et-13-pouch-time.html"
+},{"id":"ET-14","name":"Pouch Gallery","file":"et-14-pouch-time-gallery.html"}];var current=window.ET_MODULE&&window.ET_MODULE.id;
+tools.forEach(function(tool){
+  if(tool.id===current)return;
+  var option=document.createElement('option');
+  option.value=tool.file;
+  option.textContent=tool.name;
+  select.appendChild(option);
+});
+select.addEventListener('change',function(){
+  if(this.value)location.href=this.value;
+  this.value='';
+});
+})();
+
+;
+(function(){window.addEventListener('storage',function(e){if(e.key==='pgb.toolkit.theme')document.documentElement.setAttribute('data-theme',e.newValue==='dark'?'dark':'light');});})();
+;
+
+(function(){
+  var button=document.getElementById('captureScreenBtn'); if(!button)return;
+  function inlineComputed(source,clone){
+    if(source.nodeType!==1||clone.nodeType!==1)return;
+    try{var cs=getComputedStyle(source);var rules=[];for(var i=0;i<cs.length;i++){var k=cs[i];rules.push(k+':'+cs.getPropertyValue(k));}clone.setAttribute('style',rules.join(';'));}
+    catch(e){}
+    if(source instanceof HTMLInputElement){clone.setAttribute('value',source.value);if(source.checked)clone.setAttribute('checked','checked');}
+    if(source instanceof HTMLTextAreaElement)clone.textContent=source.value;
+    if(source instanceof HTMLSelectElement){clone.querySelectorAll('option').forEach(function(o,i){if(source.options[i]&&source.options[i].selected)o.setAttribute('selected','selected');else o.removeAttribute('selected');});}
+    if(source instanceof HTMLCanvasElement){try{var img=document.createElement('img');img.src=source.toDataURL('image/png');img.width=source.width;img.height=source.height;img.style.cssText='width:'+source.getBoundingClientRect().width+'px;height:'+source.getBoundingClientRect().height+'px;';clone.replaceWith
+(img);}catch(e){}}
+    var a=source.children,b=clone.children;for(var j=0;j<Math.min(a.length,b.length);j++)inlineComputed(a[j],b[j]);
+  }
+  button.addEventListener('click',function(){
+    var old=button.disabled;button.disabled=true;button.setAttribute('aria-busy','true');
+    try{
+      var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+      var clone=document.body.cloneNode(true);inlineComputed(document.body,clone);
+      var cap=clone.querySelector('#captureScreenBtn');if(cap)cap.remove();
+      clone.style.cssText+=';margin:0;width:'+w+'px;height:'+h+'px;overflow:hidden;transform:translateY(-'+(window.scrollY||0)+'px);';
+      clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');var serialized=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="'+w+'" height="'+h+'"><foreignObject width="100%" height="100%">'+serialized+'</foreignObject></svg>';
+      var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();
+      img.onload=function(){try{var canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=h*2;var ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.drawImage(img,0,0,w,h);canvas.toBlob(function(png){if(!png){alert('PNG \ubcc0\ud658\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4.');return;}var a
+=document.createElement('a');a.href=URL.createObjectURL(png);a.download='EngineeringToolkit_'+(document.title||'screen').replace(/[\\/:*?"<>|]/g,'_')+'_'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);},'image/png');}catch(e){alert
+('\ud654\uba74 \ucea1\ucc98\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4: '+e.message);}finally{URL.revokeObjectURL(url);button.disabled=old;button.removeAttribute('aria-busy');}};
+      img.onerror=function(){URL.revokeObjectURL(url);button.disabled=old;button.removeAttribute('aria-busy');alert('\ud604\uc7ac \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c \ud654\uba74\uc744 PNG\ub85c \ubcc0\ud658\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.');};
+      img.src=url;
+    }catch(e){button.disabled=old;button.removeAttribute('aria-busy');alert('\ud654\uba74 \ucea1\ucc98\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4: '+e.message);}
+  });
+})();
+
+;
+// Tool Kit \uacf5\ud1b5 (\ubaa8\ub4c8 \uc2a4\ud06c\ub9bd\ud2b8 \ub2e4\uc74c): 1\ub2e8 \uba38\ub9ac\uae00 \u00b7 \ub3c4\uad6c \uc774\ub984(\uc601\uc5b4, \ubc88\ud638 \uc5c6\uc74c BK 2026-12-22) \u00b7 \uc571 \ubc14\ub85c\uac00\uae30 \u00b7 \ubcf4\uc548 \ubb38\uad6c \u00b7 \uc0ac\uc6a9 \uae30\ub85d
+(function () {
+  var C = window.TK || {}, LS = window.localStorage;
+  function get(k) { try { return JSON.parse(LS.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* \ubb34\uc2dc */ } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // \ud45c\uc2dc \ubb38\uad6c (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_BRAND \ub9cc. \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12(pgb.toolkit.appbrand).
+  // \uc608\uc804 \uad00\ub9ac\uc790 \uc785\ub825\uac12(pgb.toolkit.brand) \u00b7 Guide Book \uac12\uc740 \uc4f0\uc9c0 \uc54a\ub294\ub2e4
+  var BR = window.PGB_BRAND ? window.PGB_BRAND.read('pgb.toolkit.appbrand', ['mark', 'org', 'credit']) : { mark: '', org: '', credit: '' };
+  try { LS.removeItem('pgb.toolkit.brand'); } catch (e) { /* \ubb34\uc2dc */ }
+  function brand() { return BR; }
+  var PN = ['route1', 'route2', 'route3', 'route4'];
+  var POUCH = window.PGB_BRAND ? window.PGB_BRAND.read('pgb.toolkit.apppouch', PN, 'APP_POUCH') : {};
+  try { LS.removeItem('pgb.toolkit.pouch.routes'); } catch (e) { /* \ubb34\uc2dc */ } // \uc608\uc804 PC\ubcc4 \uad00\ub9ac\uc790 \uc785\ub825\uac12
+  // \ub3c4\uad6c \uc21c\uc11c \u00b7 \ucf1c\uc9d0 (\uccab \ud654\uba74 \uc124\uc815 pgb.toolkit.hub)
+  function ordered() {
+    var st = get('pgb.toolkit.hub') || {}, order = Array.isArray(st.order) ? st.order : [], en = st.enabled || {};
+    var ids = C.tools.map(function (t) { return t.id; });
+    order = order.filter(function (id) { return ids.indexOf(id) >= 0; });
+    ids.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+    return order.map(function (id) { return C.tools[ids.indexOf(id)]; }).filter(function (t) { return typeof en[t.id] === 'boolean' ? en[t.id] : !t.off; });
+  }
+  var TK = window.TKUI = { get: get, put: put, today: today, brand: brand, pouch: function () { return POUCH; }, ordered: ordered };
+  var top = document.querySelector('.et-global-top, header.top');
+  var hidden = top && (top.hidden || /host=cpkg/.test(location.search));
+  if (top && !hidden) {
+    var b = brand(), m = document.getElementById('tkMark');
+    if (m) { m.textContent = b.mark; m.hidden = !b.mark; }
+    var home = document.querySelector('.tk-brand, .brand-home');
+    if (b.org && home && !document.getElementById('tkOrg')) { var og = document.createElement('span'); og.id = 'tkOrg'; og.className = 'tk-org'; og.textContent = b.org; home.parentNode.insertBefore(og, home.nextSibling); }
+    // \uc571 \uc8fc\uc18c = \uccab \ud654\uba74 index.html \uc704\ucabd APP_LINKS (BK 2026-12-22). \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12, \uc5c6\uc73c\uba74 \ube4c\ub4dc \uae30\ubcf8\uac12
+    var up = C.page === 'hub' ? '' : '../', L = window.PGB_LINKS ? window.PGB_LINKS.read('pgb.toolkit.links', C.apps || {}).all : (C.apps || {});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tk-app]'), function (a) {
+      var u = L[a.getAttribute('data-tk-app')];
+      if (!u) { a.hidden = true; return; }
+      var rel = !/^[a-z]+:/i.test(u) && !/^\//.test(u);
+      a.href = (rel ? up : '') + (window.PGB_LINKS ? window.PGB_LINKS.join(u) : u);
+    });
+    // [\uc0c8 \ud0ed] = \uc9c0\uae08 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c \ud558\ub098 \ub354 (BK 2026-12-24: \uc571 \uc774\ub3d9\uc740 \uac19\uc740 \ud0ed)
+    var ls = document.querySelectorAll('[data-tk-app]'), nt = document.createElement('a');
+    nt.className = 'tk-link tk-new'; nt.id = 'tkNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c'; nt.textContent = '\uc0c8 \ud0ed'; nt.href = location.href;
+    nt.addEventListener('click', function () { nt.href = location.href; });
+    if (ls.length) ls[ls.length - 1].parentNode.insertBefore(nt, ls[ls.length - 1].nextSibling);
+  }
+  if (C.page !== 'hub') {
+    var me = null;
+    C.tools.forEach(function (t) { if (t.id === C.id) me = t; });
+    var sel = document.getElementById('toolNavigator');
+    if (sel) {
+      sel.textContent = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '\ub3c4\uad6c \uc120\ud0dd\u2026'; sel.appendChild(o0);
+      ordered().forEach(function (t, i) {
+        var o = document.createElement('option'); o.value = t.file; o.textContent = t.en;
+        if (t.id === C.id) { o.disabled = true; o.textContent += '  (\uc9c0\uae08)'; }
+        sel.appendChild(o);
+      });
+      sel.value = '';
+    }
+    if (me) {
+      document.title = me.en + ' - Tool Kit';
+      var h = document.querySelector('main h1');
+      if (h) {
+        var tn = null;
+        Array.prototype.forEach.call(h.childNodes, function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) tn = n; });
+        if (tn) tn.nodeValue = me.en; else h.appendChild(document.createTextNode(me.en));
+      }
+    }
+    // Pouch Time \ub178\uc120 (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_POUCH \ub9cc. \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12
+    if (C.id === 'ET-14') {
+      Array.prototype.forEach.call(document.querySelectorAll('.route-icon-card'), function (btn, i) {
+        var r = POUCH['route' + (i + 1)]; if (!r) return;
+        var f = r.split('|').map(function (x) { return x.trim(); });
+        var s = btn.querySelector('strong'), sm = btn.querySelector('small');
+        if (f[0] && s) s.textContent = f[0];
+        if (f[1] && sm) sm.textContent = f[1];
+        if (f[2] && /^[\w.-]+\.(png|jpe?g)$/i.test(f[2])) btn.setAttribute('data-image', f[2]);
+        btn.setAttribute('data-title', (s ? s.textContent : '') + (sm && sm.textContent ? ' (' + sm.textContent + ')' : ''));
+      });
+    }
+  }
+  // \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (BK 2026-12-24): \ub3c4\uad6c\uac00 window.TKDIG = [[\ub2e4\uc2dc \uadf8\ub9ac\uae30, \uad6c\ubd84, \uc774\ub984], \u2026] \ub97c \ub0b4\ub193\uc73c\uba74 \uc81c\ubaa9 \uc904 \uc624\ub978\ucabd\uc5d0 \uace0\ub974\uae30 \uce78
+  if (window.TKDIG && window.PGB_NUM) {
+    var hd = document.querySelector('main .heading') || document.querySelector('main h1');
+    var dw = document.createElement('span'); dw.className = 'tk-digs'; dw.id = 'tkDigs';
+    window.TKDIG.forEach(function (x) { dw.appendChild(window.PGB_NUM.pick(x[0], x[1], x[2])); });
+    if (hd) hd.appendChild(dw);
+  }
+  // \ub123\uc740 \uc790\ub8cc\uac00 \uc788\uc73c\uba74 \ub098\uac00\uae30 \uc804\uc5d0 \ud55c \ubc88 \ubb3b\ub294\ub2e4 (BK 2026-12-24, \uc571 \uc774\ub3d9\uc774 \uac19\uc740 \ud0ed\uc73c\ub85c \ubc14\ub00c\uc5b4 \uc790\ub8cc\uac00 \uc0ac\ub77c\uc9c8 \uc218 \uc788\uc74c). \uc790\ub8cc\ub294 \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c \uc774 \ud654\uba74\uc5d0\ub9cc \uc788\ub2e4
+  if (['ET-05', 'ET-06', 'ET-07', 'ET-09', 'ET-10'].indexOf(C.id) >= 0) {
+    var has = false;
+    var mark = function (e) { var t = e.target; if (e.type === 'drop' || (t && ((t.type === 'file' && t.files && t.files.length) || (t.tagName === 'TEXTAREA' && t.value.trim())))) has = true; };
+    ['change', 'input', 'drop'].forEach(function (k) { document.addEventListener(k, mark, true); });
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#resetBtn, #clearBtn')) has = false; });
+    window.addEventListener('beforeunload', function (e) { if (has) { e.preventDefault(); e.returnValue = ''; } });
+  }
+  // \uc0ac\uc6a9 \uae30\ub85d (spec/62 4\uc7a5): \ud654\uba74\ubcc4 \uc5f0 \ud69f\uc218 \u00b7 \ub9c8\uc9c0\ub9c9 \ub0a0\uc9dc\ub9cc. \uc785\ub825\uac12 \u00b7 \uce21\uc815\uac12\uc740 \ub0a8\uae30\uc9c0 \uc54a\ub294\ub2e4
+  try {
+    var u = get('pgb.toolkit.usage') || {}, k = C.page === 'hub' ? 'home' : C.id, v = u[k] || [0, ''];
+    u[k] = [v[0] + 1, today()]; put('pgb.toolkit.usage', u);
+  } catch (e) { /* \ubb34\uc2dc */ }
+})();
+
+;window.__tkReady = Date.now();
+
+</script>
+</body>
+</html>

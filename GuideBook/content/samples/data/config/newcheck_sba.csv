@@ -1,0 +1,17 @@
+﻿#,항목,단위,LSL,Target,USL,비고
+1,Ball 지름,mm,0.20,0.40,0.60,Mask 구멍 · Head 를 바꿔야 하는 크기인지 먼저 확인
+2,Ball Pitch,mm,0.40,0.65,,좁을수록 Bridge 여유가 줄어듦
+3,Ball 지름 / SRO,-,1.10,1.20,1.40,작으면 Ball 이 퍼져 높이가 낮아짐 · 크면 접합 면적이 작아짐
+4,Ball 사이 간격 (Reflow 뒤),µm,150,200,,Pitch 에서 Reflow 뒤 최대 지름을 뺀 값 · Bridge 위험
+5,Ball 과 Package 끝 거리,mm,0.20,0.30,,짧으면 Saw 때 Ball 이 닿음
+6,Strip 두께 (Mold 포함),mm,0.30,0.60,1.20,두꺼우면 데워지는 것이 늦음 · Profile 을 다시 확인
+7,Strip Warpage (상온),mm,,0.5,1.5,크면 Flux 전사 · Ball 탑재에서 빠짐
+8,기판 신축 (Strip 길이 기준),µm,,30,60,크면 한쪽 끝으로 갈수록 Ball Offset 이 커짐
+9,Pad Au 두께 (Ni/Au 일 때),µm,,0.3,0.5,두꺼우면 Au 취화 · OSP 는 비움
+10,Flux Dot 지름 / SRO,%,70,85,100,작으면 비젖음 · 크면 번짐과 Bridge
+11,Reflow Peak 온도,°C,235,245,255,이 제품에 온도 센서를 붙여 잰 값으로
+12,TAL (액상선 위 시간),s,40,60,90,짧으면 젖음 부족 · 길면 IMC 과성장
+13,Reflow 분위기 O2,ppm,,500,1000,N2 Reflow 쓸 때
+14,Reflow 횟수 (실장까지 합계),회,,2,3,많으면 IMC · P-rich 층이 두꺼워짐
+15,Ball Height,µm,200,280,350,Ball 지름 · SRO 로 먼저 계산해 봄 (Ball Height Simulator)
+16,Coplanarity,µm,,40,80,크면 고객 실장에서 Open · HIP 위험

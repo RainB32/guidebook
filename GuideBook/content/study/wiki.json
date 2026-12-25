@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "note": "Study 용어 → 영문 위키백과 문서 이름 (en.wikipedia.org/wiki/<이름>). 과정 원고(@terms) 넷째 칸이 없을 때 여기서 찾는다. 손으로 고쳐도 됨",
+ "wiki": {
+  "SBA": "Ball_grid_array",
+  "OSP": "Organic_solderability_preservative",
+  "ENIG": "Electroless_nickel_immersion_gold",
+  "ENEPIG": "Electroless_nickel_immersion_gold",
+  "SAC": "Solder",
+  "IMC": "Intermetallic",
+  "β-Sn": "Tin",
+  "SMD / NSMD": "Solder_mask",
+  "ECM": "Electrochemical_migration",
+  "CAF": "Conductive_anodic_filament",
+  "MSL": "Moisture_sensitivity_level",
+  "GR&R": "ANOVA_gauge_R&R",
+  "IC": "Ion_chromatography",
+  "TAL": "Reflow_soldering",
+  "Ball Collapse": "Surface_tension",
+  "Non-wetting": "Wetting",
+  "De-wetting": "Dewetting",
+  "Coplanarity": "Coplanarity"
+ }
+}

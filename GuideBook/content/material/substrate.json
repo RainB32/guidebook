@@ -1,0 +1,2762 @@
+{
+ "ver": "0.1",
+ "refs": [
+  {
+   "id": "S1",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Non-haloganated Low CTE BT Resin Laminate for IC Plastic Packages (물성 표)",
+   "by": "Mitsubishi Gas Chemical",
+   "y": "2026 확인",
+   "url": "https://d3nxinunz3v6qf.cloudfront.net/eng/products/sc/btprint/lineup/hfbt.html",
+   "note": "Core · Prepreg 등급별 CTE(XY) · Tg · 탄성률 · 흡습(85 °C/85 %RH 168 h) · Peel(12 µm Cu). 대표값"
+  },
+  {
+   "id": "S2",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Low CTE Ultra-thin IC substrate materials R-G515S / R-G515E",
+   "by": "Panasonic Industry",
+   "y": "2026 확인",
+   "url": "https://industrial.panasonic.com/ww/products/pt/lexcm-gx/lexcmgxrg515",
+   "note": "Glass Cloth 만 저 CTE 로 바꾸면 CTE 6~8 → 4~6 ppm/°C, 탄성률 24 → 28 GPa. 대표값(보증값 아님)"
+  },
+  {
+   "id": "S3",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Numerical Analysis on the Design Variables and Thickness Deviation Effects on Warpage of Substrate for FCCSP",
+   "by": "S. Cho, H. Jung, O. Bae",
+   "y": "J. Microelectron. Packag. Soc. 19(3) 57-62, 2012",
+   "url": "https://www.koreascience.or.kr/article/JAKO201202950479913.pdf",
+   "note": "4층 FCCSP 기판 해석. Core 재료의 영향이 가장 크고, 두께 편차가 나쁘게 겹치면 휨이 최대 약 40 % 커짐. 두께 편차 중에서는 PPG 가 가장 크고 SR 이 가장 작음. Core · PPG · Cu · SR 물성 표"
+  },
+  {
+   "id": "S4",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Study on Design Parameters of Substrate for PoP to Reduce Warpage Using Finite Element Method",
+   "by": "S. Cho, S. Lee",
+   "y": "J. Microelectron. Packag. Soc. 27(3) 61-67, 2020",
+   "doi": "10.6117/kmeps.2020.27.3.061",
+   "url": "https://koreascience.kr/article/JAKO202030363186871.page?lang=en",
+   "note": "칩을 올리면 기판 휨 방향이 바뀔 수 있음. 맨 기판은 안쪽 Cu 층(Cu1 · Cu4) → 아랫면 SR 두께 · PPG 두께 순으로 먼저 관리"
+  },
+  {
+   "id": "S5",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "JPCA Show 2023 Pamphlet: 패키지 기판용 Solder Resist",
+   "by": "Taiyo Ink",
+   "y": "2023",
+   "url": "https://www.taiyo-hd.co.jp/_cms/wp-content/uploads/2023/05/TAIYOINK-JPCA-Show2023-Pamphlet-data.pdf",
+   "note": "SR 등급별 Tg(TMA) · CTE · 탄성률 · 신율. 표 배열이 흐트러진 PDF 라 SR3 계열 짝은 위치로 맞춤"
+  },
+  {
+   "id": "S6",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Effects of curing condition and solder mask on substrate warpage: an experimental and simulation study",
+   "by": "G. Fan 외",
+   "y": "J. Mater. Sci.: Mater. Electron. 35, 1734, 2024",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_journals_3105559942",
+   "note": "초록 확인. 경화 조건보다 SR 의 종류 · 두께가 맨 기판 휨에 더 크게 작용"
+  },
+  {
+   "id": "S7",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Warpage Issues and Assembly Challenges Using Coreless Package Substrate",
+   "by": "J. Kim 외 (Samsung Electro-Mechanics)",
+   "y": "IPC APEX EXPO 2012",
+   "url": "https://www.electronics.org/system/files/technical_resource/E5%26S33_01.pdf",
+   "note": "0.3 mm 6층 Coreless. 리플로 피크에서 휨 변화가 얇은 Core 기판보다 25~50 % 큼. 저 CTE 재료(46 → 19 ppm)로 처음 휨 약 20 % ↓. 위아래 CTE 를 맞춘 설계가 가장 좋음"
+  },
+  {
+   "id": "S8",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Moisture Absorption Properties of Laminates Used in Chip Packaging Applications",
+   "by": "G. Smith, N. Androff, J. Kamla (Isola)",
+   "y": "IPC Expo 1997",
+   "url": "https://www.isola-group.com/wp-content/uploads/Moisture-Absorption-Properties-of-Laminates-Used-in-Chip-Packaging-Applications.pdf",
+   "note": "포화 흡습 85/85 약 0.5 %, 85/60 약 0.3 %. 확산 계수 85 °C 약 2×10⁻⁸ cm²/s, 활성화 에너지 9.4~10.1 kcal/mol. Cu 가 덮인 면으로는 거의 드나들지 못함"
+  },
+  {
+   "id": "S9",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Effect of Conductor Surface Roughness upon Measured Loss and Extracted Values of PCB Laminate Material Dissipation Factor",
+   "by": "S. Hinaga (Cisco), M. Koledintseva 외 (Missouri S&T)",
+   "y": "IPC APEX EXPO (발표 연도 미표기)",
+   "url": "https://www.electronics.org/system/files/technical_resource/E8%26S20_02.pdf",
+   "note": "Cu Foil 거칠기 Ra: 표준 7~8, VLP 3~4, HVLP 1.5~2 µm. 10 GHz 도체 손실 1.807(HVLP) ~ 2.707(표준) Np/m, 약 50 % 차이"
+  },
+  {
+   "id": "S10",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Preparation of an ultra-low profile and high peel strength copper foil with rice-grain microstructures",
+   "by": "L. Wang 외",
+   "y": "Materials Advances 4, 6621-6626, 2023",
+   "url": "https://pubs.rsc.org/en/content/articlepdf/2023/ma/d3ma00565h",
+   "note": "Rz 1.05 → 1.63 µm 로 조금만 거칠게(표면적 1.02 → 1.52배) 해도 Peel 0.05 → 0.50 N/mm. 거칠기 숫자보다 돌기 모양과 표면적이 접착을 정함"
+  },
+  {
+   "id": "S11",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Effect of Ni(P) Layer Thickness on Interface Reaction and Reliability of Ultrathin ENEPIG Surface Finish",
+   "by": "P. Chi 외",
+   "y": "Materials 14(24) 7874, 2021",
+   "url": "https://www.mdpi.com/1996-1944/14/24/7874/html",
+   "note": "TC(-40~125 °C) 단선: OSP 1124회, 초박 ENEPIG(Ni 0.112 µm) 1602회, 나머지는 끊기지 않음. Drop: 초박 ENEPIG 20회 · Ni/Au 15회 파단, OSP · 표준 ENEPIG 는 30회 통과"
+  },
+  {
+   "id": "S12",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Packaging Reliability Effect of ENIG and ENEPIG Surface Finishes in Board Level Thermal Test under Long-Term Aging and Cycling",
+   "by": "Auburn Univ. 연구진",
+   "y": "Materials 10(5) 451, 2017",
+   "url": "https://www.mdpi.com/1996-1944/10/5/451",
+   "note": "10 mm · 0.4 mm Pitch BGA. 125 °C 12개월 뒤 SAC305 특성 수명 ENIG 약 2671 · ENEPIG 약 2536회. 두 표면처리 차이는 작음(보드 쪽 표면처리 시험)"
+  },
+  {
+   "id": "S13",
+   "kind": "업계 기사",
+   "grade": "B",
+   "t": "The Plating Forum: The IPC Surface Finish Specifications",
+   "by": "G. Milad (Uyemura), I-Connect007",
+   "y": "2021",
+   "url": "https://iconnect007.com/index.php/article/129297/the-plating-forum-the-ipc-surface-finish-specifications/129300?skin=pcb",
+   "note": "ENIG: Ni 3~6 · Au 0.04~0.10 µm. ENEPIG: Ni 3~6 · Pd 0.05~0.30 · Au 0.03~0.07 µm. PCB 규격이라 패키지 기판 사양과 다를 수 있음"
+  },
+  {
+   "id": "S14",
+   "kind": "학회 논문",
+   "grade": "B",
+   "t": "Study on Solder Joint Reliability of Fine Pitch CSP",
+   "by": "Y. Liang 외 (Flextronics)",
+   "y": "IPC APEX EXPO 2014",
+   "url": "https://www.electronics.org/system/files/technical_resource/E15%26S15_03.pdf",
+   "note": "SMD 는 NSMD 보다 피로 수명이 최대 70 % 짧을 수 있다고 적음(발표 자료). 대신 SMD 는 Pad 가 덜 뜯기고 NSMD 는 Rework 때 벗겨지기 쉬움"
+  },
+  {
+   "id": "S15",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Evaluation of Fatigue Strength for Solder Joints on NSMD Pads in Electronic Packages",
+   "by": "Y. Naka 외",
+   "y": "J. Solid Mech. Mater. Eng. 6(5) 339-350, 2012",
+   "doi": "10.1299/jmmp.6.339",
+   "url": "https://www.jstage.jst.go.jp/article/jmmp/6/5/6_339/_article",
+   "note": "초록 확인. 열 사이클 수명은 대체로 NSMD 가 길고, 균열이 자라는 모양이 달라서임"
+  },
+  {
+   "id": "S16",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "As-Shipped vs. Mounted Height for BGA and LGA Packages",
+   "by": "R. Darveaux 외 (Skyworks)",
+   "y": "Circuits Assembly, 2018",
+   "url": "https://circuitsassembly.com/ca/editorial/menu-features/30567-determining-standoff-1901.html",
+   "note": "부피 보존 + 잘린 구 모양으로 Ball 높이를 구하는 방법. 저자들은 대체로 10 % 안에서 맞는다고 함"
+  },
+  {
+   "id": "S17",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Effect of stand-off height on the shear strength of ball grid array solder joints under varying pad sizes",
+   "by": "SN Applied Sciences 게재 논문",
+   "y": "2018",
+   "doi": "10.1007/s42452-018-0044-5",
+   "url": "https://link.springer.com/doi/10.1007/s42452-018-0044-5",
+   "note": "SAC405, Pad 19~24 mil. Pad 가 클수록 Shear 강도가 높고 Standoff 는 낮아짐"
+  },
+  {
+   "id": "S18",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Use and Handling of Semiconductor Packages With ENIG Pad Finishes (SPRAA55)",
+   "by": "Texas Instruments",
+   "y": "2004",
+   "url": "https://www.ti.com/lit/an/spraa55/spraa55.pdf",
+   "note": "Black Pad: Immersion Au 가 붙는 동안 아래 Ni 가 부식되는 것이 일반적 원인"
+  },
+  {
+   "id": "S19",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Bonding Strength of Cu/SnAgCu Joint Measured with Thermal Degradation of OSP Surface Finish",
+   "by": "W.S. Hong, J.S. Jung, C.M. Oh",
+   "y": "J. Microelectron. Packag. Soc. 19(1), 2012",
+   "doi": "10.6117/kmeps.2012.19.1.047",
+   "url": "https://doi.org/10.6117/kmeps.2012.19.1.047",
+   "note": "반복 리플로에서 OSP 평균 두께가 줄었다가 다시 늘고, 6회 뒤에는 거칠어지며 얇은 곳이 생김"
+  },
+  {
+   "id": "S20",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Influence of Pd Thickness on Micro Void Formation of Solder Joints in ENEPIG Surface Finish",
+   "by": "D.-W. Shin 외",
+   "y": "IPC APEX EXPO 2012",
+   "url": "https://www.ipc.org/system/files/technical_resource/E5%26S34_03.pdf",
+   "note": "Pd 0.08~0.32 µm 시험. Pd 가 두꺼울수록 IMC 둘레 Micro-void 증가, 그 조건에서 상한 0.16 µm"
+  },
+  {
+   "id": "S21",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Study of Five Substrate Pad Finishes for the Co-design of Solder Joint Reliability under Board-level Drop and Temperature Cycling Test Conditions",
+   "by": "W. Sun 외 (UTAC)",
+   "y": "ICEPT 2008",
+   "url": "https://www.utacgroup.com/wp-content/uploads/2019/09/SunW_ICEPT08_Drop.pdf",
+   "note": "전해 Ni/Au 는 Drop 에서 가장 약하고 TC 에서 가장 강했음. 시험이 바뀌면 표면처리 순위도 바뀜"
+  },
+  {
+   "id": "S22",
+   "kind": "업계 기사",
+   "grade": "B",
+   "t": "PCBs Are Moisture-Sensitive Devices",
+   "by": "R. Heimsch, PCB007",
+   "y": "2018",
+   "url": "https://iconnect007.com/article/112533/",
+   "note": "Bake 는 OSP 막을 상하게 하므로 권하지 않음"
+  },
+  {
+   "id": "S23",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Effect of Electroless Nickel/Immersion Gold Finishing on BGA Solder Joints",
+   "by": "T. Sugizaki 외",
+   "y": "J. Jpn. Inst. Electron. Packag. 4(2) 124, 2001",
+   "doi": "10.5104/jiep.4.124",
+   "url": "https://www.jstage.jst.go.jp/article/jiep1998/4/2/4_2_124/_article",
+   "note": "초록 확인. P 가 낮은 Ni + Ni 표면이 덜 상하는 Immersion Au 조합이 유리"
+  },
+  {
+   "id": "S24",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Electronic Packaging Enhancement Engineered by Reducing the Bonding Temperature via Modified Cure Cycles",
+   "by": "S.Y. Park 외",
+   "y": "ACS Appl. Mater. Interfaces 15(8), 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982811",
+   "note": "공개 EMC 한 종: Tg 145 °C, CTE 8.2 / 26.5 ppm/°C, 탄성률 30.7 GPa(25 °C) · 1.85 GPa(150 °C). 층 구성 비교의 EMC 입력값"
+  },
+  {
+   "id": "SM",
+   "kind": "모델 식",
+   "grade": "A",
+   "t": "적층판 이론 (Classical Lamination Theory) · 바이메탈 식(Timoshenko 1925)",
+   "by": "고전 모델 (교과서 식)",
+   "y": "-",
+   "url": "",
+   "note": "층마다 E · ν · CTE · 두께로 늘어남과 휨을 함께 푼다. 층은 끝없이 넓고 서로 완전히 붙어 있다고 본다"
+  }
+ ],
+ "mats": {
+  "core": [
+   {
+    "id": "cstd",
+    "n": "일반",
+    "a": 14,
+    "a2": 14,
+    "E": 28,
+    "E2": 18,
+    "tg": 220,
+    "src": "S3"
+   },
+   {
+    "id": "cmid",
+    "n": "중간 CTE (HL832NS)",
+    "a": 10,
+    "a2": 3,
+    "E": 27,
+    "E2": null,
+    "tg": 230,
+    "mo": 0.31,
+    "peel": 1.0,
+    "src": "S1"
+   },
+   {
+    "id": "cnsr",
+    "n": "중간 CTE (R-G515E)",
+    "a": 7,
+    "a2": 7,
+    "E": 24,
+    "E2": null,
+    "tg": 230,
+    "src": "S2"
+   },
+   {
+    "id": "clow",
+    "n": "저 CTE (HL832NSF LCA)",
+    "a": 3,
+    "a2": 2,
+    "E": 34,
+    "E2": null,
+    "tg": 270,
+    "mo": 0.35,
+    "peel": 0.8,
+    "src": "S1"
+   }
+  ],
+  "ppg": [
+   {
+    "id": "pstd",
+    "n": "일반",
+    "a": 14,
+    "a2": 14,
+    "E": 16,
+    "E2": 8,
+    "tg": 220,
+    "src": "S3"
+   },
+   {
+    "id": "pmid",
+    "n": "중간",
+    "a": 12,
+    "a2": 12,
+    "E": 19,
+    "E2": 10,
+    "tg": 250,
+    "src": "S3"
+   },
+   {
+    "id": "plow",
+    "n": "저 CTE (GHPL-830SR)",
+    "a": 8.3,
+    "a2": 3,
+    "E": 21,
+    "E2": null,
+    "tg": 160,
+    "mo": 0.25,
+    "peel": 1.0,
+    "src": "S1"
+   }
+  ],
+  "sr": [
+   {
+    "id": "sstd",
+    "n": "일반",
+    "a": 60,
+    "a2": 60,
+    "E": 4,
+    "tg": null,
+    "src": "S3"
+   },
+   {
+    "id": "saz",
+    "n": "고 Tg (AZ5-F)",
+    "a": 42.5,
+    "a2": null,
+    "E": 4.25,
+    "tg": 180,
+    "src": "S5"
+   },
+   {
+    "id": "slow",
+    "n": "저 CTE (AUS SR3)",
+    "a": 17.5,
+    "a2": 75,
+    "E": 9,
+    "tg": 155,
+    "src": "S5"
+   }
+  ],
+  "cu": {
+   "a": 16.7,
+   "E": 110,
+   "nu": 0.34,
+   "src": "S3"
+  },
+  "emc": {
+   "a": 8.2,
+   "a2": 26.5,
+   "E": 30.7,
+   "E2": 1.85,
+   "tg": 145,
+   "nu": 0.25,
+   "src": "S24"
+  }
+ },
+ "props": [
+  [
+   "HL832NX (A)",
+   "Core",
+   14,
+   5,
+   200,
+   28,
+   0.44,
+   0.85,
+   "S1"
+  ],
+  [
+   "HL832NS",
+   "Core",
+   10,
+   3,
+   230,
+   27,
+   0.31,
+   1.0,
+   "S1"
+  ],
+  [
+   "HL832NS LC",
+   "Core",
+   7,
+   3,
+   230,
+   30,
+   0.3,
+   1.0,
+   "S1"
+  ],
+  [
+   "HL832NSR LCA",
+   "Core",
+   4.5,
+   2,
+   210,
+   33,
+   0.32,
+   1.0,
+   "S1"
+  ],
+  [
+   "HL832NSF LCA",
+   "Core",
+   3,
+   2,
+   270,
+   34,
+   0.35,
+   0.8,
+   "S1"
+  ],
+  [
+   "HL832NSA LCA",
+   "Core",
+   1,
+   0.5,
+   270,
+   31,
+   0.39,
+   0.6,
+   "S1"
+  ],
+  [
+   "R-G515E (일반 Glass)",
+   "Core",
+   7,
+   null,
+   230,
+   24,
+   null,
+   null,
+   "S2"
+  ],
+  [
+   "R-G515S (저 CTE Glass)",
+   "Core",
+   5,
+   null,
+   230,
+   28,
+   null,
+   null,
+   "S2"
+  ],
+  [
+   "Core A (해석 입력값)",
+   "Core",
+   14,
+   null,
+   220,
+   28,
+   null,
+   null,
+   "S3"
+  ],
+  [
+   "Core B (해석 입력값)",
+   "Core",
+   11,
+   null,
+   265,
+   29,
+   null,
+   null,
+   "S3"
+  ],
+  [
+   "GHPL-830SR",
+   "Prepreg",
+   8.3,
+   3,
+   160,
+   21,
+   0.25,
+   1.0,
+   "S1"
+  ],
+  [
+   "GHPL-830SR LC",
+   "Prepreg",
+   6.3,
+   2,
+   160,
+   22,
+   0.25,
+   1.0,
+   "S1"
+  ],
+  [
+   "Prepreg A (해석 입력값)",
+   "Prepreg",
+   14,
+   null,
+   220,
+   16,
+   null,
+   null,
+   "S3"
+  ],
+  [
+   "Prepreg B (해석 입력값)",
+   "Prepreg",
+   12,
+   null,
+   250,
+   19,
+   null,
+   null,
+   "S3"
+  ],
+  [
+   "SR (해석 입력값)",
+   "Solder Resist",
+   60,
+   null,
+   null,
+   4,
+   null,
+   null,
+   "S3"
+  ],
+  [
+   "AUS AZ5-F",
+   "Solder Resist",
+   42.5,
+   null,
+   180,
+   4.25,
+   null,
+   null,
+   "S5"
+  ],
+  [
+   "AUS HE1",
+   "Solder Resist",
+   34,
+   null,
+   169,
+   5.9,
+   null,
+   null,
+   "S5"
+  ],
+  [
+   "AUS SR3",
+   "Solder Resist",
+   17.5,
+   75,
+   155,
+   9,
+   null,
+   null,
+   "S5"
+  ],
+  [
+   "Cu",
+   "Cu",
+   16.7,
+   null,
+   null,
+   110,
+   0,
+   null,
+   "S3"
+  ],
+  [
+   "EMC (공개 한 종)",
+   "EMC",
+   8.2,
+   26.5,
+   145,
+   30.7,
+   null,
+   null,
+   "S24"
+  ]
+ ],
+ "propNote": "업체 대표값과 논문 입력값이다. Core · Prepreg 의 α2 가 α1 보다 작은 것은 Tg 를 넘으면 수지가 물러져 Glass Cloth 가 늘어남을 붙잡기 때문이다. 두께 방향(Z)은 반대로 수지가 정해서 한 해석 입력값이 Tg 아래 45, 위 100~150 ppm/°C 로 크고, 이것이 Via 를 당긴다.",
+ "rough": {
+  "cap": "Cu Foil 거칠기와 도체 손실 (10 GHz)",
+  "src": "S9",
+  "rows": [
+   [
+    "표준",
+    "7~8",
+    "2.707 (표준 + CZ 처리)"
+   ],
+   [
+    "VLP",
+    "3~4",
+    "-"
+   ],
+   [
+    "HVLP",
+    "1.5~2",
+    "1.807 (HVLP + 산화 처리)"
+   ]
+  ],
+  "peel": {
+   "src": "S10",
+   "rows": [
+    [
+     "매끈한 VLP",
+     "0.11",
+     "1.05",
+     "1.02",
+     "0.05"
+    ],
+    [
+     "미세 돌기 VLP",
+     "0.21",
+     "1.63",
+     "1.52",
+     "0.50"
+    ]
+   ]
+  }
+ },
+ "cols": [
+  [
+   "cte",
+   "CTE"
+  ],
+  [
+   "stiff",
+   "강성"
+  ],
+  [
+   "warp",
+   "휨"
+  ],
+  [
+   "adh",
+   "접착"
+  ],
+  [
+   "moist",
+   "수분"
+  ],
+  [
+   "loss",
+   "신호 손실"
+  ],
+  [
+   "joint",
+   "솔더 접합"
+  ]
+ ],
+ "fac": [
+  {
+   "id": "core_t",
+   "g": "두께",
+   "n": "Core 두께",
+   "w": "휨 강성은 두께의 세제곱에 가깝게 움직인다. Core 는 층 가운데 가장 두꺼워 이 값을 거의 혼자 정한다.",
+   "up": {
+    "s": [
+     "굽힘 강성이 크게 늘어 같은 힘에 덜 휜다",
+     "수분이 들어가고 나오는 시간이 두께의 제곱으로 길어진다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "성형 뒤 휨이 작아지고 금형 · 이송에서 평평하다",
+      "T-MD",
+      "d-warpage"
+     ],
+     [
+      "WB",
+      "받침이 단단해 초음파 · 힘이 고르게 전달된다",
+      "WB",
+      "d-nsol"
+     ],
+     [
+      "SMT · SBA",
+      "Bake 시간을 늘려야 같은 만큼 마른다",
+      "SBA",
+      "popcorn-delamination"
+     ],
+     [
+      "SS",
+      "자르는 깊이가 늘어 Blade 부하와 Glass 뽑힘이 는다",
+      "SS",
+      "sing-defect-fiber-pullout"
+     ]
+    ],
+    "d": [
+     "패키지가 두꺼워진다",
+     "Via 가 길어져 두께 방향 늘어남을 더 받는다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "굽힘 강성이 빠르게 떨어진다",
+     "EMC · Cu · SR 의 작은 불균형도 휨으로 드러난다"
+    ],
+    "p": [
+     [
+      "FCM",
+      "리플로 중 휨으로 범프가 뜨거나 붙는다",
+      "FCM",
+      "d-warp-open"
+     ],
+     [
+      "SBA",
+      "Vacuum · Pin 높이가 자리마다 달라 Flux 와 Ball 이 고르지 않다",
+      "SBA",
+      "missing-ball"
+     ],
+     [
+      "C-MD · T-MD",
+      "성형 뒤 휨과 이송 걸림",
+      "C-MD",
+      "d-warpage"
+     ],
+     [
+      "SMT",
+      "인쇄 때 받침 틈으로 Paste 두께가 흔들린다",
+      "SMT",
+      "d-insufficient"
+     ]
+    ],
+    "d": [
+     "얇은 패키지를 만들 수 있다",
+     "고객 리플로에서 휨이 커져 Open · Bridge 위험"
+    ]
+   },
+   "src": [
+    "S3",
+    "S7",
+    "SM",
+    "S8"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "±",
+    "stiff": "+",
+    "warp": "-",
+    "adh": "0",
+    "moist": "+",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "온도별 휨(Shadow Moiré), 두께 편차 지도"
+  },
+  {
+   "id": "ppg_t",
+   "g": "두께",
+   "n": "Prepreg 두께",
+   "w": "층 사이 절연과 배선 사이 채움을 맡는다. 한 해석에서는 두께 편차 중 PPG 가 휨에 가장 크게 작용했다.",
+   "up": {
+    "s": [
+     "절연 거리가 늘고 배선 사이가 잘 메워진다",
+     "바깥 Cu 가 가운데에서 멀어져 굽힘 강성이 는다",
+     "수지가 많아 CTE 가 오르는 쪽"
+    ],
+    "p": [
+     [
+      "SS",
+      "자르는 면에 Glass · 수지가 늘어 측면이 거칠어진다",
+      "SS",
+      "sing-defect-fiber-pullout"
+     ],
+     [
+      "C-MD · T-MD",
+      "위아래 두께가 다르면 휨으로 나온다",
+      "T-MD",
+      "d-warpage"
+     ]
+    ],
+    "d": [
+     "임피던스가 바뀌므로 배선 폭을 다시 맞춘다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "배선 사이가 덜 메워져 층 사이 빈틈이 생길 수 있다",
+     "절연 거리가 줄어 누설에 약해진다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "빈틈에 남은 수분이 리플로에서 부푼다",
+      "SBA",
+      "popcorn-delamination"
+     ],
+     [
+      "SS",
+      "빈틈이 있는 층에서 절단 뒤 벌어짐",
+      "SS",
+      "sing-defect-delamination"
+     ]
+    ],
+    "d": [
+     "얇아지지만 층 사이 절연 신뢰성을 확인해야 한다"
+    ]
+   },
+   "src": [
+    "S3",
+    "SM"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "+",
+    "stiff": "+",
+    "warp": "±",
+    "adh": "+",
+    "moist": "+",
+    "loss": "±",
+    "joint": "0"
+   },
+   "see": "단면에서 층마다 남은 두께, 층 두께 편차"
+  },
+  {
+   "id": "cu_t",
+   "g": "두께",
+   "n": "Cu 두께",
+   "w": "Cu 는 기판에서 가장 단단하고(110 GPa) CTE 가 EMC · 칩보다 크다.",
+   "up": {
+    "s": [
+     "강성과 CTE 가 함께 오른다",
+     "열이 잘 퍼진다",
+     "위아래 잔동률이 다르면 그 차이가 더 세게 휨으로 나온다"
+    ],
+    "p": [
+     [
+      "SS",
+      "연한 Cu 를 더 많이 잘라 Cu 밀림 · Burr 가 는다",
+      "SS",
+      "sing-defect-copper-smear"
+     ],
+     [
+      "SMT · SBA",
+      "Pad 로 열이 빠져 자리마다 녹는 때가 달라진다",
+      "SMT",
+      "d-tombstone"
+     ],
+     [
+      "SMT",
+      "SR 표면 굴곡이 커져 인쇄 틈이 생긴다",
+      "SMT",
+      "d-solderball"
+     ]
+    ],
+    "d": [
+     "전류 · 방열에 유리",
+     "가는 배선을 만들기 어렵다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "가는 배선을 만들기 쉽다",
+     "강성이 줄고 저항이 는다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "얇은 기판이면 휨이 커진다",
+      "C-MD",
+      "d-warpage"
+     ],
+     [
+      "SBA",
+      "솔더에 녹아 IMC 로 바뀌고 남는 Pad Cu 가 줄어든다",
+      "SBA",
+      "pad-lift"
+     ]
+    ],
+    "d": [
+     "반복 리플로 · Rework 뒤 남은 Cu 두께를 확인"
+    ]
+   },
+   "src": [
+    "S3",
+    "SM"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "+",
+    "stiff": "+",
+    "warp": "±",
+    "adh": "0",
+    "moist": "-",
+    "loss": "-",
+    "joint": "±"
+   },
+   "see": "Lot 별 Cu 두께, 휨 방향"
+  },
+  {
+   "id": "sr_t",
+   "g": "두께",
+   "n": "SR 두께 (한쪽 면)",
+   "w": "SR 은 CTE 가 크고 바깥면에 있어, 얇아도 위아래 두께가 다르면 휨을 만든다.",
+   "up": {
+    "s": [
+     "두꺼운 쪽이 식을 때 더 줄어 그쪽으로 오목해진다",
+     "배선 덮개가 두꺼워 절연에 유리",
+     "개구가 깊어진다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "개구를 채우는 솔더가 늘어 Ball 높이가 낮아진다",
+      "SBA",
+      "excessive-collapse"
+     ],
+     [
+      "SBA",
+      "Pin · Flux 가 Pad 바닥에 닿기 어렵다",
+      "SBA",
+      "flux-skip-excess"
+     ],
+     [
+      "SMT",
+      "Mask 가 Pad 둘레에 떠서 Paste 가 두껍게 찍힌다",
+      "SMT",
+      "d-bridge"
+     ],
+     [
+      "FCM",
+      "칩 아래 틈이 좁아져 Underfill 이 느리다",
+      "UF",
+      "d-void"
+     ]
+    ],
+    "d": [
+     "SMD 개구 모서리 응력 확인"
+    ]
+   },
+   "dn": {
+    "s": [
+     "배선 모서리에서 SR 이 얇아져 Cu 가 비친다",
+     "개구가 얕아 Ball 이 높아진다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "얇은 곳으로 솔더가 번져 옆 배선과 이어진다",
+      "SBA",
+      "bridge"
+     ],
+     [
+      "SS",
+      "절단 가장자리에서 SR 이 뜯기기 쉽다",
+      "SS",
+      "sing-defect-bottom-chipping-sr-peel"
+     ]
+    ],
+    "d": [
+     "긁힘 · 부식에 약해진다"
+    ]
+   },
+   "src": [
+    "S3",
+    "S4",
+    "S6",
+    "SM"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "+",
+    "stiff": "±",
+    "warp": "±",
+    "adh": "0",
+    "moist": "+",
+    "loss": "+",
+    "joint": "±"
+   },
+   "see": "윗면 · 아랫면 SR 두께, 배선 모서리 SR 두께"
+  },
+  {
+   "id": "core_a",
+   "g": "조성",
+   "n": "Core · PPG 를 저 CTE 등급으로",
+   "w": "Filler 를 늘리고 Glass Cloth 를 저 CTE 로 바꾸면 CTE 가 내려가고 탄성률이 오른다. 해석에서 휨에 가장 크게 작용한 인자는 Core 재료였다.",
+   "up": {
+    "s": [
+     "CTE 14 → 3 ppm/°C, 탄성률 28 → 34 GPa (업체 등급 비교)",
+     "칩 · EMC 와의 차이가 줄어 휨 변화가 작다"
+    ],
+    "p": [
+     [
+      "FCM",
+      "칩과 기판 사이 어긋남이 줄어 범프 응력이 작다",
+      "FCM",
+      "d-bump-crack"
+     ],
+     [
+      "C-MD · T-MD",
+      "EMC CTE 와 어느 쪽이 큰지 뒤집힐 수 있어 휨 방향부터 확인",
+      "T-MD",
+      "d-warpage"
+     ],
+     [
+      "SS",
+      "Filler 가 많은 기판은 Blade 가 빨리 닳는다",
+      "SS",
+      "sing-defect-top-chipping"
+     ]
+    ],
+    "d": [
+     "Mother Board(FR-4)와의 CTE 차이는 커져 Ball 접합 피로를 다시 계산",
+     "일부 저 CTE 등급은 Cu Peel 이 낮다(1.0 → 0.6~0.8 kN/m)"
+    ]
+   },
+   "dn": {
+    "s": [
+     "CTE 가 보드(FR-4)와 가까워진다",
+     "온도에 따른 휨 변화가 크다"
+    ],
+    "p": [
+     [
+      "FCM",
+      "리플로 중 범프 뜸 · 다이 크랙",
+      "FCM",
+      "d-die-crack"
+     ],
+     [
+      "SBA",
+      "리플로 중 Strip 이 휘어 Ball 이 밀린다",
+      "SBA",
+      "ball-shift"
+     ]
+    ],
+    "d": [
+     "단가가 낮고 가공이 쉽다"
+    ]
+   },
+   "src": [
+    "S1",
+    "S2",
+    "S3",
+    "S7"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "-",
+    "stiff": "+",
+    "warp": "-",
+    "adh": "-",
+    "moist": "±",
+    "loss": "-",
+    "joint": "±"
+   },
+   "see": "휨 방향과 크기를 상온 · 리플로 온도에서 함께"
+  },
+  {
+   "id": "sr_a",
+   "g": "조성",
+   "n": "SR 을 저 CTE · 고 Tg 등급으로",
+   "w": "Filler 를 늘린 SR 은 CTE 60 → 17.5 ppm/°C 로 줄지만 단단해지고(4 → 9 GPa) 덜 늘어난다(신율 7 → 2~3 %).",
+   "up": {
+    "s": [
+     "Cu · Core 와 CTE 차이가 줄어 계면 응력이 작다",
+     "단단하고 잘 안 늘어나 충격 · 굽힘에 갈라지기 쉽다"
+    ],
+    "p": [
+     [
+      "SS",
+      "절단 충격에 깨진 자국이 날 수 있다",
+      "SS",
+      "sing-defect-bottom-chipping-sr-peel"
+     ],
+     [
+      "SBA",
+      "개구 모서리 균열은 CTE 와 신율을 함께 본다",
+      "SBA",
+      "sr-crack-at-smd-edge"
+     ]
+    ],
+    "d": [
+     "열 사이클에서 SR 균열이 줄어드는 쪽",
+     "Drop · 굽힘은 따로 확인"
+    ]
+   },
+   "dn": {
+    "s": [
+     "잘 늘어나 충격에 강하다",
+     "CTE 가 커서 열에 따라 많이 움직인다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "위아래 SR 두께 차이가 휨으로 크게 나온다",
+      "T-MD",
+      "d-warpage"
+     ],
+     [
+      "SBA",
+      "반복 리플로에서 개구 모서리 균열",
+      "SBA",
+      "sr-crack-at-smd-edge"
+     ]
+    ],
+    "d": [
+     "열 사이클에서 SR 균열이 배선으로 번질 수 있다"
+    ]
+   },
+   "src": [
+    "S5",
+    "S6"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "-",
+    "stiff": "+",
+    "warp": "-",
+    "adh": "±",
+    "moist": "?",
+    "loss": "±",
+    "joint": "±"
+   },
+   "see": "TC 뒤 SR 개구 모서리 단면"
+  },
+  {
+   "id": "resin",
+   "g": "조성",
+   "n": "수지 비율 (PPG 수지량)",
+   "w": "수지는 메우고 붙이는 몫, Glass 는 버티는 몫이다.",
+   "up": {
+    "s": [
+     "배선 사이가 잘 메워지고 층이 잘 붙는다",
+     "CTE 와 흡습이 오르고 탄성률이 내려간다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "흡습이 늘어 Bake 관리가 더 중요하다",
+      "SBA",
+      "popcorn-delamination"
+     ],
+     [
+      "C-MD · T-MD",
+      "온도에 따른 휨 변화가 커진다",
+      "C-MD",
+      "d-warpage"
+     ]
+    ],
+    "d": [
+     "두께 방향 늘어남이 커져 Via 피로에 불리"
+    ]
+   },
+   "dn": {
+    "s": [
+     "단단하고 덜 늘어난다",
+     "메움이 모자라 Glass 가 드러나거나 빈틈이 남는다"
+    ],
+    "p": [
+     [
+      "SS",
+      "측면에 Glass 가 드러나고 뽑힌다",
+      "SS",
+      "sing-defect-fiber-pullout"
+     ],
+     [
+      "SBA",
+      "빈틈에서 박리",
+      "SBA",
+      "popcorn-delamination"
+     ]
+    ],
+    "d": [
+     "Glass 를 따라 Cu 가 자라는 누설(CAF)에 약해질 수 있다"
+    ]
+   },
+   "src": [],
+   "tag": "정성",
+   "m": {
+    "cte": "+",
+    "stiff": "-",
+    "warp": "+",
+    "adh": "+",
+    "moist": "+",
+    "loss": "±",
+    "joint": "0"
+   },
+   "see": "단면에서 빈틈과 Glass 노출"
+  },
+  {
+   "id": "cu_ra",
+   "g": "표면조도",
+   "n": "Cu 표면조도 (수지 · SR 과 닿는 면)",
+   "w": "거칠수록 수지가 물고 버티지만, 고주파 전류는 거친 면을 따라 돌아가 손실이 는다. 숫자보다 돌기 모양과 표면적이 접착을 정한다.",
+   "up": {
+    "s": [
+     "접착이 는다: 표면적 1.02 → 1.52배에서 Peel 0.05 → 0.50 N/mm",
+     "도체 손실이 는다: 10 GHz 에서 1.81 → 2.71 Np/m"
+    ],
+    "p": [
+     [
+      "SS",
+      "절단 충격에도 Cu · 수지 계면이 덜 벌어진다",
+      "SS",
+      "sing-defect-delamination"
+     ],
+     [
+      "SBA",
+      "흡습 뒤 리플로에서 층 사이 박리가 준다",
+      "SBA",
+      "popcorn-delamination"
+     ]
+    ],
+    "d": [
+     "고속 신호 제품은 손실이 문제",
+     "깊은 돌기는 식각 뒤 남아 가는 배선 사이를 잇는다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "손실이 줄고 가는 배선을 만들기 쉽다",
+     "기계적으로 무는 힘이 약해 화학 접착층에 기댄다"
+    ],
+    "p": [
+     [
+      "SS",
+      "측면에서 Cu 와 수지가 벌어진다",
+      "SS",
+      "sing-defect-delamination"
+     ],
+     [
+      "SBA",
+      "Ball Pull · 충격에서 Pad 가 뜯긴다",
+      "SBA",
+      "pad-lift"
+     ],
+     [
+      "C-MD · T-MD",
+      "흡습 · 리플로 뒤 SR 과 Cu 사이 박리",
+      "T-MD",
+      "d-delam"
+     ]
+    ],
+    "d": [
+     "신뢰성 시험 뒤 계면 박리를 먼저 본다"
+    ]
+   },
+   "src": [
+    "S9",
+    "S10"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "+",
+    "moist": "0",
+    "loss": "+",
+    "joint": "0"
+   },
+   "see": "Ra 와 함께 표면적 비, 흡습 뒤 Peel"
+  },
+  {
+   "id": "sr_ra",
+   "g": "표면조도",
+   "n": "SR 표면조도",
+   "w": "EMC · Underfill · 접착제가 붙는 면이다.",
+   "up": {
+    "s": [
+     "닿는 면적이 늘어 EMC · Underfill 이 잘 붙는다",
+     "액체가 잘 퍼지고 더 멀리 번진다"
+    ],
+    "p": [
+     [
+      "UF",
+      "칩 둘레로 번지는 거리가 길어진다",
+      "UF",
+      "d-bleed"
+     ],
+     [
+      "DA",
+      "접착제 수지가 번져 Bond Finger 를 덮는다",
+      "DA",
+      "d-bleed"
+     ],
+     [
+      "SBA",
+      "Flux 잔사 · 이물이 틈에 남는다",
+      "SBA",
+      "charred-residue"
+     ]
+    ],
+    "d": [
+     "표면 무광, 인식 대비가 바뀐다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "번짐이 줄고 씻기 쉽다",
+     "접착이 약해질 수 있다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "EMC 와 SR 사이 박리",
+      "T-MD",
+      "d-delam"
+     ],
+     [
+      "UF",
+      "Underfill 과 SR 사이 박리",
+      "UF",
+      "d-delam"
+     ]
+    ],
+    "d": [
+     "매끈한 면은 Plasma 처리에 더 기댄다"
+    ]
+   },
+   "src": [],
+   "tag": "정성",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "+",
+    "moist": "0",
+    "loss": "0",
+    "joint": "0"
+   },
+   "see": "접촉각과 번진 거리를 함께"
+  },
+  {
+   "id": "pad_ra",
+   "g": "표면조도",
+   "n": "Pad 표면조도",
+   "w": "Bond Finger · Ball Pad 의 도금 표면이다. 아래 Cu 거칠기가 도금 위로 비친다.",
+   "up": {
+    "s": [
+     "솔더가 실제로 닿는 면적은 는다",
+     "얇은 도금은 돌기에서 끊겨 아래 금속이 드러난다"
+    ],
+    "p": [
+     [
+      "WB",
+      "와이어가 고르게 닿지 않아 Stitch 가 약하다",
+      "WB",
+      "d-nsol"
+     ],
+     [
+      "SBA",
+      "얇은 OSP · Au 가 덜 덮인 곳부터 산화한다",
+      "SBA",
+      "non-wetting"
+     ],
+     [
+      "SBA",
+      "Vision 에서 Pad 가 어둡거나 얼룩져 보인다",
+      "SBA",
+      "ball-shift"
+     ]
+    ],
+    "d": [
+     "접합 강도 산포가 커진다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "도금이 고르게 덮인다",
+     "와이어가 넓게 닿는다"
+    ],
+    "p": [
+     [
+      "WB",
+      "Stitch 강도 산포가 준다",
+      "WB",
+      "d-nsol"
+     ]
+    ],
+    "d": [
+     "접합 강도가 고르다"
+    ]
+   },
+   "src": [
+    "S19"
+   ],
+   "tag": "정성",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "±",
+    "moist": "0",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "Pad Ra 와 Stitch Pull · Ball Shear 산포"
+  },
+  {
+   "id": "layers",
+   "g": "층 구성",
+   "n": "배선 층수",
+   "w": "층을 늘리면 배선은 여유로워지지만 두께 · Cu · 접착 계면이 함께 는다.",
+   "up": {
+    "s": [
+     "배선 · 접지 여유가 는다",
+     "두꺼워져 굽힘 강성이 는다",
+     "층마다 잔동률 차이와 두께 편차가 쌓인다"
+    ],
+    "p": [
+     [
+      "SS",
+      "Cu 층을 여러 번 지나 Burr 와 Blade 마모가 는다",
+      "SS",
+      "sing-defect-copper-smear"
+     ],
+     [
+      "C-MD · T-MD",
+      "층 순서가 위아래로 어긋나면 휨이 커진다",
+      "T-MD",
+      "d-warpage"
+     ],
+     [
+      "SBA",
+      "두꺼운 Cu 면이 열을 가져가 Peak 도달이 늦다",
+      "SBA",
+      "non-wetting"
+     ]
+    ],
+    "d": [
+     "신호 품질이 좋아진다",
+     "원가 · 두께가 는다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "얇고 단순하다",
+     "배선이 빽빽해 잔동률을 맞추기 어렵다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "얇아서 휨이 커진다",
+      "C-MD",
+      "d-warpage"
+     ]
+    ],
+    "d": [
+     "신호 · 전원 배선 여유가 준다"
+    ]
+   },
+   "src": [
+    "S3",
+    "S4",
+    "SM"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "±",
+    "stiff": "+",
+    "warp": "±",
+    "adh": "0",
+    "moist": "±",
+    "loss": "-",
+    "joint": "0"
+   },
+   "see": "층별 잔동률 표, 층별 두께 편차"
+  },
+  {
+   "id": "cores",
+   "g": "층 구성",
+   "n": "Core 수",
+   "w": "Core 가 없으면(Coreless) 얇고 배선이 자유롭지만 버티는 판이 사라진다. Core 를 두 장 쓰면 단단해지고 두꺼워진다.",
+   "up": {
+    "s": [
+     "버티는 판이 늘어 굽힘 강성이 크다",
+     "두께 방향 연결(Via)이 길어진다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "휨이 작고 다루기 쉽다",
+      "T-MD",
+      "d-warpage"
+     ],
+     [
+      "SS",
+      "Glass 층을 두 번 지나 측면 뽑힘이 는다",
+      "SS",
+      "sing-defect-fiber-pullout"
+     ],
+     [
+      "SBA",
+      "두꺼워 Bake 시간이 길어진다",
+      "SBA",
+      "popcorn-delamination"
+     ]
+    ],
+    "d": [
+     "두께와 원가가 는다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "얇고 전기 길이가 짧다",
+     "Coreless 는 리플로 피크에서 휨 변화가 얇은 Core 기판보다 25~50 % 컸다"
+    ],
+    "p": [
+     [
+      "FCM",
+      "범프 뜸 · Bridge 위험이 커 누름 Jig · TCB 를 검토한다",
+      "FCM",
+      "d-warp-open"
+     ],
+     [
+      "SBA",
+      "Strip 을 평평하게 잡는 힘이 필요하다",
+      "SBA",
+      "missing-ball"
+     ],
+     [
+      "C-MD · T-MD",
+      "EMC 가 버티는 몫이 커진다",
+      "C-MD",
+      "d-warpage"
+     ]
+    ],
+    "d": [
+     "얇은 고속 제품에 유리",
+     "위아래 CTE 를 맞춘 설계가 필수"
+    ]
+   },
+   "src": [
+    "S7",
+    "SM"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "±",
+    "stiff": "+",
+    "warp": "-",
+    "adh": "0",
+    "moist": "+",
+    "loss": "+",
+    "joint": "±"
+   },
+   "see": "리플로 온도까지 휨, 층별 CTE 균형"
+  },
+  {
+   "id": "cu_pct",
+   "g": "층 구성",
+   "n": "Cu 잔동률 (전체)",
+   "w": "남아 있는 Cu 면적 비율이다. 유닛 안뿐 아니라 Strip 가장자리 Dummy 무늬까지 같이 본다.",
+   "up": {
+    "s": [
+     "강성과 CTE 가 오른다",
+     "수분이 드나들 길이 막혀 덜 젖지만 한번 들어가면 덜 빠진다"
+    ],
+    "p": [
+     [
+      "SS",
+      "Scribe Lane 에 Cu 가 있으면 Burr",
+      "SS",
+      "sing-defect-copper-smear"
+     ],
+     [
+      "SBA",
+      "넓은 Cu 면 아래 갇힌 수분이 부푼다",
+      "SBA",
+      "popcorn-delamination"
+     ]
+    ],
+    "d": [
+     "방열 · 접지에 유리"
+    ]
+   },
+   "dn": {
+    "s": [
+     "수지 비율이 늘어 CTE 는 수지 · Glass 가 정한다",
+     "강성이 내려간다"
+    ],
+    "p": [
+     [
+      "C-MD · T-MD",
+      "휨이 커지고 온도에 더 흔들린다",
+      "C-MD",
+      "d-warpage"
+     ]
+    ],
+    "d": [
+     "Strip 가장자리 Dummy Cu 로 채워 보완"
+    ]
+   },
+   "src": [
+    "S8",
+    "SM"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "+",
+    "stiff": "+",
+    "warp": "±",
+    "adh": "±",
+    "moist": "±",
+    "loss": "-",
+    "joint": "0"
+   },
+   "see": "유닛 · 가장자리 잔동률을 나눠서"
+  },
+  {
+   "id": "cu_diff",
+   "g": "층 구성",
+   "n": "위아래 잔동률 차이",
+   "w": "Cu 는 단단하고 CTE 가 커서, 한쪽에 많으면 바이메탈처럼 휜다.",
+   "up": {
+    "s": [
+     "Cu 가 많은 쪽이 식을 때 더 줄어 그쪽으로 오목해진다",
+     "온도를 올리면 휨이 줄었다가 반대로 뒤집힐 수 있다"
+    ],
+    "p": [
+     [
+      "SBA · SMT",
+      "Strip 이 휘어 흡착 · 인쇄 · Ball 전달이 흔들린다",
+      "SBA",
+      "missing-ball"
+     ],
+     [
+      "FCM",
+      "리플로 중 휨으로 범프 뜸",
+      "FCM",
+      "d-warp-open"
+     ],
+     [
+      "SS",
+      "Chuck 흡착이 새어 치수가 흔들린다",
+      "SS",
+      "sing-defect-dimension"
+     ]
+    ],
+    "d": [
+     "고객 리플로에서 Open · Bridge"
+    ]
+   },
+   "dn": {
+    "s": [
+     "휨이 작고 온도에 따라 덜 움직인다"
+    ],
+    "p": [
+     [
+      "전 공정",
+      "흡착 · 이송이 안정된다",
+      "SBA",
+      "missing-ball"
+     ]
+    ],
+    "d": [
+     "평탄도 여유가 생긴다"
+    ]
+   },
+   "src": [
+    "S4",
+    "S7",
+    "SM"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "+",
+    "adh": "0",
+    "moist": "0",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "층별 잔동률 표에서 가운데를 기준으로 짝 비교"
+  },
+  {
+   "id": "ni_t",
+   "g": "표면처리",
+   "n": "Ni 두께 (ENIG · ENEPIG)",
+   "w": "Cu 가 솔더로 녹아 나가는 것을 막는 벽이다. 공개 규격의 범위는 3~6 µm.",
+   "up": {
+    "s": [
+     "반복 리플로에도 벽이 남는다",
+     "단단해 굽힘에 갈라지기 쉽고 고주파 손실이 는다"
+    ],
+    "p": [
+     [
+      "WB",
+      "단단한 바닥이라 초음파가 잘 전달된다",
+      "WB",
+      "d-nsol"
+     ]
+    ],
+    "d": [
+     "굽힘이 큰 제품은 Ni 균열을 본다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "전기 특성이 좋고 가는 배선에 맞다",
+     "벽이 빨리 없어져 Cu 가 드러난다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "Ni 가 다 닳으면 IMC 가 떨어져 나간다",
+      "SBA",
+      "imc-spalling"
+     ]
+    ],
+    "d": [
+     "Ni 0.112 µm 초박 ENEPIG 는 TC 1602회에 단선, 표준 두께는 끊기지 않음"
+    ]
+   },
+   "src": [
+    "S11",
+    "S13"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "0",
+    "moist": "0",
+    "loss": "+",
+    "joint": "+"
+   },
+   "see": "반복 리플로 뒤 남은 Ni 두께"
+  },
+  {
+   "id": "pd_t",
+   "g": "표면처리",
+   "n": "Pd 두께 (ENEPIG)",
+   "w": "Au 가 붙을 때 Ni 가 부식되는 것을 막는다. 대신 솔더에 녹아 IMC 에 끼어든다.",
+   "up": {
+    "s": [
+     "Ni 를 잘 덮는다",
+     "솔더에 덜 녹아 (Pd,Ni)Sn₄ 가 남고 Micro-void 가 는다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "IMC 둘레 Void 와 취성 파단",
+      "SBA",
+      "brittle-imc-fracture"
+     ]
+    ],
+    "d": [
+     "한 시험에서는 0.16 µm 를 상한으로 결론"
+    ]
+   },
+   "dn": {
+    "s": [
+     "덜 덮인 곳에서 Ni 부식"
+    ],
+    "p": [
+     [
+      "SBA",
+      "Black Pad 쪽 취성 파단",
+      "SBA",
+      "black-pad"
+     ],
+     [
+      "WB",
+      "Stitch 강도 산포",
+      "WB",
+      "d-nsol"
+     ]
+    ],
+    "d": [
+     "금 와이어 접합 여유가 준다"
+    ]
+   },
+   "src": [
+    "S13",
+    "S20"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "0",
+    "moist": "0",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "Pd 두께 분포, TC 뒤 Micro-void 단면"
+  },
+  {
+   "id": "au_t",
+   "g": "표면처리",
+   "n": "Au 두께",
+   "w": "Ni 가 산화되지 않게 덮는다. 리플로에서 솔더로 다 녹아 들어간다.",
+   "up": {
+    "s": [
+     "보관에 강하고 와이어가 잘 붙는다",
+     "Immersion Au 를 오래 붙이면 아래 Ni 가 더 부식된다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "Au 가 많이 녹으면 AuSn₄ 로 접합이 취성을 띤다",
+      "SBA",
+      "au-embrittlement"
+     ],
+     [
+      "SBA",
+      "Ni 부식으로 Black Pad",
+      "SBA",
+      "black-pad"
+     ]
+    ],
+    "d": [
+     "Drop 에서 전해 Ni/Au(Au 두꺼움)가 가장 약했던 비교가 있다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "비용과 Ni 부식이 준다",
+     "덜 덮인 곳에서 Ni 가 산화한다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "Ni 산화로 비젖음",
+      "SBA",
+      "non-wetting"
+     ],
+     [
+      "WB",
+      "와이어 접합 여유가 준다",
+      "WB",
+      "d-nsol"
+     ]
+    ],
+    "d": [
+     "규격 예: ENIG 0.04~0.10, ENEPIG 0.03~0.07 µm"
+    ]
+   },
+   "src": [
+    "S11",
+    "S13",
+    "S18",
+    "S21"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "0",
+    "moist": "0",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "Au 두께, 벗긴 뒤 Ni 표면 부식"
+  },
+  {
+   "id": "osp_t",
+   "g": "표면처리",
+   "n": "OSP 두께",
+   "w": "Cu 를 덮는 얇은 유기막이다. 솔더링 때 Flux 와 열로 걷혀야 한다.",
+   "up": {
+    "s": [
+     "보관 · 열에 오래 버틴다",
+     "Flux 가 걷어 내기 어려워진다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "늦게 젖거나 덜 퍼진다",
+      "SBA",
+      "non-wetting"
+     ],
+     [
+      "SMT",
+      "Pad 끝이 드러난다",
+      "SMT",
+      "d-nonwet"
+     ]
+    ],
+    "d": [
+     "Flux 활성과 짝으로 정한다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "잘 걷힌다",
+     "얇은 곳부터 Cu 가 산화한다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "보관 · Bake · 앞 공정 열 뒤 비젖음",
+      "SBA",
+      "non-wetting"
+     ],
+     [
+      "FCM",
+      "패드 산화로 냉접합",
+      "FCM",
+      "d-nonwet"
+     ]
+    ],
+    "d": [
+     "평균 두께가 아니라 가장 얇은 곳을 본다"
+    ]
+   },
+   "src": [
+    "S19",
+    "S22"
+   ],
+   "tag": "문헌값",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "0",
+    "moist": "0",
+    "loss": "0",
+    "joint": "±"
+   },
+   "see": "보관 기간 · 열 이력 횟수, 가장 얇은 곳 두께"
+  },
+  {
+   "id": "sro",
+   "g": "개구",
+   "n": "SR 개구 (SRO)",
+   "w": "SMD 에서는 개구가 젖는 면적을 정하므로 Ball 높이 · 폭 · 강도를 함께 바꾼다. 숫자는 ⑤ Pad 설계에서 계산한다.",
+   "up": {
+    "s": [
+     "접합 면적이 늘고 Ball 이 낮고 넓어진다",
+     "Pin · Flux · Ball 이 들어갈 여유가 는다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "옆 Ball 과의 틈이 줄어 Bridge 위험",
+      "SBA",
+      "bridge"
+     ],
+     [
+      "SBA",
+      "Ball 높이가 낮아진다",
+      "SBA",
+      "excessive-collapse"
+     ]
+    ],
+    "d": [
+     "Pad 가 클수록 Shear 는 오르고 Standoff 는 낮아진 시험이 있다"
+    ]
+   },
+   "dn": {
+    "s": [
+     "Ball 이 높아지고 접합 면적이 준다",
+     "Flux 가 Pad 바닥에 닿기 어렵다"
+    ],
+    "p": [
+     [
+      "SBA",
+      "Flux 가 모자라 비젖음 · Ball 빠짐",
+      "SBA",
+      "missing-ball"
+     ],
+     [
+      "SBA",
+      "접합 면적이 작아 Drop 에 약하다",
+      "SBA",
+      "drop-crack"
+     ]
+    ],
+    "d": [
+     "높은 Standoff 는 열 사이클에 유리한 쪽"
+    ]
+   },
+   "src": [
+    "S16",
+    "S17"
+   ],
+   "tag": "계산",
+   "m": {
+    "cte": "0",
+    "stiff": "0",
+    "warp": "0",
+    "adh": "0",
+    "moist": "0",
+    "loss": "0",
+    "joint": "+"
+   },
+   "see": "SRO 평균과 Strip 안 산포"
+  }
+ ],
+ "cases": [
+  [
+   "core_half",
+   "Core 절반 두께",
+   {
+    "coreT": "*0.5"
+   }
+  ],
+  [
+   "coreless",
+   "Coreless",
+   {
+    "cores": 0
+   }
+  ],
+  [
+   "core2",
+   "Core 2장",
+   {
+    "cores": 2,
+    "layers": 4
+   }
+  ],
+  [
+   "l4",
+   "층수 2층 늘림",
+   {
+    "layers": "+2"
+   }
+  ],
+  [
+   "lowcte",
+   "저 CTE Core · PPG",
+   {
+    "core": "clow",
+    "ppg": "plow"
+   }
+  ],
+  [
+   "srb",
+   "아랫면 SR 두 배",
+   {
+    "srB": "*2"
+   }
+  ],
+  [
+   "cudiff",
+   "윗면 Cu 80 · 아랫면 50 %",
+   {
+    "cuT": 80,
+    "cuB": 50
+   }
+  ],
+  [
+   "cu2",
+   "Cu 두께 두 배",
+   {
+    "cuTk": "*2"
+   }
+  ],
+  [
+   "srlow",
+   "저 CTE SR",
+   {
+    "sr": "slow"
+   }
+  ],
+  [
+   "emc",
+   "EMC 1.5배",
+   {
+    "emcT": "*1.5"
+   }
+  ]
+ ],
+ "base": {
+  "layers": 4,
+  "cores": 1,
+  "coreT": 100,
+  "core": "cstd",
+  "ppgT": 40,
+  "ppg": "pstd",
+  "cuTk": 15,
+  "cuT": 65,
+  "cuB": 65,
+  "srT": 20,
+  "srB": 20,
+  "sr": "sstd",
+  "emcT": 200,
+  "ra": 0.3,
+  "fin": "osp",
+  "L": 50,
+  "Tr": 175
+ },
+ "fin": [
+  {
+   "id": "osp",
+   "n": "OSP",
+   "lay": [
+    [
+     "Cu",
+     "#c2763f",
+     "15"
+    ],
+    [
+     "OSP",
+     "#d9a441",
+     "0.2~0.5"
+    ]
+   ],
+   "thk": "유기막 약 0.3 µm (업체 예)",
+   "meet": "Cu 와 직접",
+   "imc": "Cu₆Sn₅ → 오래 데우면 Cu₃Sn",
+   "heat": "열 · Bake 에 약하다. 반복 리플로 6회 뒤 얇은 곳이 생긴다",
+   "rel": "Drop 30회 통과, TC 1124회 단선 (같은 시험)",
+   "weak": "보관 기간, 앞 공정 열, 강한 Flux 필요",
+   "ok": "SBA · SMT 의 Ball · 부품 Pad",
+   "no": "와이어 본딩",
+   "d": [
+    [
+     "SBA",
+     "non-wetting",
+     "비젖음"
+    ],
+    [
+     "SBA",
+     "kirkendall-void",
+     "Kirkendall Void"
+    ]
+   ],
+   "ref": [
+    "S11",
+    "S19",
+    "S22"
+   ]
+  },
+  {
+   "id": "enig",
+   "n": "ENIG",
+   "lay": [
+    [
+     "Cu",
+     "#c2763f",
+     "15"
+    ],
+    [
+     "Ni(P)",
+     "#8d99a6",
+     "3~6"
+    ],
+    [
+     "Au",
+     "#e0b93a",
+     "0.04~0.10"
+    ]
+   ],
+   "thk": "Ni 3~6 · Au 0.04~0.10 µm",
+   "meet": "Ni (Au 는 녹아 없어짐)",
+   "imc": "(Cu,Ni)₆Sn₅ · Ni₃Sn₄, 그 아래 P-rich 층",
+   "heat": "보관 · 반복 리플로에 강하다",
+   "rel": "SAC305 12개월 시효 뒤 특성 수명 약 2671회 (보드 쪽)",
+   "weak": "Immersion Au 때 Ni 부식(Black Pad)",
+   "ok": "평탄한 Pad, 긴 보관",
+   "no": "두꺼운 Au 가 필요한 Au 와이어",
+   "d": [
+    [
+     "SBA",
+     "black-pad",
+     "Black Pad"
+    ],
+    [
+     "SBA",
+     "p-rich-layer",
+     "P-rich 층"
+    ]
+   ],
+   "ref": [
+    "S12",
+    "S13",
+    "S18",
+    "S23"
+   ]
+  },
+  {
+   "id": "enepig",
+   "n": "ENEPIG",
+   "lay": [
+    [
+     "Cu",
+     "#c2763f",
+     "15"
+    ],
+    [
+     "Ni(P)",
+     "#8d99a6",
+     "3~6"
+    ],
+    [
+     "Pd",
+     "#b7a7c9",
+     "0.05~0.30"
+    ],
+    [
+     "Au",
+     "#e0b93a",
+     "0.03~0.07"
+    ]
+   ],
+   "thk": "Ni 3~6 · Pd 0.05~0.30 · Au 0.03~0.07 µm",
+   "meet": "Ni (Au · Pd 는 녹음)",
+   "imc": "(Cu,Ni)₆Sn₅ → (Ni,Cu)₃Sn₄, Pd 가 많으면 (Pd,Ni)Sn₄",
+   "heat": "보관 · 반복 리플로에 강하다",
+   "rel": "표준 두께는 Drop 30회 통과 · TC 미단선. 12개월 시효 뒤 약 2536회로 ENIG 와 비슷",
+   "weak": "Pd 두께 관리, 비용",
+   "ok": "솔더와 와이어를 한 기판에",
+   "no": "-",
+   "d": [
+    [
+     "SBA",
+     "brittle-imc-fracture",
+     "취성 파단"
+    ],
+    [
+     "SBA",
+     "void",
+     "Void"
+    ]
+   ],
+   "ref": [
+    "S11",
+    "S12",
+    "S13",
+    "S20"
+   ]
+  },
+  {
+   "id": "niau",
+   "n": "전해 Ni/Au",
+   "lay": [
+    [
+     "Cu",
+     "#c2763f",
+     "15"
+    ],
+    [
+     "Ni",
+     "#8d99a6",
+     "약 7"
+    ],
+    [
+     "Au",
+     "#e0b93a",
+     "0.3~0.5"
+    ]
+   ],
+   "thk": "Ni 7.2 · Au 0.39 µm (시험 예)",
+   "meet": "Ni (Au 는 녹음)",
+   "imc": "Ni₃Sn₄ · (Cu,Ni)₆Sn₅, Au 가 많으면 AuSn₄",
+   "heat": "열에 강하고 P-rich 층이 없다",
+   "rel": "Drop 에서 가장 약함(15회 파단), 다른 비교에서는 TC 에 가장 강함",
+   "weak": "도금선(Plating line)이 절단면에 남음, Au 취성",
+   "ok": "와이어 본딩 Finger",
+   "no": "Drop 이 까다로운 Ball Pad",
+   "d": [
+    [
+     "SBA",
+     "au-embrittlement",
+     "Au 취성"
+    ],
+    [
+     "SS",
+     "sing-defect-copper-smear",
+     "절단면 Cu 밀림"
+    ]
+   ],
+   "ref": [
+    "S11",
+    "S21"
+   ]
+  }
+ ],
+ "finNote": "두께 범위는 PCB 규격과 시험 예라 패키지 기판 사양이 아니다. 시험이 Drop 이냐 TC 냐에 따라 순위가 바뀌므로 한 줄로 세우지 않는다.",
+ "blackpad": [
+  [
+   "정상",
+   "Au 가 Ni 표면만 살짝 바꿔 붙는다. Ni 결정 사이가 깨끗하다."
+  ],
+  [
+   "Ni 부식",
+   "Au 액이 Ni 결정 틈을 파고들어 검은 산화 · 부식층이 생긴다. 겉은 Au 라 눈에 안 띈다."
+  ],
+  [
+   "리플로 뒤",
+   "Au 가 녹아 사라지고 솔더가 부식된 Ni 와 만난다. IMC 가 얇게 끊기고 P-rich 층을 따라 평평하게 떨어진다."
+  ]
+ ],
+ "bpsee": "취성 파단면이 평평하고 검으면 Au 를 벗겨 Ni 표면의 부식 줄무늬를 SEM 으로 보고, 단면에서 P-rich 층 두께와 이어짐을 본다. 같은 도금 Lot 의 다른 Strip 도 함께 본다.",
+ "padNote": "Ball 부피는 그대로이고 녹은 솔더가 잘린 구 모양이 된다고 본다(무게 · Flux · 옆면 젖음은 빼고). 높이는 SR 표면부터 잰 값이다.",
+ "padLit": [
+  [
+   "SMD",
+   "SR 이 Pad 가장자리를 덮는다",
+   "젖는 면적 = SR 개구. Pad 가 SR 에 눌려 덜 뜯긴다",
+   "개구 모서리에 응력이 모여 솔더 · SR 이 갈라진다",
+   "NSMD 보다 피로 수명이 최대 70 % 짧을 수 있다는 발표 자료",
+   [
+    "S14",
+    "S15"
+   ]
+  ],
+  [
+   "NSMD",
+   "SR 개구가 Pad 보다 크다",
+   "젖는 면적 = Cu Pad. 옆면까지 감싸 열 사이클에 강한 쪽",
+   "Pad 가 통째로 뜯기거나 아래 수지가 갈라진다",
+   "열 사이클 수명이 대체로 길다",
+   [
+    "S14",
+    "S15"
+   ]
+  ]
+ ],
+ "defects": [
+  {
+   "P": "SBA",
+   "id": "missing-ball",
+   "n": "Missing Ball",
+   "why": "Strip 휨으로 흡착이 새거나 Pin 이 Pad 에 닿지 않음, SRO 가 작거나 SR 이 두꺼움",
+   "see": "빠진 자리가 Strip 휨 모양을 따르는지, 그 자리 SRO",
+   "f": [
+    "cu_diff",
+    "core_t",
+    "sro"
+   ],
+   "ref": [
+    "S4"
+   ],
+   "tag": "정성"
+  },
+  {
+   "P": "SBA",
+   "id": "non-wetting",
+   "n": "비젖음",
+   "why": "OSP 가 얇거나 열 · 보관으로 상함, Ni 산화, Pad 이물",
+   "see": "같은 기판 Lot 에 몰리는지, 앞 공정 열 횟수 · 개봉 뒤 시간",
+   "f": [
+    "osp_t",
+    "au_t",
+    "pad_ra"
+   ],
+   "ref": [
+    "S19",
+    "S22"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "SBA",
+   "id": "bridge",
+   "n": "Bridge",
+   "why": "SRO 가 크거나 옆 Pad 사이 SR 이 얇고 끊김, 휨",
+   "see": "불량 자리 SRO 와 Pad 사이 SR 폭",
+   "f": [
+    "sro",
+    "sr_t",
+    "cu_diff"
+   ],
+   "ref": [
+    "S16"
+   ],
+   "tag": "계산"
+  },
+  {
+   "P": "SBA",
+   "id": "black-pad",
+   "n": "Black Pad",
+   "why": "ENIG 의 Ni 부식(Au 도금액 · 시간), P 함량",
+   "see": "Au 를 벗긴 Ni 표면, 같은 도금 Lot",
+   "f": [
+    "au_t",
+    "ni_t"
+   ],
+   "ref": [
+    "S18",
+    "S23"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "SBA",
+   "id": "brittle-imc-fracture",
+   "n": "취성 파단",
+   "why": "P-rich 층, Pd 과다, Au 과다",
+   "see": "파단면 원소(Ni · P · Pd · Au), 도금 두께 성적서",
+   "f": [
+    "pd_t",
+    "au_t",
+    "ni_t"
+   ],
+   "ref": [
+    "S20",
+    "S18"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "SBA",
+   "id": "pad-lift",
+   "n": "Pad 들림 · 뜯김",
+   "why": "Cu 와 수지 접착이 약함(매끈한 Cu · 저 CTE 수지), NSMD",
+   "see": "뜯긴 면이 Cu 인지 수지인지, Peel 성적서",
+   "f": [
+    "cu_ra",
+    "core_a"
+   ],
+   "ref": [
+    "S1",
+    "S10",
+    "S14"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "SBA",
+   "id": "sr-crack-at-smd-edge",
+   "n": "SR 개구 모서리 균열",
+   "why": "SR 이 단단하고 덜 늘어남, 개구 아래 파임(Undercut)",
+   "see": "균열이 SR 에서 솔더로 가는지 반대인지 단면",
+   "f": [
+    "sr_a",
+    "sr_t"
+   ],
+   "ref": [
+    "S5",
+    "S15"
+   ],
+   "tag": "정성"
+  },
+  {
+   "P": "SBA",
+   "id": "popcorn-delamination",
+   "n": "흡습 박리 · 팝콘",
+   "why": "기판 흡습, 층 사이 빈틈, 넓은 Cu 면 아래 갇힌 수분",
+   "see": "Bake 유무로 나눈 C-SAM, 부푼 층 단면",
+   "f": [
+    "resin",
+    "cu_pct",
+    "core_t"
+   ],
+   "ref": [
+    "S8"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "SMT",
+   "id": "d-insufficient",
+   "n": "Paste 부족",
+   "why": "휨 · 두께 편차로 Stencil 과 틈, Pad 가 SR 보다 낮음",
+   "see": "SPI 부피 지도와 Strip 휨 · 두께 지도를 겹침",
+   "f": [
+    "core_t",
+    "sr_t"
+   ],
+   "ref": [
+    "S3"
+   ],
+   "tag": "정성"
+  },
+  {
+   "P": "SMT",
+   "id": "d-tombstone",
+   "n": "Tombstone",
+   "why": "양쪽 Pad 의 Cu 면 크기 · 열 빠짐이 다름, SRO 비대칭",
+   "see": "부품 방향별 불량률, 양쪽 Pad 에 이어진 Cu",
+   "f": [
+    "cu_t",
+    "sro"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SMT",
+   "id": "d-nonwet",
+   "n": "Non-wet · Dewet",
+   "why": "OSP 열화, Pad 산화 · 이물",
+   "see": "같은 Paste 로 다른 기판 Lot 비교",
+   "f": [
+    "osp_t",
+    "au_t"
+   ],
+   "ref": [
+    "S22"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "FCM",
+   "id": "d-warp-open",
+   "n": "휨으로 인한 오픈",
+   "why": "얇은 Core · Coreless, 위아래 Cu 불균형, CTE 차이",
+   "see": "온도별 휨 지도와 오픈 위치",
+   "f": [
+    "cores",
+    "core_t",
+    "cu_diff"
+   ],
+   "ref": [
+    "S7"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "FCM",
+   "id": "d-bridge",
+   "n": "범프 브리지",
+   "why": "휨, SR 개구 정합 틀어짐, SR 높이",
+   "see": "오픈과 브리지가 칩 가운데 · 모서리로 나뉘는지",
+   "f": [
+    "sr_t",
+    "sro",
+    "cores"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "FCM",
+   "id": "d-bump-crack",
+   "n": "범프 크랙",
+   "why": "기판 CTE 가 칩(약 3)과 멀다",
+   "see": "칩 모서리 범프부터 갈라지는지",
+   "f": [
+    "core_a"
+   ],
+   "ref": [
+    "S1",
+    "S7"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "P": "UF",
+   "id": "d-void",
+   "n": "Underfill Void",
+   "why": "SR 두께 · 배선 굴곡으로 틈이 고르지 않음, SR 오염 · 흡습",
+   "see": "Void 가 배선 무늬를 따르는지",
+   "f": [
+    "sr_t",
+    "sr_ra"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "UF",
+   "id": "d-delam",
+   "n": "Underfill 박리",
+   "why": "SR 표면이 매끈하거나 오염, 흡습",
+   "see": "떨어진 면이 SR 인지 칩인지",
+   "f": [
+    "sr_ra",
+    "resin"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "DA",
+   "id": "d-bleed",
+   "n": "에폭시 번짐",
+   "why": "SR · 도금 표면 에너지와 거칠기",
+   "see": "같은 접착제로 다른 기판 Lot 의 번진 거리",
+   "f": [
+    "sr_ra"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "WB",
+   "id": "d-nsol",
+   "n": "NSOL",
+   "why": "Finger 도금 두께 · 거칠기, 얇은 기판이 떨림, 바닥이 무름",
+   "see": "불량 Finger 위치와 도금 두께 · 휨",
+   "f": [
+    "pad_ra",
+    "au_t",
+    "core_t"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "C-MD",
+   "id": "d-warpage",
+   "n": "성형 뒤 휨",
+   "why": "EMC 와 기판의 수축 차이, 얇은 기판, Cu 불균형",
+   "see": "맨 기판 휨을 먼저 재고 성형 뒤와 비교",
+   "f": [
+    "core_a",
+    "core_t",
+    "cu_diff"
+   ],
+   "ref": [
+    "S3",
+    "S24"
+   ],
+   "tag": "계산"
+  },
+  {
+   "P": "T-MD",
+   "id": "d-warpage",
+   "n": "성형 뒤 휨",
+   "why": "EMC 와 기판의 수축 차이, 얇은 기판, Cu 불균형",
+   "see": "맨 기판 휨을 먼저 재고 성형 뒤와 비교",
+   "f": [
+    "core_a",
+    "core_t",
+    "cu_diff"
+   ],
+   "ref": [
+    "S3",
+    "S24"
+   ],
+   "tag": "계산"
+  },
+  {
+   "P": "T-MD",
+   "id": "d-delam",
+   "n": "EMC 박리",
+   "why": "SR · Cu 계면 접착, 기판 흡습",
+   "see": "떨어진 면이 EMC/SR 인지 SR/Cu 인지",
+   "f": [
+    "sr_ra",
+    "cu_ra",
+    "resin"
+   ],
+   "ref": [
+    "S8"
+   ],
+   "tag": "정성"
+  },
+  {
+   "P": "T-MD",
+   "id": "d-strip-damage",
+   "n": "Clamp 자국 · 기판 눌림",
+   "why": "기판 두께 편차, 얇은 Core",
+   "see": "눌린 자리와 Strip 두께 지도",
+   "f": [
+    "core_t",
+    "ppg_t"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SS",
+   "id": "sing-defect-copper-smear",
+   "n": "Cu 밀림 · Burr",
+   "why": "Scribe Lane 의 Cu(도금선 · 접지면), 두꺼운 Cu",
+   "see": "Burr 자리가 Cu 무늬와 맞는지",
+   "f": [
+    "cu_t",
+    "cu_pct",
+    "layers"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SS",
+   "id": "sing-defect-fiber-pullout",
+   "n": "PPG 유리섬유 뽑힘",
+   "why": "수지가 덜 밴 Glass, 두꺼운 Core · PPG",
+   "see": "측면에서 Glass 방향과 빈틈",
+   "f": [
+    "resin",
+    "ppg_t",
+    "cores"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SS",
+   "id": "sing-defect-bottom-chipping-sr-peel",
+   "n": "SR 뜯김",
+   "why": "SR 과 Cu 접착, 절단선까지 덮인 SR",
+   "see": "뜯긴 면이 Cu 위인지 수지 위인지",
+   "f": [
+    "cu_ra",
+    "sr_a",
+    "sr_t"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SS",
+   "id": "sing-defect-dimension",
+   "n": "치수 · Shift cut",
+   "why": "기판 신축, Fiducial 과 무늬 어긋남, 휨",
+   "see": "Strip 안 신축 지도",
+   "f": [
+    "resin",
+    "cu_diff"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "MK",
+   "id": "d-pos",
+   "n": "마킹 위치 어긋남",
+   "why": "Strip 휨 · 신축으로 초점과 좌표가 틀어짐",
+   "see": "Strip 위치별 어긋남 방향",
+   "f": [
+    "cu_diff",
+    "core_t"
+   ],
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "P": "SHD",
+   "id": "d-ground-r",
+   "n": "접지 저항 높음",
+   "why": "절단면에 드러난 접지 Cu 가 작거나 산화함",
+   "see": "측면 접지 Cu 의 폭 · 층수",
+   "f": [
+    "cu_t",
+    "layers"
+   ],
+   "ref": [],
+   "tag": "정성"
+  }
+ ],
+ "gaps": [
+  "Core 수(2장)별 휨 실측 문헌: 이번에는 계산만 넣음",
+  "SR · 수지 표면조도와 EMC 접착의 정량 관계",
+  "패키지 기판(PCB 가 아닌) 표면처리 두께의 공개 사양",
+  "SR 의 Tg 위 탄성률과 CTE(대부분 미공개): AZ5-F 는 α2 를 α1 의 3배로 가정",
+  "칩을 넣은 상태의 휨: 지금 계산은 EMC 까지만"
+ ],
+ "note": "① 층 구성 비교는 층마다 물성을 넣은 적층판 계산이다. 유닛 무늬 · 칩 · Via · EMC 경화 수축은 빠져 있어 휨의 절대값보다 A 와 B 의 차이와 방향을 본다. 탄성률은 25 °C 와 250 °C 사이를 직선으로 잇고, 250 °C 값이 없는 등급은 문헌의 비율(Core 0.65배 · PPG 0.5배)을 쓴다. SR 은 Tg 위에서 탄성률이 10분의 1이 된다고 가정했다."
+}

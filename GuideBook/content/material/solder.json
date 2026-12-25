@@ -1,0 +1,2712 @@
+{
+ "ver": "0.1",
+ "refs": [
+  {
+   "id": "N1",
+   "kind": "계산 DB",
+   "grade": "A",
+   "t": "NIST Solder Systems 열역학 데이터베이스 (NIST-solder.tdb, Sn-Ag-Bi-Cu-Pb, 파일 안에 Sb 상 포함)",
+   "by": "U.R. Kattner 외, NIST Metallurgy Division",
+   "y": "공개",
+   "url": "https://www.metallurgy.nist.gov/phase/solder/solder.html",
+   "note": "미국 정부 공개 자료. 이 앱의 상태도·고상선·액상선·상 분율은 모두 이 DB를 pycalphad 0.12 로 계산한 값"
+  },
+  {
+   "id": "N2",
+   "kind": "물성 모음",
+   "grade": "A",
+   "t": "Database for Solder Properties with Emphasis on New Lead-free Solders, Release 4.0",
+   "by": "T. Siewert, S. Liu, D.R. Smith, J.C. Madeni (NIST · Colorado School of Mines)",
+   "y": "2002",
+   "url": "https://www.msed.nist.gov/solder/NIST_LeadfreeSolder_v4.pdf",
+   "note": "여러 원 문헌의 표를 모은 자료. 표마다 원 출처가 다르다(표 번호를 같이 적음)"
+  },
+  {
+   "id": "L1",
+   "kind": "학회 논문",
+   "grade": "B",
+   "t": "Achieving High Reliability Low Cost Lead-Free SAC Solder Joints Via Mn or Ce Doping",
+   "by": "W. Liu, N.-C. Lee (Indium) 외 (Freescale · Motorola · ASE · IST)",
+   "y": "2010 (IPC APEX 공개본, PDF 작성일 기준)",
+   "url": "https://www.electronics.org/system/files/technical_resource/E7%26S23_02.pdf",
+   "note": "소재 회사가 참여한 연구. 부록 1 에 Weibull β·η 표가 있다"
+  },
+  {
+   "id": "I1",
+   "kind": "컨소시엄 보고서(재인용)",
+   "grade": "B",
+   "t": "iNEMI Pb-Free Alloy Characterization Project Report Part II — Sanders 2016 학위논문 표 4.1 재인용",
+   "by": "iNEMI (원 보고서) · T.E. Sanders (재인용)",
+   "y": "2016 (재인용 문헌)",
+   "url": "https://etd.auburn.edu/bitstream/handle/10415/5203/Dissertation%20-%20Thomas%20Edward%20Sanders.pdf?sequence=2",
+   "note": "원 보고서는 직접 보지 못했다. 재인용 표의 숫자를 그대로 씀"
+  },
+  {
+   "id": "S1",
+   "kind": "박사 학위논문",
+   "grade": "B",
+   "t": "Extreme Environment Reliability of Components for Computing with SAC305 and Alternative High Reliability Solders",
+   "by": "T.E. Sanders, Auburn University",
+   "y": "2016",
+   "url": "https://etd.auburn.edu/bitstream/handle/10415/5203/Dissertation%20-%20Thomas%20Edward%20Sanders.pdf?sequence=2",
+   "note": "Innolot 페이스트·볼 조합의 TC 순위(그림 위주라 숫자는 옮기지 않음)"
+  },
+  {
+   "id": "H1",
+   "kind": "박사 학위논문",
+   "grade": "B",
+   "t": "Reliability of Lead-Free Electronic Package Interconnections Under Harsh Environmental Conditions",
+   "by": "Zhou Hai, Auburn University",
+   "y": "2014",
+   "url": "https://etd.auburn.edu/bitstream/handle/10415/4299/Final%20R.pdf?sequence=2",
+   "note": "표 6.1: SAC105·SAC305 볼, 표면처리 3종, 85·125 °C 0~12개월 aging 뒤 TC(−40/125 °C, 15분 유지)"
+  },
+  {
+   "id": "A1",
+   "kind": "학술지(오픈)",
+   "grade": "A",
+   "t": "The Effect of Micro-Alloying and Surface Finishes on the Thermal Cycling Reliability of Doped SAC Solder Alloys",
+   "by": "F.J. Akkara, S. Hamasha, A. Alahmer, J. Evans, M.E.A. Belhadi, X. Wei",
+   "y": "2022, Materials 15, 6759",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9570697",
+   "doi": "10.3390/ma15196759",
+   "note": "CABGA208, 125 °C 12개월 aging 뒤 −40/125 °C. 본문에 숫자로 적힌 η 는 Innolot·SAC-Bi(ENIG) 두 개뿐(나머지는 그림)"
+  },
+  {
+   "id": "A2",
+   "kind": "학술지(오픈)",
+   "grade": "A",
+   "t": "Packaging Reliability Effect of ENIG and ENEPIG Surface Finishes in Board Level Thermal Test under Long-Term Aging and Cycling",
+   "by": "C. Shen, Z. Hai, C. Zhao, J. Zhang, J.L. Evans, M.J. Bozack, J.C. Suhling",
+   "y": "2017, Materials 10, 451",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5459027",
+   "doi": "10.3390/ma10050451",
+   "note": "Ag₃Sn 입자가 균열 진행을 막는 쪽으로 작용한다는 관찰"
+  },
+  {
+   "id": "W1",
+   "kind": "박사 학위논문",
+   "grade": "B",
+   "t": "Fatigue Properties and Reliability of Solder Joints in BGA Assembly",
+   "by": "Xin Wei, Auburn University",
+   "y": "2022",
+   "url": "https://etd.auburn.edu/bitstream/handle/10415/8518/Xin%20Wei%20Dissertation.pdf?sequence=2&isAllowed=y",
+   "note": "표 4-1 합금 조성·고상선·액상선, 표 4-2 3세대 합금(SAC-Q·SAC-R·SAC-I) 조성"
+  },
+  {
+   "id": "M1",
+   "kind": "업계 잡지(논문 요약)",
+   "grade": "B",
+   "t": "Effect of Solder Composition, PCB Surface Finish and Solder Joint Volume on Drop/Shock Reliability",
+   "by": "J. Wilcox, F. Mutuku (Universal Instruments), S. Shao, B. Arfaei (Binghamton Univ.)",
+   "y": "2017-01, SMT Magazine (I-Connect007)",
+   "url": "https://iconnect007.com/article/102227/effect-of-solder-composition-pcb-surface-finish-and-solder-joint-volume-on-dropshock-reliability/102230/smt",
+   "note": "JEDEC 아닌 단일 부품 보드(CABGA256, SMD Pad). 공개 부분에는 숫자 없음 — 결론만 씀"
+  },
+  {
+   "id": "K1",
+   "kind": "백과(2차)",
+   "grade": "C",
+   "t": "Solder alloys — 합금 표(조성·녹는점·용도), 표의 원 출처는 각 제조사 데이터시트",
+   "by": "Wikipedia",
+   "y": "2026-12 열람",
+   "url": "https://en.wikipedia.org/wiki/Solder_alloys",
+   "note": "대표 녹는점과 용도 설명. 원 데이터시트를 직접 보지 못한 값은 이 꼬리표로 둔다"
+  },
+  {
+   "id": "K2",
+   "kind": "백과(2차)",
+   "grade": "C",
+   "t": "Solder — 원소별 역할(은: Ag₃Sn 판상 석출, 3 % 아래 권장), 원 출처 K.N. Tu, Solder Joint Technology (Springer, 2007)",
+   "by": "Wikipedia",
+   "y": "2026-12 열람",
+   "url": "https://en.wikipedia.org/wiki/Solder",
+   "note": "원 교과서는 직접 보지 못함"
+  }
+ ],
+ "groups": {
+  "ref": "기준 (유연)",
+  "bin": "2원 기본",
+  "sac": "표준 SAC",
+  "lowag": "저 Ag",
+  "micro": "미량 첨가 (Ni·Mn·Ce)",
+  "hirel": "고신뢰 TC (Bi·Sb·Ni)",
+  "lt": "저온 (Bi·In)",
+  "hight": "고온 (Sb)"
+ },
+ "alloys": [
+  {
+   "id": "snpb",
+   "n": "Sn63Pb37",
+   "g": "ref",
+   "comp": {
+    "Pb": 37
+   },
+   "lit": [
+    183,
+    183,
+    "N2",
+    "표 1.18"
+   ],
+   "use": "유연 공정 솔더의 기준선. 비교용으로만 둔다"
+  },
+  {
+   "id": "sn35ag",
+   "n": "Sn-3.5Ag",
+   "g": "bin",
+   "comp": {
+    "Ag": 3.5
+   },
+   "lit": [
+    221,
+    221,
+    "N2",
+    "표 1.18"
+   ],
+   "use": "Sn-Ag 공정 조성. 3원 SAC 이전의 고은 합금"
+  },
+  {
+   "id": "sn07cu",
+   "n": "Sn-0.7Cu",
+   "g": "bin",
+   "comp": {
+    "Cu": 0.7
+   },
+   "lit": [
+    227,
+    227,
+    "N2",
+    "표 1.18·2.2.22"
+   ],
+   "use": "Sn-Cu 공정 조성. 은이 없어 값이 싸다"
+  },
+  {
+   "id": "sac105",
+   "n": "SAC105",
+   "g": "lowag",
+   "comp": {
+    "Ag": 1.0,
+    "Cu": 0.5
+   },
+   "lit": [
+    220,
+    225,
+    "K1",
+    "합금 표 (위키 값, 계산과 차이 큼 → 확인 필요)"
+   ],
+   "use": "저 Ag. Drop·비용 쪽으로 고른 볼 합금"
+  },
+  {
+   "id": "sac305",
+   "n": "SAC305",
+   "g": "sac",
+   "comp": {
+    "Ag": 3.0,
+    "Cu": 0.5
+   },
+   "lit": [
+    217,
+    220,
+    "K1",
+    "합금 표"
+   ],
+   "use": "가장 널리 쓰는 기준 무연 합금(JEITA 권장)"
+  },
+  {
+   "id": "sac205",
+   "n": "SAC205",
+   "g": "lowag",
+   "comp": {
+    "Ag": 2.0,
+    "Cu": 0.5
+   },
+   "lit": null,
+   "use": "Ag 2 % SAC (iNEMI 비교용)",
+   "src": "I1"
+  },
+  {
+   "id": "sac387",
+   "n": "SAC387",
+   "g": "sac",
+   "comp": {
+    "Ag": 3.8,
+    "Cu": 0.7
+   },
+   "lit": [
+    217,
+    217,
+    "N2",
+    "표 1.18 (Sn-3.8Ag-0.7Cu)"
+   ],
+   "use": "공정점 가까운 고 Ag SAC"
+  },
+  {
+   "id": "sac405",
+   "n": "SAC405",
+   "g": "sac",
+   "comp": {
+    "Ag": 4.0,
+    "Cu": 0.5
+   },
+   "lit": [
+    217,
+    218,
+    "N2",
+    "표 2.2.22 (Sn-4Ag-0.5Cu)"
+   ],
+   "use": "고 Ag SAC. TC 쪽"
+  },
+  {
+   "id": "sn100c",
+   "n": "Sn-0.7Cu-0.05Ni(+Ge)",
+   "g": "micro",
+   "comp": {
+    "Cu": 0.7,
+    "Ni": 0.05,
+    "Ge": 0.009
+   },
+   "lit": [
+    227,
+    227,
+    "K1",
+    "합금 표 (SN100C 계열)"
+   ],
+   "use": "은 없는 Sn-Cu 에 Ni 로 IMC 를 안정시킨 합금"
+  },
+  {
+   "id": "sn12ag",
+   "n": "Sn-1.2Ag-0.5Cu-0.05Ni",
+   "g": "micro",
+   "comp": {
+    "Ag": 1.2,
+    "Cu": 0.5,
+    "Ni": 0.05
+   },
+   "lit": null,
+   "use": "저 Ag + Ni. Drop 쪽 볼 합금 계열 (조성: A1 표 1 이 인용한 문헌)",
+   "src": "A1"
+  },
+  {
+   "id": "sacm",
+   "n": "SAC105 + 0.05Mn",
+   "g": "micro",
+   "comp": {
+    "Ag": 1.0,
+    "Cu": 0.5,
+    "Mn": 0.05
+   },
+   "lit": null,
+   "use": "Mn 미량 첨가 저 Ag (L1 의 SACM)",
+   "src": "L1"
+  },
+  {
+   "id": "sacc",
+   "n": "SAC105 + 0.02Ce",
+   "g": "micro",
+   "comp": {
+    "Ag": 1.0,
+    "Cu": 0.5,
+    "Ce": 0.02
+   },
+   "lit": null,
+   "use": "Ce 미량 첨가 저 Ag (L1 의 SACC)",
+   "src": "L1"
+  },
+  {
+   "id": "innolot",
+   "n": "Innolot (Sn-3.8Ag-0.7Cu-3Bi-1.4Sb-0.15Ni)",
+   "g": "hirel",
+   "comp": {
+    "Ag": 3.8,
+    "Cu": 0.7,
+    "Bi": 3.0,
+    "Sb": 1.4,
+    "Ni": 0.15
+   },
+   "lit": null,
+   "use": "자동차 등 고신뢰 TC 용 6원 합금",
+   "src": "A1"
+  },
+  {
+   "id": "saci",
+   "n": "SAC-I (Sn-3.5Ag-0.7Cu-3Bi-1.5Sb-0.125Ni)",
+   "g": "hirel",
+   "comp": {
+    "Ag": 3.5,
+    "Cu": 0.7,
+    "Bi": 3.0,
+    "Sb": 1.5,
+    "Ni": 0.125
+   },
+   "lit": null,
+   "use": "Innolot 비슷한 3세대 고신뢰 합금",
+   "src": "W1"
+  },
+  {
+   "id": "sacq",
+   "n": "SAC-Q (Sn-3.41Ag-0.52Cu-3.3Bi)",
+   "g": "hirel",
+   "comp": {
+    "Ag": 3.41,
+    "Cu": 0.52,
+    "Bi": 3.3
+   },
+   "lit": null,
+   "use": "SAC305 에 Bi 고용 강화",
+   "src": "A1"
+  },
+  {
+   "id": "sacbi",
+   "n": "Sn-3.0Ag-0.8Cu-3.0Bi",
+   "g": "hirel",
+   "comp": {
+    "Ag": 3.0,
+    "Cu": 0.8,
+    "Bi": 3.0
+   },
+   "lit": [
+    205,
+    215,
+    "W1",
+    "표 4-1"
+   ],
+   "use": "SAC + Bi 3 %"
+  },
+  {
+   "id": "sacr",
+   "n": "SAC-R (Sn-0.92Cu-2.46Bi)",
+   "g": "hirel",
+   "comp": {
+    "Cu": 0.92,
+    "Bi": 2.46
+   },
+   "lit": null,
+   "use": "은 없이 Bi 로 강화",
+   "src": "W1"
+  },
+  {
+   "id": "castin",
+   "n": "Sn-2.5Ag-0.8Cu-0.5Sb",
+   "g": "hirel",
+   "comp": {
+    "Ag": 2.5,
+    "Cu": 0.8,
+    "Sb": 0.5
+   },
+   "lit": [
+    217,
+    225,
+    "K1",
+    "합금 표"
+   ],
+   "use": "SAC + Sb 소량 (N2 표 1.4·2.2.2 에 물성)"
+  },
+  {
+   "id": "sn5sb",
+   "n": "Sn-5Sb",
+   "g": "hight",
+   "comp": {
+    "Sb": 5
+   },
+   "lit": [
+    232,
+    240,
+    "N2",
+    "표 2.2.22"
+   ],
+   "use": "녹는점을 올린 고온 계열(단계 솔더링의 앞 단계 등)"
+  },
+  {
+   "id": "sn34ag48bi",
+   "n": "Sn-3.4Ag-4.8Bi",
+   "g": "lt",
+   "comp": {
+    "Ag": 3.4,
+    "Bi": 4.8
+   },
+   "lit": [
+    208,
+    215,
+    "N2",
+    "표 2.2.22"
+   ],
+   "use": "Bi 로 녹는점을 조금 낮춘 중온 합금"
+  },
+  {
+   "id": "sn58bi",
+   "n": "Sn42Bi58",
+   "g": "lt",
+   "comp": {
+    "Bi": 58
+   },
+   "lit": [
+    138,
+    138,
+    "N2",
+    "표 2.2.19 (공정)"
+   ],
+   "use": "저온 솔더의 기본(공정 138 °C)"
+  },
+  {
+   "id": "snbisbni",
+   "n": "Sn-58Bi-0.5Sb-0.15Ni",
+   "g": "lt",
+   "comp": {
+    "Bi": 58,
+    "Sb": 0.5,
+    "Ni": 0.15
+   },
+   "lit": [
+    139,
+    145,
+    "W1",
+    "표 4-1"
+   ],
+   "use": "SnBi 에 Sb·Ni 를 넣어 연성·조직 안정을 노린 개량형"
+  },
+  {
+   "id": "sn42bisb",
+   "n": "Sn-42Bi-0.5Sb",
+   "g": "lt",
+   "comp": {
+    "Bi": 42,
+    "Sb": 0.5
+   },
+   "lit": [
+    138,
+    151,
+    "W1",
+    "표 4-1"
+   ],
+   "use": "Bi 를 줄인 아공정 SnBi (Sn 많은 쪽)"
+  },
+  {
+   "id": "bisnag",
+   "n": "Bi57Sn42Ag1",
+   "g": "lt",
+   "comp": {
+    "Bi": 57,
+    "Ag": 1
+   },
+   "lit": [
+    137,
+    140,
+    "K1",
+    "합금 표"
+   ],
+   "use": "SnBi 에 Ag 1 % (조직 미세화 목적)"
+  },
+  {
+   "id": "insn",
+   "n": "In52Sn48",
+   "g": "lt",
+   "comp": {
+    "In": 52
+   },
+   "lit": [
+    118,
+    118,
+    "K1",
+    "합금 표 (N2 표 2.2.19: Sn-52In 120 °C)"
+   ],
+   "use": "아주 낮은 온도(유리 봉착 등). 인듐이 비싸다"
+  }
+ ],
+ "props": {
+  "cols": [
+   [
+    "rho",
+    "밀도",
+    "g/cm³"
+   ],
+   [
+    "melt",
+    "녹는 범위",
+    "°C"
+   ],
+   [
+    "E",
+    "탄성률",
+    "GPa"
+   ],
+   [
+    "YS",
+    "항복강도",
+    "MPa"
+   ],
+   [
+    "UTS",
+    "인장강도",
+    "MPa"
+   ],
+   [
+    "EL",
+    "연신율",
+    "%"
+   ],
+   [
+    "CTE",
+    "열팽창(20 °C)",
+    "ppm/K"
+   ],
+   [
+    "R",
+    "전기 비저항",
+    "µΩ·cm"
+   ],
+   [
+    "SS",
+    "전단강도(실온·100 °C)",
+    "MPa"
+   ]
+  ],
+  "rows": [
+   {
+    "a": "snpb",
+    "rho": [
+     8.8,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "183",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": [
+     15.7,
+     "N2 표 1.2 (NCMS)",
+     "실온 인장"
+    ],
+    "YS": [
+     27.2,
+     "N2 표 1.2",
+     ""
+    ],
+    "UTS": [
+     30.6,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     48,
+     "N2 표 1.2",
+     "전체 연신"
+    ],
+    "CTE": [
+     25,
+     "N2 표 2.2.19",
+     ""
+    ],
+    "R": [
+     14.5,
+     "N2 표 2.2.19",
+     ""
+    ],
+    "SS": [
+     "23 / 14",
+     "N2 표 1.18",
+     "0.1 mm/min"
+    ]
+   },
+   {
+    "a": "sn35ag",
+    "rho": [
+     7.42,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "221",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": [
+     26.2,
+     "N2 표 1.2 (NCMS)",
+     "실온 인장"
+    ],
+    "YS": [
+     22.5,
+     "N2 표 1.2",
+     ""
+    ],
+    "UTS": [
+     26.7,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     24,
+     "N2 표 1.2",
+     ""
+    ],
+    "CTE": null,
+    "R": [
+     12.3,
+     "N2 표 1.18",
+     ""
+    ],
+    "SS": [
+     "27 / 17",
+     "N2 표 1.18",
+     "0.1 mm/min"
+    ]
+   },
+   {
+    "a": "sn07cu",
+    "rho": [
+     7.31,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "227",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": null,
+    "YS": [
+     15,
+     "N2 표 1.27",
+     "수랭 평균"
+    ],
+    "UTS": [
+     19,
+     "N2 표 1.27",
+     "수랭 평균"
+    ],
+    "EL": [
+     20.8,
+     "N2 표 1.27",
+     "수랭 평균"
+    ],
+    "CTE": null,
+    "R": [
+     "10~15",
+     "N2 표 2.2.19",
+     ""
+    ],
+    "SS": [
+     "23 / 16",
+     "N2 표 1.18",
+     "0.1 mm/min"
+    ]
+   },
+   {
+    "a": "sac405",
+    "rho": [
+     7.44,
+     "N2 표 2.2.22",
+     "25 °C (Sn-4Ag-0.5Cu)"
+    ],
+    "melt": [
+     "217~218",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": null,
+    "YS": [
+     28,
+     "N2 표 1.27",
+     "Sn-3.2Ag-0.8Cu 수랭 평균"
+    ],
+    "UTS": [
+     32,
+     "N2 표 1.27",
+     "Sn-3.2Ag-0.8Cu 수랭 평균"
+    ],
+    "EL": [
+     22.1,
+     "N2 표 1.27",
+     "Sn-3.2Ag-0.8Cu 수랭 평균"
+    ],
+    "CTE": null,
+    "R": [
+     13,
+     "N2 표 1.18",
+     "Sn-3.8Ag-0.7Cu"
+    ],
+    "SS": [
+     "27 / 17",
+     "N2 표 1.18",
+     "Sn-3.8Ag-0.7Cu"
+    ]
+   },
+   {
+    "a": "castin",
+    "rho": null,
+    "melt": [
+     "217~225",
+     "K1",
+     ""
+    ],
+    "E": null,
+    "YS": [
+     22.8,
+     "N2 표 1.2 (NCMS F2)",
+     "Sn-2.6Ag-0.8Cu-0.5Sb"
+    ],
+    "UTS": [
+     25.8,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     9,
+     "N2 표 1.2",
+     ""
+    ],
+    "CTE": null,
+    "R": null,
+    "SS": null
+   },
+   {
+    "a": "sn5sb",
+    "rho": [
+     7.28,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "232~240",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": [
+     44.5,
+     "N2 표 1.2 (NCMS)",
+     "실온 인장"
+    ],
+    "YS": [
+     25.7,
+     "N2 표 1.2",
+     ""
+    ],
+    "UTS": [
+     35.2,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     22,
+     "N2 표 1.2",
+     ""
+    ],
+    "CTE": null,
+    "R": null,
+    "SS": [
+     "38.7 / 21.3",
+     "N2 표 1.16",
+     "링-플러그, 1 mm/min"
+    ]
+   },
+   {
+    "a": "sn34ag48bi",
+    "rho": [
+     7.53,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "208~215",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": null,
+    "YS": [
+     46.3,
+     "N2 표 1.2 (NCMS F17)",
+     ""
+    ],
+    "UTS": [
+     71.4,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     16,
+     "N2 표 1.2",
+     ""
+    ],
+    "CTE": null,
+    "R": null,
+    "SS": null
+   },
+   {
+    "a": "sn58bi",
+    "rho": [
+     8.75,
+     "N2 표 2.2.22",
+     "25 °C"
+    ],
+    "melt": [
+     "139",
+     "N2 표 2.2.22",
+     ""
+    ],
+    "E": [
+     11.9,
+     "N2 표 1.2 (NCMS)",
+     "실온 인장"
+    ],
+    "YS": [
+     49.1,
+     "N2 표 1.2",
+     ""
+    ],
+    "UTS": [
+     60.4,
+     "N2 표 1.2",
+     ""
+    ],
+    "EL": [
+     46,
+     "N2 표 1.2",
+     "느린 인장"
+    ],
+    "CTE": [
+     15,
+     "N2 표 2.2.19",
+     ""
+    ],
+    "R": [
+     "30~35",
+     "N2 표 2.2.19",
+     ""
+    ],
+    "SS": [
+     "48.0 / 15.6",
+     "N2 표 1.16",
+     "링-플러그, 1 mm/min"
+    ]
+   },
+   {
+    "a": "insn",
+    "rho": null,
+    "melt": [
+     "120 (Sn-52In)",
+     "N2 표 2.2.19",
+     ""
+    ],
+    "E": null,
+    "YS": null,
+    "UTS": null,
+    "EL": null,
+    "CTE": [
+     20,
+     "N2 표 2.2.19",
+     "Sn-52In"
+    ],
+    "R": [
+     "10~15",
+     "N2 표 2.2.19",
+     "Sn-52In"
+    ],
+    "SS": null
+   }
+  ],
+  "note": "N2 는 여러 원 문헌을 모은 자료라 같은 합금도 표마다 값이 다르다(예: Sn-3.5Ag 인장강도 26.7 MPa(표 1.2) vs 55 MPa(표 1.3)). 강도·연신은 시편 냉각 속도와 변형 속도에 크게 좌우되므로, 같은 표(같은 시험) 안에서만 견준다."
+ },
+ "biSeries": {
+  "src": "N2",
+  "at": "표 1.2 (NCMS 1998 실온 인장)",
+  "pts": [
+   [
+    "Sn-3.5Ag",
+    0,
+    26.7,
+    24
+   ],
+   [
+    "Sn-3Ag-2Bi",
+    2,
+    54.7,
+    30
+   ],
+   [
+    "Sn-2.5Ag-2Bi",
+    2,
+    52.2,
+    26
+   ],
+   [
+    "Sn-3.4Ag-4.8Bi",
+    4.8,
+    71.4,
+    16
+   ],
+   [
+    "Sn-2.5Ag-19.5Bi",
+    19.5,
+    92.7,
+    17
+   ],
+   [
+    "Sn-31.5Bi-3Zn",
+    31.5,
+    77.3,
+    53
+   ],
+   [
+    "Sn-3Ag-41Bi",
+    41,
+    69.8,
+    39
+   ],
+   [
+    "Sn-48Bi-2Cu",
+    48,
+    65.5,
+    19
+   ],
+   [
+    "Sn-50Bi",
+    50,
+    61.8,
+    53
+   ],
+   [
+    "Sn-52Bi",
+    52,
+    60.9,
+    57
+   ],
+   [
+    "Sn-55Bi-2Cu",
+    55,
+    65.4,
+    41
+   ],
+   [
+    "Sn-57Bi",
+    57,
+    58.9,
+    77
+   ],
+   [
+    "Sn-58Bi",
+    58,
+    60.4,
+    46
+   ]
+  ],
+  "cols": [
+   "합금",
+   "Bi wt%",
+   "인장강도 MPa",
+   "연신율 %"
+  ],
+  "note": "같은 연구(NCMS)의 같은 시험이라 견줄 수 있다. 다만 Ag·Cu·Zn 이 섞인 합금도 있어 Bi 만의 효과는 아니다."
+ },
+ "imc": {
+  "src": "N2",
+  "at": "표 1.19 (원 출처: Frear 외 1994)",
+  "cols": [
+   [
+    "rho",
+    "밀도",
+    "g/cm³"
+   ],
+   [
+    "E",
+    "탄성률",
+    "GPa"
+   ],
+   [
+    "HV",
+    "비커스 경도",
+    "kg/mm²"
+   ],
+   [
+    "KIC",
+    "파괴인성",
+    "MPa·m½"
+   ],
+   [
+    "CTE",
+    "열팽창",
+    "ppm/K"
+   ],
+   [
+    "R",
+    "비저항",
+    "µΩ·cm"
+   ]
+  ],
+  "rows": [
+   [
+    "Sn",
+    7.3,
+    41,
+    100,
+    null,
+    23,
+    11.5
+   ],
+   [
+    "Cu",
+    8.9,
+    117,
+    30,
+    null,
+    17.1,
+    1.7
+   ],
+   [
+    "Ni",
+    8.9,
+    213,
+    15,
+    null,
+    12.9,
+    7.8
+   ],
+   [
+    "Cu₆Sn₅",
+    8.28,
+    85.56,
+    378,
+    1.4,
+    16.3,
+    17.5
+   ],
+   [
+    "Cu₃Sn",
+    8.9,
+    108.3,
+    343,
+    1.7,
+    19.0,
+    8.93
+   ],
+   [
+    "Ni₃Sn₄",
+    8.65,
+    133.3,
+    365,
+    1.2,
+    13.7,
+    28.5
+   ]
+  ],
+  "note": "원 표의 열전도·비열 열은 단위가 섞여 있어 옮기지 않았다. Sn·Cu·Ni 의 경도 값도 원 표 그대로(Sn 100 은 원 표 값)."
+ },
+ "blr": {
+  "pts": [
+   {
+    "src": "I1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 1477,
+    "beta": 12.39,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 658,
+    "beta": 6.77,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 2381,
+    "beta": 11.01,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 988,
+    "beta": 5.67,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac405",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 6164,
+    "beta": 8.17,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac405",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 1298,
+    "beta": 5.62,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac405",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 11433,
+    "beta": 5.63,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac405",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 2417,
+    "beta": 2.91,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 5718,
+    "beta": 6.99,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 1611,
+    "beta": 6.52,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 9819,
+    "beta": 7.05,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 2430,
+    "beta": 5.83,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac205",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 5312,
+    "beta": 10.66,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac205",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 1268,
+    "beta": 5.49,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac205",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 9062,
+    "beta": 7.12,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac205",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 2232,
+    "beta": 6.5,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 4910,
+    "beta": 5.4,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 940,
+    "beta": 4.94,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 6826,
+    "beta": 7.87,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 1581,
+    "beta": 3.85,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sn100c",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 3066,
+    "beta": 10.03,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sn100c",
+    "t": "TC",
+    "pkg": "CABGA192",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 826,
+    "beta": 7.95,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sn100c",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "0/100 °C, 10분 유지",
+    "eta": 6625,
+    "beta": 8.0,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "I1",
+    "a": "sn100c",
+    "t": "TC",
+    "pkg": "CTBGA84",
+    "cond": "−40/125 °C, 10분 유지",
+    "eta": 1682,
+    "beta": 5.09,
+    "pre": "리플로 직후",
+    "fin": "",
+    "note": "",
+    "at": "표 4.1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1305,
+    "beta": 8.667,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1125,
+    "beta": 7.743,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1112,
+    "beta": 7.058,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1541,
+    "beta": 3.409,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1388,
+    "beta": 7.646,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1468,
+    "beta": 7.943,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 2154,
+    "beta": 7.506,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1861,
+    "beta": 8.35,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1906,
+    "beta": 5.805,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1706,
+    "beta": 3.169,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1762,
+    "beta": 7.22,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 2034,
+    "beta": 5.78,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1809,
+    "beta": 5.161,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 1896,
+    "beta": 5.66,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "TC",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "−40/125 °C, 42분/사이클 (램프 11분·유지 10분), 저항 20 % 증가",
+    "eta": 2385,
+    "beta": 6.845,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 111,
+    "beta": 3.144,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 79.72,
+    "beta": 2.458,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 108.8,
+    "beta": 2.915,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "snpb",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 139.7,
+    "beta": 3.583,
+    "pre": "150 °C 250 h + TC 250회",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 197.3,
+    "beta": 1.429,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 61.76,
+    "beta": 1.079,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 34.24,
+    "beta": 1.002,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac105",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 120.9,
+    "beta": 1.345,
+    "pre": "150 °C 250 h + TC 250회",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 31.85,
+    "beta": 1.139,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 47.52,
+    "beta": 0.953,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 27.42,
+    "beta": 1.249,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sac305",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 58.84,
+    "beta": 1.063,
+    "pre": "150 °C 250 h + TC 250회",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 237.2,
+    "beta": 2.273,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 92.59,
+    "beta": 1.509,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 69.54,
+    "beta": 1.047,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacm",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 179.2,
+    "beta": 2.177,
+    "pre": "150 °C 250 h + TC 250회",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 239.4,
+    "beta": 3.873,
+    "pre": "리플로 직후",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 199.6,
+    "beta": 1.055,
+    "pre": "150 °C 100 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 114.3,
+    "beta": 1.08,
+    "pre": "150 °C 250 h",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "L1",
+    "a": "sacc",
+    "t": "Drop",
+    "pkg": "TFBGA244 (12×12 mm, 0.5 mm pitch, 볼 0.3 mm)",
+    "cond": "JEDEC JESD22-B111, 1500 G · 0.5 ms, 1000 Ω",
+    "eta": 202.1,
+    "beta": 1.254,
+    "pre": "150 °C 250 h + TC 250회",
+    "fin": "볼쪽 NiAu / 보드 OSP",
+    "note": "",
+    "at": "부록 1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2926,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 1325,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3684,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2463,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3329,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3743,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 1884,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3875,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2663,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3595,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "15 mm BGA (0.8 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2018,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2419,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 1079,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3422,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2022,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3536,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac105",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2061,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3329,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 1551,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ImAg",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 3974,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2671,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 4661,
+    "beta": null,
+    "pre": "aging 없음",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열(Ag 3.5·Cu 0.75)과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "H1",
+    "a": "sac305",
+    "t": "TC",
+    "pkg": "10 mm BGA (0.4 mm pitch)",
+    "cond": "−40/125 °C, 15분 유지",
+    "eta": 2536,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENEPIG",
+    "note": "페이스트 SAC 계열과 섞인 접합",
+    "at": "표 6.1"
+   },
+   {
+    "src": "A1",
+    "a": "innolot",
+    "t": "TC",
+    "pkg": "CABGA208 (0.8 mm pitch)",
+    "cond": "−40/125 °C, 유지 15·10분, 1000 Ω",
+    "eta": 4440,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "본문에 숫자로 적힌 값(나머지 합금·표면처리는 그림)",
+    "at": "결론"
+   },
+   {
+    "src": "A1",
+    "a": "sacq",
+    "t": "TC",
+    "pkg": "CABGA208 (0.8 mm pitch)",
+    "cond": "−40/125 °C, 유지 15·10분, 1000 Ω",
+    "eta": 3683,
+    "beta": null,
+    "pre": "125 °C 12개월",
+    "fin": "보드 ENIG",
+    "note": "본문 값. 논문 표기는 SAC-Bi(Sn-3.41Ag-0.52Cu-3.3Bi)",
+    "at": "결론"
+   }
+  ],
+  "qual": [
+   {
+    "src": "M1",
+    "t": "Drop",
+    "msg": "JEDEC 이 아닌 단일 부품 보드(CABGA256, 1.0 mm pitch, SMD Pad)에서는 Ag 0~3 % 합금 가운데 SAC305 가 Drop 에 가장 좋았다. 보드·Pad 설계로 패드 크레이터링을 줄이면 순위가 바뀔 수 있다는 예."
+   },
+   {
+    "src": "S1",
+    "t": "TC",
+    "msg": "SAC305 볼 + Innolot 페이스트(섞인 접합)보다 Innolot 볼 + Innolot 페이스트(같은 조성)가 TC 수명이 가장 길었다."
+   },
+   {
+    "src": "A1",
+    "t": "TC",
+    "msg": "Innolot·SAC-Bi 처럼 Bi·Sb·Ni 를 더 넣은 합금이 125 °C 12개월 aging 뒤에도 TC 수명이 길었다(고용 강화·석출 강화로 설명)."
+   },
+   {
+    "src": "A2",
+    "t": "TC",
+    "msg": "SAC305 가 SAC105 보다 TC 에 강했다. Ag₃Sn 입자가 많을수록 균열 진행을 막는 쪽으로 작용한다는 관찰."
+   }
+  ],
+  "warn": "점마다 패키지·보드·Pad 마감·시험 조건·고장 판정·aging 이 다르다. 같은 문헌·같은 조건 묶음 안에서만 순위를 본다. 'SAC305 대비' 보기는 같은 문헌·같은 조건·같은 aging 묶음 안에 SAC305 가 있을 때만 계산한다."
+ },
+ "elemCols": [
+  [
+   "melt",
+   "녹는점"
+  ],
+  [
+   "str",
+   "강도"
+  ],
+  [
+   "duct",
+   "연성"
+  ],
+  [
+   "imc",
+   "계면 IMC"
+  ],
+  [
+   "tc",
+   "BLR-TC"
+  ],
+  [
+   "drop",
+   "BLR-Drop"
+  ],
+  [
+   "cost",
+   "값"
+  ]
+ ],
+ "elems": [
+  {
+   "e": "Ag",
+   "r": "Sn 에 거의 녹지 않고 Ag₃Sn 으로 석출",
+   "c": {
+    "melt": [
+     "-",
+     "Sn-Ag 공정(계산 220.3 °C, 문헌 221 °C)과 SAC 3원 공정(계산 215.9 °C, 문헌 217 °C) 쪽으로 낮춘다. 공정 조성(약 3.5 %)을 넘기면 액상선이 다시 오른다.",
+     [
+      "N1",
+      "N2"
+     ],
+     "계산·문헌"
+    ],
+    "str": [
+     "+",
+     "Ag₃Sn 미세 입자가 전위를 막는 분산 강화. 고은일수록 강도가 높다.",
+     [
+      "A1",
+      "N2"
+     ],
+     "정성"
+    ],
+    "duct": [
+     "-",
+     "강도가 오르는 만큼 변형을 덜 받아 준다. 3 % 넘으면 큰 판상 Ag₃Sn 이 생겨 균열 시작점이 될 수 있다.",
+     [
+      "K2"
+     ],
+     "정성"
+    ],
+    "tc": [
+     "+",
+     "같은 시험 안에서 SAC105 < SAC205 < SAC305 ≈ SAC405 (iNEMI, 두 패키지·두 조건). Ag₃Sn 이 균열 진행을 막는다는 관찰도 있다.",
+     [
+      "I1",
+      "H1",
+      "A2",
+      "L1"
+     ],
+     "문헌값"
+    ],
+    "drop": [
+     "±",
+     "리플로 직후 JEDEC Drop 에서는 SAC105 > SAC305 (L1). 반대로 단일 부품 보드에서는 SAC305 가 가장 좋았다(M1). 고은 → 땜 강성↑ → 계면 IMC 에 응력 집중이 흔한 설명이지만, 보드·Pad 설계와 고장 위치(벌크·IMC·크레이터)에 따라 순위가 바뀐다.",
+     [
+      "L1",
+      "M1"
+     ],
+     "문헌값·정성"
+    ],
+    "cost": [
+     "-",
+     "은 값이 비싸다(1999년 kg 당 Sn 의 약 30배).",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ],
+    "imc": [
+     "0",
+     "계면 IMC 는 주로 Cu·Ni 와 Sn 이 만든다. Ag 는 벌크의 Ag₃Sn.",
+     [
+      "N1"
+     ],
+     "정성"
+    ]
+   }
+  },
+  {
+   "e": "Cu",
+   "r": "Cu₆Sn₅ 를 만들고 Cu Pad 와 맞닿는 성분",
+   "c": {
+    "melt": [
+     "-",
+     "Sn-Cu 공정(계산 226.9 °C, 문헌 227 °C). 약 0.7 % 를 넘기면 액상선이 빠르게 오른다.",
+     [
+      "N1",
+      "N2"
+     ],
+     "계산·문헌"
+    ],
+    "imc": [
+     "±",
+     "땜 안 Cu 가 있으면 Cu Pad 가 덜 녹아 나온다(Cu 용해 억제). 대신 Cu₆Sn₅ 가 땜 안과 계면에 함께 자란다.",
+     [
+      "K1"
+     ],
+     "정성"
+    ],
+    "tc": [
+     "?",
+     "Cu 만 바꾼 BLR 비교는 아직 모으지 못했다.",
+     [],
+     "근거 부족"
+    ],
+    "drop": [
+     "?",
+     "Cu 만 바꾼 Drop 비교는 아직 모으지 못했다.",
+     [],
+     "근거 부족"
+    ],
+    "str": [
+     "+",
+     "Cu₆Sn₅ 입자 분산(소량).",
+     [
+      "N1"
+     ],
+     "정성"
+    ],
+    "duct": [
+     "0",
+     "",
+     [],
+     "정성"
+    ],
+    "cost": [
+     "0",
+     "싸다.",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ]
+   }
+  },
+  {
+   "e": "Bi",
+   "r": "Sn 에 수 % 까지 녹아 고용 강화, 많으면 Bi 상 석출",
+   "c": {
+    "melt": [
+     "-",
+     "녹는점을 크게 낮춘다. Sn-Bi 공정 계산 138.8 °C(문헌 138~139 °C). SAC+3Bi 는 고상선이 약 205 °C 까지 내려가고 녹는 구간이 넓어진다(문헌 205~215 °C).",
+     [
+      "N1",
+      "N2",
+      "W1"
+     ],
+     "계산·문헌"
+    ],
+    "str": [
+     "+",
+     "같은 NCMS 시험에서 Sn-3.5Ag 인장강도 26.7 MPa → Bi 2~5 % 합금 52~71 MPa → Sn-58Bi 60.4 MPa.",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ],
+    "duct": [
+     "±",
+     "느린 인장에서는 Sn-58Bi 연신 46 %, Sn-57Bi 77 % 로 크다(NCMS). 빠른 변형(Drop)에서의 취성은 자주 거론되지만 이 앱에는 아직 숫자 근거를 넣지 못했다.",
+     [
+      "N2"
+     ],
+     "문헌값·근거 부족"
+    ],
+    "tc": [
+     "+",
+     "고용 강화로 TC 수명이 늘었다는 보고(Innolot·SAC-Q 계열, 125 °C 12개월 aging 뒤에도).",
+     [
+      "A1",
+      "S1"
+     ],
+     "문헌값"
+    ],
+    "drop": [
+     "?",
+     "Bi 함유 합금의 Drop 숫자 근거는 보강 예정.",
+     [],
+     "근거 부족"
+    ],
+    "imc": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "cost": [
+     "0",
+     "Sn 과 비슷한 값(1999년).",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ]
+   }
+  },
+  {
+   "e": "Sb",
+   "r": "Sn 에 고용, 많으면 SbSn 상",
+   "c": {
+    "melt": [
+     "+",
+     "Sn-Sb 는 포정 계열이라 Sb 를 넣으면 녹는점이 오른다(Sn-5Sb 문헌 232~240 °C).",
+     [
+      "N1",
+      "N2"
+     ],
+     "계산·문헌"
+    ],
+    "str": [
+     "+",
+     "Sn-5Sb 인장강도 35.2 MPa > Sn-3.5Ag 26.7 MPa (같은 NCMS 시험).",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ],
+    "tc": [
+     "+",
+     "Bi·Ni 와 함께 넣은 고신뢰 합금(Innolot 등)에서 고용 강화로 TC 수명 증가.",
+     [
+      "A1"
+     ],
+     "문헌값"
+    ],
+    "duct": [
+     "0",
+     "",
+     [],
+     "정성"
+    ],
+    "imc": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "drop": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "cost": [
+     "0",
+     "싸다.",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ]
+   }
+  },
+  {
+   "e": "Ni",
+   "r": "(Cu,Ni)₆Sn₅ 로 들어가 IMC 를 안정, 계산 DB 밖",
+   "c": {
+    "imc": [
+     "+",
+     "Cu₆Sn₅ 에 Ni 가 들어가 (Cu,Ni)₆Sn₅ 로 안정되고 Cu 용해를 줄인다(SN100C 설명).",
+     [
+      "K1"
+     ],
+     "정성"
+    ],
+    "tc": [
+     "+",
+     "Bi·Sb 와 함께 석출 강화로 TC 수명 증가(Innolot).",
+     [
+      "A1"
+     ],
+     "문헌값"
+    ],
+    "melt": [
+     "0",
+     "0.05~0.15 % 수준이라 녹는점 영향은 작다. 이 앱의 계산 DB 에 Ni 가 없어 계산하지 않는다.",
+     [],
+     "계산 밖"
+    ],
+    "str": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "duct": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "drop": [
+     "?",
+     "저 Ag + Ni 계열이 Drop 용으로 쓰이지만 숫자 근거는 보강 예정.",
+     [],
+     "근거 부족"
+    ],
+    "cost": [
+     "0",
+     "",
+     [],
+     "정성"
+    ]
+   }
+  },
+  {
+   "e": "Mn·Ce",
+   "r": "0.02~0.05 % 미량, 계산 DB 밖",
+   "c": {
+    "drop": [
+     "+",
+     "SAC105 에 Mn 0.05 % 또는 Ce 0.02 % → JEDEC Drop η 가 SAC105·SAC305 보다 높았다(리플로 직후 237·239 vs 197·32 회).",
+     [
+      "L1"
+     ],
+     "문헌값"
+    ],
+    "tc": [
+     "+",
+     "SAC105 보다 높고, aging 뒤에는 SAC305 와 비슷하거나 높았다.",
+     [
+      "L1"
+     ],
+     "문헌값"
+    ],
+    "imc": [
+     "+",
+     "IMC 입자가 곱고 고르게 유지되는 안정 조직으로 설명.",
+     [
+      "L1"
+     ],
+     "정성"
+    ],
+    "melt": [
+     "0",
+     "",
+     [],
+     "계산 밖"
+    ],
+    "str": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "duct": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "cost": [
+     "0",
+     "",
+     [],
+     "정성"
+    ]
+   }
+  },
+  {
+   "e": "In",
+   "r": "녹는점을 크게 낮춤, 계산 DB 밖",
+   "c": {
+    "melt": [
+     "-",
+     "In52Sn48 공정 118 °C (문헌). 이 앱의 계산 DB 에 In 이 없다.",
+     [
+      "K1",
+      "N2"
+     ],
+     "문헌값"
+    ],
+    "cost": [
+     "-",
+     "인듐은 아주 비싸다(1999년 kg 당 은과 비슷).",
+     [
+      "N2"
+     ],
+     "문헌값"
+    ],
+    "str": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "duct": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "imc": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "tc": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ],
+    "drop": [
+     "?",
+     "",
+     [],
+     "근거 부족"
+    ]
+   }
+  }
+ ],
+ "special": [
+  {
+   "k": "lt",
+   "t": "저온 (Bi·In)",
+   "why": "부품·기판이 견디는 온도를 낮추고 Warpage 를 줄이려고 Reflow 온도를 낮춘다.",
+   "cost": "Bi 가 많으면 빠른 변형에서 취성 우려, 녹는 구간·조직 안정이 숙제. In 은 값.",
+   "proc": "SAC 볼에 SnBi 페이스트를 쓰는 섞인 접합(하이브리드)에서는 볼이 다 녹지 않을 수 있다 — 조성 탐색기에서 SAC305 와 Sn42Bi58 사이를 옮겨 보며 고상선을 확인.",
+   "ids": [
+    "sn58bi",
+    "snbisbni",
+    "sn42bisb",
+    "bisnag",
+    "insn",
+    "sn34ag48bi"
+   ]
+  },
+  {
+   "k": "hirel",
+   "t": "고신뢰 TC (Bi·Sb·Ni)",
+   "why": "자동차·서버처럼 온도 변화가 큰 환경에서 TC 수명을 늘린다.",
+   "cost": "고상선이 내려가고(Bi) 녹는 구간이 넓어진다. 값이 오른다(Ag).",
+   "proc": "고상선이 낮아진 만큼 Reflow 피크·TAL 을 확인. 볼·페이스트 조성을 맞추면(같은 조성) 효과가 가장 컸다는 보고(S1).",
+   "ids": [
+    "innolot",
+    "saci",
+    "sacq",
+    "sacbi",
+    "sacr",
+    "castin"
+   ]
+  },
+  {
+   "k": "drop",
+   "t": "Drop (저 Ag + 미량 원소)",
+   "why": "휴대 기기 낙하 충격에 강하게, 값도 낮춘다.",
+   "cost": "Ag 를 줄이면 TC 수명이 줄어든다(iNEMI SAC105 < SAC305). 미량 원소로 그 손실을 메우려는 것이 SACM·SACC·Ni 첨가.",
+   "proc": "저 Ag 는 액상선이 올라간다(SAC105 계산 226 °C) — Reflow 피크 여유 확인.",
+   "ids": [
+    "sac105",
+    "sn12ag",
+    "sacm",
+    "sacc",
+    "sn100c"
+   ]
+  },
+  {
+   "k": "hight",
+   "t": "고온 (Sb)",
+   "why": "녹는점을 올려 다음 단계 Reflow 에서 다시 녹지 않게 한다.",
+   "cost": "Reflow 온도가 오른다.",
+   "proc": "Sn-Sb 포정 반응으로 녹는 구간이 생긴다.",
+   "ids": [
+    "sn5sb"
+   ]
+  }
+ ],
+ "gaps": [
+  "Cu 함량만 바꾼 BLR 비교",
+  "Bi·Ni 함유 합금의 Drop η (숫자)",
+  "저온 SnBi 볼·페이스트 BLR",
+  "특허 문헌(조성 청구 범위)",
+  "제조사 데이터시트 원문 확인(위키 값 대체)"
+ ],
+ "calcNote": "계산값 = NIST 솔더 DB(N1) + pycalphad 0.12 평형 계산. DB 에 없는 원소(Ni·In·Mn·Ce·Ge·Zn)는 빼고 Sn 으로 채워 계산한다. 계산 3원 공정은 215.9 °C 로 문헌 217 °C 보다 약 1 K 낮다. Sb 는 DB 파일에 상이 있으나 NIST 평가 목록(Sn-Ag-Bi-Cu-Pb) 밖이라 외삽 값으로 본다."
+}

@@ -1,0 +1,60 @@
+{
+  "type": "product",
+  "schema": 1,
+  "id": "TST001",
+  "title": "예시 BGA 12x12",
+  "process": [
+    "SBA",
+    "SS",
+    "MK"
+  ],
+  "version": "1.0",
+  "updated": "2026-12-05 10:00",
+  "updated_by": "test01",
+  "origin": "sample",
+  "status": "active",
+  "values": {
+    "alias": "예시 A",
+    "stage": "양산",
+    "pkg_type": "BGA",
+    "body_x": {
+      "nom": 12.0,
+      "tp": 0.05,
+      "tm": 0.05
+    },
+    "body_y": {
+      "nom": 12.0,
+      "tp": 0.05,
+      "tm": 0.05
+    },
+    "body_t": {
+      "nom": 0.8,
+      "tp": 0.05,
+      "tm": 0.05
+    },
+    "sub_layers": 4,
+    "emc": "COM-MAT-003",
+    "mark_method": "레이저",
+    "mark_surface": "EMC",
+    "font_h": 400,
+    "ball_pitch": 0.5,
+    "ball_size": {
+      "nom": 300,
+      "tp": 20,
+      "tm": 20
+    },
+    "ball_count": 256,
+    "ball_material": "COM-MAT-001",
+    "pad_type": "NSMD",
+    "strip_x": 240,
+    "strip_y": 74,
+    "units": 60,
+    "street": 250,
+    "blade": "COM-MAT-005",
+    "tools": [
+      "SBA-STD-001",
+      "SS-STD-001"
+    ],
+    "source": "(사양서 위치 · 예시)"
+  }
+}

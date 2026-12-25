@@ -1,0 +1,830 @@
+{
+ "ver": "0.1",
+ "refs": [
+  {
+   "id": "E1",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "The Effects of Silica-Based Fillers on the Properties of Epoxy Molding Compounds",
+   "by": "M. Linec, B. Mušič",
+   "y": "Materials 12(11) 1811, 2019",
+   "doi": "10.3390/ma12111811",
+   "url": "https://www.mdpi.com/1996-1944/12/11/1811",
+   "note": "EMC 조성 예(o-cresol 노볼락 에폭시 + 페놀 노볼락 경화제 + 이미다졸 촉진제), 용융·결정 Silica 비교. Filler 22 wt% 한 수준만 시험"
+  },
+  {
+   "id": "E2",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "The Effects of Filler Shape, Type, and Size on the Properties of Encapsulation Molding Components",
+   "by": "S. Chao, Y. Liaw, J.-H. Chou",
+   "y": "Electronics 10(2) 98, 2021",
+   "doi": "10.3390/electronics10020098",
+   "url": "https://www.mdpi.com/2079-9292/10/2/98",
+   "note": "Filler 75 wt% 고정, 입도 · 모양 · 종류만 바꿈. 결정 Silica 는 CTE 약 2배, 구형은 점도 ↓ · Spiral flow ↑"
+  },
+  {
+   "id": "E3",
+   "kind": "리뷰",
+   "grade": "A",
+   "t": "Underfill: A Review of Reliability Improvement Methods in Electronics Production",
+   "by": "Z. Plachý, A. Pražanová, K. Dušek, A. Géczy",
+   "y": "Polymers 17(16) 2206, 2025",
+   "doi": "10.3390/polym17162206",
+   "url": "https://www.mdpi.com/2073-4360/17/16/2206",
+   "note": "Filler 함량(CUF 약 70, MUF 80 wt% 넘음), 최대 입자 ≤ 가장 좁은 틈의 1/3, 입도 조절로 83.5 wt% 점도 최대 70 % ↓, Si 약 2.5 · FR4 18~24 ppm/°C"
+  },
+  {
+   "id": "E4",
+   "kind": "저널 논문",
+   "grade": "B",
+   "t": "Thermal Expansion Coefficient and Young's Modulus of Silica-Reinforced Epoxy Composite",
+   "by": "H.S. Jo, G.W. Lee",
+   "y": "Int. J. Chem. Mater. Biomol. Sci. 8(11), 2014",
+   "url": "https://scholarly.org/pdf/display/thermal-expansion-coefficient-and-young-s-modulus-of-silica-reinforced-epoxy-composite",
+   "note": "BPF 에폭시 + 아민 경화, 3 µm 용융 Silica 0~50 wt%. 바탕 CTE 31.9 ppm/K · 1.23 GPa, 50 wt% 에서 CTE 약 20 % ↓, 탄성률 최대 41 % ↑. 부피 기반 모델은 탄성률을 크게 과대 예측"
+  },
+  {
+   "id": "E5",
+   "kind": "백과",
+   "grade": "B",
+   "t": "Fused quartz — 물성 (밀도 2.203, 영률 71.7 GPa, 푸아송비 0.17, CTE 0.55 ppm/K, 열전도 1.3 W/mK)",
+   "by": "Wikipedia",
+   "y": "2026 확인",
+   "url": "https://en.wikipedia.org/wiki/Fused_quartz",
+   "note": "용융 Silica Filler 의 입력값"
+  },
+  {
+   "id": "E6",
+   "kind": "백과",
+   "grade": "B",
+   "t": "Random close pack — 같은 크기 구의 무작위 최밀 충전 약 64 %, 크기가 섞이면 더 높아짐",
+   "by": "Wikipedia",
+   "y": "2026 확인",
+   "url": "https://en.wikipedia.org/wiki/Random_close_pack",
+   "note": "최대 충전 분율 φm 의 근거"
+  },
+  {
+   "id": "E7",
+   "kind": "백과",
+   "grade": "B",
+   "t": "FR-4 — CTE x 14, y 12, z 70 ppm/K, Tg 120 °C 넘음",
+   "by": "Wikipedia",
+   "y": "2026 확인",
+   "url": "https://en.wikipedia.org/wiki/FR-4",
+   "note": "기판 기준선"
+  },
+  {
+   "id": "E8",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Electronic Packaging Enhancement Engineered by Reducing the Bonding Temperature via Modified Cure Cycles",
+   "by": "S.Y. Park 외",
+   "y": "ACS Appl. Mater. Interfaces 15(8) 11024-11032, 2023",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9982811",
+   "note": "공개 EMC 한 종: Tg 145 °C, CTE 8.2 → 26.5 ppm/°C, 탄성률 30.7 GPa(25 °C) → 1.85 GPa(150 °C), Cu 약 17 ppm/°C. Guide Book C-MD 원리 메커니즘 #19 와 같은 문헌"
+  },
+  {
+   "id": "E9",
+   "kind": "대학 해설",
+   "grade": "B",
+   "t": "Warpage Prediction at the Mold Temperature: Is it a MYTH? Part I",
+   "by": "CALCE (Univ. of Maryland)",
+   "y": "공개",
+   "url": "https://calce.umd.edu/node/1525",
+   "note": "휨 = 유효 경화 수축(겔화 뒤) + CTE 차이. 업체 성형 수축률을 그대로 쓰면 틀림"
+  },
+  {
+   "id": "E10",
+   "kind": "대학 해설",
+   "grade": "B",
+   "t": "Failure Analysis: Popcorning",
+   "by": "CALCE (Univ. of Maryland)",
+   "y": "공개",
+   "url": "https://web.calce.umd.edu/TSFA/popcorn.htm",
+   "note": "흡습 수분이 리플로 고온 · 빠른 승온에서 빠져나가지 못해 증기압"
+  },
+  {
+   "id": "E11",
+   "kind": "표준",
+   "grade": "A",
+   "t": "IPC/JEDEC J-STD-020A Moisture/Reflow Sensitivity Classification",
+   "by": "IPC/JEDEC",
+   "y": "1999 (이후 개정)",
+   "url": "https://www.navsea.navy.mil/Portals/103/Documents/NSWC_Crane/SD-18/Test%20Methods/jstd020a.pdf",
+   "note": "리플로 전후 박리 면적 변화 10 % 를 판정 기준으로 씀"
+  },
+  {
+   "id": "E12",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Research on Wire Sweep of Integrated Circuit Packaging Based on Three-dimensional Flow Simulation",
+   "by": "F. Qu 외",
+   "y": "ICEPT 2021",
+   "url": "https://semiengineering.com/research-on-wire-sweep-of-integrated-circuit-packaging-based-on-three-dimensional-flow-simulation",
+   "note": "점도가 높은 EMC 일수록 Wire sweep 큼, Gate 가까운 · 흐름에 수직인 와이어가 더 휨"
+  },
+  {
+   "id": "EM",
+   "kind": "모델 식",
+   "grade": "A",
+   "t": "복합재 물성 모델: Turner(1946) · Kerner(1956) 열팽창, Halpin-Tsai · Lewis-Nielsen(1970) 탄성률, Krieger-Dougherty(1959) 점도, Maxwell 열전도",
+   "by": "고전 모델 (교과서 식)",
+   "y": "-",
+   "url": "",
+   "note": "입자가 고르게 흩어진 구형 · 계면 완전 접착 가정. 실제 EMC 는 입도 분포 · 계면 · 경화 상태 때문에 벗어난다"
+  }
+ ],
+ "comps": [
+  {
+   "id": "resin",
+   "n": "에폭시 수지",
+   "role": "가교해서 굳는 골격. Tg · 흡습 · 접착 · 고온 강도의 바탕을 정한다.",
+   "up": "(Filler 를 줄이는 셈) CTE ↑ · 흐름 ↑",
+   "dn": "Filler 를 더 넣을 자리",
+   "facts": [
+    [
+     "예: o-cresol 노볼락 에폭시 (에폭시 당량 213 g/eq)",
+     "E1"
+    ]
+   ]
+  },
+  {
+   "id": "hard",
+   "n": "경화제 (페놀 노볼락)",
+   "role": "에폭시와 반응해 그물을 만든다. 에폭시와의 당량 비가 Tg · 잔류 반응기를 정한다.",
+   "up": "당량 비가 맞을 때 Tg 최대 (벗어나면 ↓)",
+   "dn": "덜 굳음 · Tg ↓",
+   "facts": [
+    [
+     "예: 페놀 노볼락 (수산기 당량 105 g/eq)",
+     "E1"
+    ]
+   ]
+  },
+  {
+   "id": "cat",
+   "n": "촉매 · 경화 촉진제",
+   "role": "반응 속도를 정한다. Gel time · Spiral flow · 상온 보관 수명이 여기서 갈린다.",
+   "up": "Gel time ↓ · 생산성 ↑, 흐름 시간 ↓ · 미충전 · Wire sweep 위험",
+   "dn": "경화 느림 · 덜 굳음",
+   "facts": [
+    [
+     "예: 2-메틸이미다졸 / 다이시안다이아마이드",
+     "E1"
+    ]
+   ]
+  },
+  {
+   "id": "filler",
+   "n": "Silica Filler",
+   "role": "부피를 채워 CTE 를 내리고 탄성률 · 열전도를 올린다. 대신 점도가 올라 흐름이 나빠진다.",
+   "up": "CTE ↓ · 탄성률 ↑ · 흡습 ↓, 점도 ↑ · Wire sweep ↑",
+   "dn": "CTE ↑ · Warpage · 박리 위험 ↑",
+   "facts": [
+    [
+     "시판 EMC 는 Filler 가 50 % 넘게 들어감",
+     "E1"
+    ],
+    [
+     "MUF 는 80 wt% 넘게, 입도 조절로 83.5 wt% 점도를 최대 70 % 낮춘 사례",
+     "E3"
+    ],
+    [
+     "결정 Silica 는 용융 Silica 보다 CTE 약 2배, 열전도 약 2배",
+     "E2"
+    ],
+    [
+     "구형은 다각형보다 점도 ↓ · Spiral flow ↑ (Einstein 계수 약 2.5)",
+     "E2"
+    ],
+    [
+     "가장 큰 입자는 가장 좁은 틈의 1/3 이하",
+     "E3"
+    ]
+   ]
+  },
+  {
+   "id": "coup",
+   "n": "실란 커플링제",
+   "role": "Filler 표면과 수지를 화학적으로 잇는다. 계면이 약하면 Filler 가 많아도 강도 · 흡습이 나빠진다.",
+   "up": "계면 접착 ↑ (정성)",
+   "dn": "Filler 계면 박리 · 흡습 경로",
+   "facts": []
+  },
+  {
+   "id": "rel",
+   "n": "이형제 (왁스)",
+   "role": "금형에서 잘 떨어지게 한다. 너무 많으면 칩 · 기판과의 접착도 떨어진다.",
+   "up": "금형 Sticking ↓, 계면 접착 ↓",
+   "dn": "Sticking · 금형 오염",
+   "facts": [
+    [
+     "EMC 구성에 이형제 포함",
+     "E1"
+    ]
+   ]
+  },
+  {
+   "id": "mod",
+   "n": "응력 완화제 (실리콘 · 고무 상)",
+   "role": "수지 안에 부드러운 상을 흩어 탄성률을 낮춰 응력을 줄인다.",
+   "up": "탄성률 ↓ · 응력 ↓, Tg · 강도 영향",
+   "dn": "응력 ↑",
+   "facts": [
+    [
+     "EMC 에 흩어진 강인화 상이 들어감 (서론)",
+     "E1"
+    ]
+   ]
+  },
+  {
+   "id": "cb",
+   "n": "착색제 (카본 블랙) · 기타",
+   "role": "검은색 · 레이저 마킹 대비. 이온 포착제 · 난연제가 들어가기도 한다.",
+   "up": "-",
+   "dn": "-",
+   "facts": [
+    [
+     "EMC 구성에 안료 포함",
+     "E1"
+    ]
+   ]
+  }
+ ],
+ "cols": [
+  [
+   "cte",
+   "CTE"
+  ],
+  [
+   "mod",
+   "탄성률"
+  ],
+  [
+   "tg",
+   "Tg"
+  ],
+  [
+   "flow",
+   "흐름(점도 ↓)"
+  ],
+  [
+   "adh",
+   "접착"
+  ],
+  [
+   "moist",
+   "흡습"
+  ],
+  [
+   "warp",
+   "Warpage"
+  ]
+ ],
+ "eff": {
+  "resin": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "+",
+    "가교 밀도 · 골격이 Tg 를 정함",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "+",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "±",
+    "수지 종류에 따라 다름",
+    [],
+    "근거 부족"
+   ],
+   "warp": [
+    "±",
+    "",
+    [],
+    "정성"
+   ]
+  },
+  "hard": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "±",
+    "당량 비가 맞을 때 가장 높음",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "?",
+    "",
+    [],
+    "근거 부족"
+   ],
+   "warp": [
+    "?",
+    "",
+    [],
+    "근거 부족"
+   ]
+  },
+  "cat": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "-",
+    "빨리 굳어 흐를 시간이 짧아짐 → 미충전 · Wire sweep",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "warp": [
+    "?",
+    "겔화 시점이 유효 경화 수축을 바꿈",
+    [
+     "E9"
+    ],
+    "정성"
+   ]
+  },
+  "filler": {
+   "cte": [
+    "-",
+    "부피 분율만큼 줄어듦 (② 계산기)",
+    [
+     "EM",
+     "E4"
+    ],
+    "계산"
+   ],
+   "mod": [
+    "+",
+    "",
+    [
+     "EM",
+     "E4"
+    ],
+    "계산"
+   ],
+   "tg": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "-",
+    "φ 가 φm 에 다가가면 점도가 폭발적으로 오름",
+    [
+     "EM",
+     "E3"
+    ],
+    "계산"
+   ],
+   "adh": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "-",
+    "수지가 줄어 흡습 ↓",
+    [],
+    "정성"
+   ],
+   "warp": [
+    "-",
+    "CTE 가 Si · 기판에 가까워짐",
+    [
+     "E8"
+    ],
+    "정성"
+   ]
+  },
+  "coup": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "+",
+    "계면 하중 전달",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "+",
+    "Filler 젖음 개선",
+    [],
+    "근거 부족"
+   ],
+   "adh": [
+    "+",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "-",
+    "계면 수분 길 ↓",
+    [],
+    "정성"
+   ],
+   "warp": [
+    "0",
+    "",
+    [],
+    "정성"
+   ]
+  },
+  "rel": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "-",
+    "계면으로 나와 접착 ↓",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "warp": [
+    "0",
+    "",
+    [],
+    "정성"
+   ]
+  },
+  "mod": {
+   "cte": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "-",
+    "부드러운 상 → 탄성률 ↓",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "-",
+    "",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "±",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "?",
+    "",
+    [],
+    "근거 부족"
+   ],
+   "warp": [
+    "-",
+    "같은 CTE 차이에서 응력 ↓",
+    [],
+    "정성"
+   ]
+  },
+  "cb": {
+   "cte": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "mod": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "tg": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "flow": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "adh": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "moist": [
+    "0",
+    "",
+    [],
+    "정성"
+   ],
+   "warp": [
+    "0",
+    "",
+    [],
+    "정성"
+   ]
+  }
+ },
+ "mats": {
+  "matrix": [
+   {
+    "id": "gen",
+    "n": "일반 가정 (노볼락 계열 경화 수지)",
+    "a": 60,
+    "E": 3.0,
+    "nu": 0.35,
+    "rho": 1.2,
+    "k": 0.2,
+    "src": "가정",
+    "note": "공개 EMC 수지 단독 값을 못 찾아 일반 에폭시 범위의 대표값을 넣음. 입력을 바꿔 쓰기"
+   },
+   {
+    "id": "jo",
+    "n": "E4 바탕 수지 (BPF + 아민, 실측)",
+    "a": 31.9,
+    "E": 1.23,
+    "nu": 0.35,
+    "rho": 1.2,
+    "k": 0.2,
+    "src": "E4",
+    "note": "CTE · 탄성률은 E4 실측, ν · 밀도 · 열전도는 가정"
+   }
+  ],
+  "filler": [
+   {
+    "id": "fs",
+    "n": "용융 Silica",
+    "a": 0.55,
+    "E": 71.7,
+    "nu": 0.17,
+    "rho": 2.203,
+    "k": 1.3,
+    "src": "E5"
+   },
+   {
+    "id": "cs",
+    "n": "결정 Silica (참고)",
+    "a": null,
+    "E": null,
+    "nu": null,
+    "rho": 2.64,
+    "k": null,
+    "src": "E2",
+    "note": "E2: 비중 2.64, CTE 는 용융보다 약 2배 (복합재 기준). 단일 물성은 출처가 없어 계산에서 뺌"
+   }
+  ],
+  "phim": [
+   [
+    "0.64",
+    "같은 크기 구 (E6)"
+   ],
+   [
+    "0.74",
+    "가장 조밀한 규칙 충전 (E6)"
+   ],
+   [
+    "0.85",
+    "입도를 섞은 경우 (가정)"
+   ],
+   [
+    "0.90",
+    "넓은 입도 분포 (가정)"
+   ]
+  ]
+ },
+ "anchors": [
+  {
+   "src": "E4",
+   "w": 50,
+   "aR": 0.8,
+   "ER": 1.41,
+   "note": "50 wt% 에서 CTE 약 20 % ↓, 탄성률 최대 41 % ↑ (바탕 31.9 ppm/K · 1.23 GPa)"
+  }
+ ],
+ "refline": [
+  [
+   "Si",
+   "2.5",
+   "E3"
+  ],
+  [
+   "FR-4 x",
+   "14",
+   "E7"
+  ],
+  [
+   "Cu",
+   "17",
+   "E8"
+  ]
+ ],
+ "tgx": {
+  "tg": 145,
+  "a1": 8.2,
+  "a2": 26.5,
+  "E1": 30.7,
+  "E2": 1.85,
+  "src": "E8"
+ },
+ "defects": [
+  {
+   "d": "Wire sweep",
+   "emc": "점도 ↑ (Filler ↑ · 겔화 진행) → 와이어를 미는 힘 ↑",
+   "see": "Spiral flow · 용융 점도, 해동 뒤 시간, 이송 속도",
+   "ref": [
+    "E12"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "d": "미충전 · Short shot",
+   "emc": "Gel time 짧음(촉매 · 상온 노출) · 점도 ↑ 로 끝까지 못 감",
+   "see": "Gel time · Spiral flow 입고 확인, Tablet · 공급량",
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "d": "Void",
+   "emc": "EMC 수분 · 휘발분, 점도 ↑ 로 공기 못 빠짐",
+   "see": "해동 · 개봉 관리, 진공 · Vent",
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "d": "박리 (Delamination)",
+   "emc": "흡습 · 이형제 · 접착 부족, CTE 차이 응력",
+   "see": "리플로 전후 C-SAM 박리 면적 변화 10 % (J-STD-020)",
+   "ref": [
+    "E11",
+    "E10"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "d": "Popcorn · Package crack",
+   "emc": "흡습 수분이 리플로 때 증기압",
+   "see": "흡습률, MSL · Bake",
+   "ref": [
+    "E10"
+   ],
+   "tag": "정성"
+  },
+  {
+   "d": "Warpage",
+   "emc": "유효 경화 수축 + CTE 차이. Tg 위에서 CTE 가 몇 배 → 리플로 온도에서 모양 반전 가능",
+   "see": "③ 그래프, 상온 · 리플로 온도 Shadow Moiré",
+   "ref": [
+    "E9",
+    "E8"
+   ],
+   "tag": "문헌값"
+  },
+  {
+   "d": "Flash · Resin bleed",
+   "emc": "점도가 너무 낮거나 Gel time 이 길어 틈으로 샘",
+   "see": "점도 · Gel time, Clamp",
+   "ref": [],
+   "tag": "정성"
+  },
+  {
+   "d": "막힘 (좁은 틈 미충전)",
+   "emc": "가장 큰 Filler 입자가 틈보다 큼",
+   "see": "Filler Cut size ≤ 가장 좁은 틈의 1/3",
+   "ref": [
+    "E3"
+   ],
+   "tag": "문헌값"
+  }
+ ],
+ "gaps": [
+  "Filler 함량을 바꾼 EMC 의 CTE · 탄성률 · 점도 실측 표 (같은 수지) — 대부분 그림에만 있거나 유료",
+  "공개 EMC 데이터시트(TDS) 여러 종의 Filler · CTE · Tg 점 — 표가 깨진 PDF 가 많아 이번엔 뺌",
+  "실란 커플링제 · 응력 완화제 · 이온 포착제의 정량 효과",
+  "유효 경화 수축 값 (EMC 종류별)"
+ ],
+ "note": "② 계산기는 고전 모델(EM)로 Filler 부피 분율에 따른 경향을 보는 도구다. 수지 입력의 '일반 가정'은 출처 없는 대표값이고, 점(E4)은 다른 수지 · 다른 측정이라 비율로만 겹쳐 본다. 실제 EMC 는 입도 분포 · 계면 · 경화도 때문에 모델과 다르다."
+}

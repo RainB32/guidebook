@@ -1,0 +1,39 @@
+{
+  "type": "product",
+  "schema": 1,
+  "id": "TST002",
+  "title": "예시 LGA 8x8",
+  "process": [
+    "SS"
+  ],
+  "version": "1.0",
+  "updated": "2026-12-05 10:00",
+  "updated_by": "test01",
+  "origin": "sample",
+  "status": "active",
+  "values": {
+    "stage": "개발",
+    "pkg_type": "LGA",
+    "body_x": {
+      "nom": 8.0,
+      "tp": 0.05,
+      "tm": 0.05
+    },
+    "body_y": {
+      "nom": 8.0,
+      "tp": 0.05,
+      "tm": 0.05
+    },
+    "body_t": {
+      "nom": 0.6,
+      "tp": 0.04,
+      "tm": 0.04
+    },
+    "mark_method": "해당 없음",
+    "strip_x": 240,
+    "strip_y": 70,
+    "units": 120,
+    "street": 200,
+    "blade": "COM-MAT-005"
+  }
+}

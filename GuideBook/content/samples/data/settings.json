@@ -1,0 +1,15 @@
+{
+  "type": "settings", "schema": 1, "id_label": "사내 ID",
+  "admins": ["test01"],
+  "feedback_mode": "both",
+  "theme_names": { "corp": "코퍼릿 블루 (예시 이름)" },
+  "notices": [
+    { "date": "2026-12-09", "text": "예시 공지: 12월 정기 점검 일정", "link": "#/com/sop" },
+    { "date": "2026-12-02", "text": "예시 공지: SOP 작성 틀 v1 배포", "link": "#/manual" },
+    { "date": "2026-11-25", "text": "예시 공지: 가이드북 시험 사용 시작" }
+  ],
+  "org_label": "예시 소속",
+  "credit_label": "제작: 예시 작성자",
+  "footer_left": "예시 보안 표시",
+  "footer_right": "예시 소속 (아래쪽 띠)"
+}

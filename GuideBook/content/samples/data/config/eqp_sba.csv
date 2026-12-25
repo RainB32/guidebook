@@ -1,0 +1,6 @@
+﻿설비명,라인,모델,설명,Flux Pin Transfer,Flux Screen Print,Ball 0.25mm 이하,Warpage Strip 대응,2D Code 판독
+예시설비1호기,Line2,예시모델-A,예시 줄 (가상 값). 실제 설비로 바꿔 쓰세요,O,X,X,O,O
+예시설비2호기,Line2,예시모델-A,예시 줄. Nozzle 개조 가정,O,X,O,O,O
+예시설비3호기,Line3,예시모델-B,예시 줄,O,O,O,X,O
+예시설비4호기,Line4,예시모델-C,예시 줄. 2Step 시험용 가정,X,O,O,O,X
+예시연구설비1호기,연구라인,예시모델-D,예시 줄 (연구라인),O,O,O,O,O

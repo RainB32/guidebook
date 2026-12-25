@@ -1,0 +1,1532 @@
+{
+ "ver": "0.1",
+ "refs": [
+  {
+   "id": "G1",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Oxygen Concentration in the Soldering Atmosphere: How Low Must We Go?",
+   "by": "J.C. Ivankovits, A. Schwarz, C.C. Dong (Air Products)",
+   "y": "2017 게시",
+   "url": "https://prd-in.airproducts.com/-/media/files/en/450/450-10-010-glb-oxygen-concentration-soldering-atmosphere-how-low.pdf",
+   "note": "Cu 위 퍼짐은 O₂ 약 1000 ppm 을 넘으면 크게 줄어듦. 부품 위치 회복: O₂ 10 ppm 100 %, 공기 약 50 %. 시험한 Paste 는 대체로 1000 ppm 이하 권고"
+  },
+  {
+   "id": "G2",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Effect of gas type and flow rate on Cu free air ball formation in thermosonic wire bonding",
+   "by": "A. Pequegnat 외",
+   "y": "Microelectron. Reliab. 51, 43-52, 2011",
+   "url": "https://uwaterloo.ca/centre-advanced-materials-joining/sites/default/files/uploads/files/2011_pequegnat.pdf",
+   "note": "N₂ + 5 % H₂ 는 둥글고 산화가 적은 Cu FAB, N₂ 만으로는 산화 · 찌그러짐. 약 0.65~0.7 l/min 을 넘으면 흐름이 흐트러져 오히려 산화가 늘어남"
+  },
+  {
+   "id": "G3",
+   "kind": "리뷰",
+   "grade": "A",
+   "t": "A Comprehensive Review of Plasma Cleaning Processes Used in Semiconductor Packaging",
+   "by": "S. Sammut",
+   "y": "Applied Sciences 15(13) 7361, 2025",
+   "url": "https://www.mdpi.com/2076-3417/15/13/7361",
+   "note": "Ar = 물리(두드림), O₂ = 유기물을 CO₂ · H₂O 로, H₂ = Cu 산화물을 Cu 로 되돌림. 리드프레임에 O₂ 는 오히려 산화"
+  },
+  {
+   "id": "G4",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Plasma cleaning prior to wire bonding, flipchip bonding and device packaging",
+   "by": "PIE Scientific",
+   "y": "-",
+   "url": "https://protowiki.oasis.ucsb.edu/images/3/3b/Plasma_Cleaning_in_chip_packaging.pdf",
+   "note": "Ag · Cu · Al 에는 O₂ 를 피하고 Ar 이나 Ar + H₂. Al 산화막은 H₂ 로 안 걷혀 Ar 이온으로 두드려야 함. Plasma 로 Underfill 흐름이 빨라지고 Void 가 줆"
+  },
+  {
+   "id": "G5",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Adhesion Mechanism between Mold Resin and Sputtered Stainless Steel Ground Films for Electromagnetic Wave Shield Packages",
+   "by": "S. Homma 외 (KIOXIA)",
+   "y": "Mater. Trans. 63(6) 766-775, 2022",
+   "url": "https://www.jstage.jst.go.jp/article/matertrans/63/6/63_MT-MC2022001/_html/-char/en",
+   "note": "벗겨진 비율: 식각 없음 100 %, Ar 만 Cu 100 % · Cu/SUS 1.5 %, Ar + N₂ 는 모두 0 %. N₂ 가 계면에 질화물을 만들어 SUS 의 Fe · Cr 과 붙음"
+  },
+  {
+   "id": "G6",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Mechanism of adhesion between mold resin and copper in electromagnetic wave shield packages",
+   "by": "KIOXIA R&D Topics",
+   "y": "2022",
+   "url": "https://kioxia.com/en-jp/rd/technology/topics/topics-35.html",
+   "note": "흡습한 몰드에서 나온 수분이 Cu 막을 산화시켜 접착을 막음"
+  },
+  {
+   "id": "G7",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Laser-Assisted Micro-Solder Bumping for Copper and Nickel-Gold Pad Finish",
+   "by": "S. Kousar, K. Hansen, T.F. Keller (DESY)",
+   "y": "Materials 15(20) 7349, 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9611501",
+   "note": "개미산이 Cu 산화물을 Cu formate 로 바꾸고 약 140 °C 부터 Cu + H₂ + CO₂ 로 분해. N₂ 속에서 약 2시간 보호, 습한 곳에서는 24시간 뒤 다시 산화"
+  },
+  {
+   "id": "G8",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Study of Soldering Process with Formic Acid",
+   "by": "N. Asaji 외 (Mitsubishi Electric)",
+   "y": "J. Smart Processing 12(5) 281-287, 2023",
+   "doi": "10.7791/jspmee.12.281",
+   "url": "https://www.jstage.jst.go.jp/article/jspmee/12/5/12_281/_article/-char/en",
+   "note": "초록 확인. 개미산과 Sn 산화물의 화합물이 150 °C 에서 생기고 180 °C 이상에서 H₂ · CO₂ 로 분해. 산화물보다 개미산이 모자라면 온도를 올려도 빨라지지 않음"
+  },
+  {
+   "id": "G9",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Fluxless Soldering in Activated Hydrogen Atmosphere",
+   "by": "G.K. Arslanian, C.C. Dong 외 (Air Products)",
+   "y": "2021",
+   "url": "https://prd-us.airproducts.com/-/media/files/en/450/450-21-001-us-fluxless-soldering-in-activated-hydrogen-atmosphere.pdf",
+   "note": "그냥 H₂ 로 하는 Flux 없는 솔더링은 350 °C 이상과 순수 H₂ 가 필요하다고 설명. 전자를 붙여 활성화하면 N₂ + 5 % H₂ 로 낮은 온도에서 가능"
+  },
+  {
+   "id": "G10",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Oxidation and Reduction of Liquid SnPb (60/40) under Ambient and Vacuum Conditions",
+   "by": "J.F. Kuhmann 외",
+   "y": "J. Electrochem. Soc. 145(6) 2138-2142, 1998",
+   "url": "https://core.ac.uk/download/13729769.pdf",
+   "note": "초고진공 장치 안의 깨끗한 솔더에서는 약 240 °C 에서도 H₂ 가 SnO₂ 를 2분 안에 걷음. 위 350 °C 이야기와 다른 까닭은 산화막 두께 · 수분 · 잔류 산소 조건"
+  },
+  {
+   "id": "G11",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "CO₂ Injector (절삭수 비저항 관리)",
+   "by": "DISCO",
+   "y": "2026 확인",
+   "url": "https://disco.co.jp/eg/products/accessory/co2.html",
+   "note": "DI Water 에 CO₂ 를 녹여 비저항을 낮추고 정전기 · 가루 부착을 줄임. 표준 0.5~1.0, 저비저항 0.2~0.6 MΩ·cm"
+  },
+  {
+   "id": "G12",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "TR21-01 Resistivity Control of Cutting Water with CO₂ Injector and Hub Blade Wear",
+   "by": "DISCO Technical Review",
+   "y": "2021",
+   "url": "https://disco.co.jp/jp/solution/technical_review/doc/TR21-01_CO2 インジェクタを用いた切削水の比抵抗値制御とハブブレード摩耗_20210906.pdf",
+   "note": "CO₂ 를 많이 넣으면 물이 산성이 되어 Blade 의 Ni 본드가 녹아 나옴. 0.1 MΩ·cm 에서 마모 약 1.5배"
+  },
+  {
+   "id": "G13",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "UV Irradiator for Dicing Process NEL SYSTEM Series",
+   "by": "Nitto",
+   "y": "2026 확인",
+   "url": "https://form.nitto.com/eu/en/products/semicon/equipmentdicing001",
+   "note": "UV 조사기 한 기종의 사양에 N₂ purge. 이유는 적혀 있지 않음"
+  },
+  {
+   "id": "G14",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Investigation on the effect of copper leadframe oxidation on package delamination",
+   "by": "IEEE ECTC",
+   "y": "1995",
+   "doi": "10.1109/ECTC.1995.515322",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_ieee_primary_515322",
+   "note": "초록 확인. 다이 접착 경화와 와이어 본딩의 열이 Cu 산화의 주된 원인이고, 산화막이 EMC 와의 박리로 이어짐"
+  },
+  {
+   "id": "G15",
+   "kind": "저널 논문",
+   "grade": "B",
+   "t": "Critical Insights in the Application of Convection and Pressure Curing in Eliminating DAF Voids",
+   "by": "J. Eng. Res. Rep.",
+   "y": "2020",
+   "doi": "10.9734/jerr/2020/v10i417047",
+   "url": "https://www.sciencegate.app/document/10.9734/jerr/2020/v10i417047",
+   "note": "초록 확인. 가압 경화가 DAF Void 를 없애고 Die shear 에도 뚜렷한 영향"
+  },
+  {
+   "id": "G16",
+   "kind": "기관 보고서",
+   "grade": "A",
+   "t": "BOK: Underfill Optimization for FPGA Package/Assembly (JPL Publication 12-13)",
+   "by": "R. Ghaffarian (JPL)",
+   "y": "2012",
+   "url": "https://nepp.nasa.gov/files/23820/12_139_JPL_Ghaffarian_BOK%20Underfill%20Optimization%20for%20FPGA%20Package%20Assembly%20jpl%20pub%2012_13%20rec%209_29_12.pdf",
+   "note": "Flux 잔사에서 온 것으로 본 Underfill Void 가 N₂ 리플로로 줄어듦"
+  },
+  {
+   "id": "G17",
+   "kind": "학회 논문",
+   "grade": "A",
+   "t": "Design and Optimization of Wafer Level Compression Molding Process for One Chip Plus Multiple Decaps",
+   "by": "L. Bu 외 (IME, A*STAR)",
+   "y": "-",
+   "url": "https://oar.a-star.edu.sg/storage/d/d3m0z8xqyn/pub14-125-ipp-038-pp.pdf",
+   "note": "대기압에서는 가장자리에 Void, 100 kPa 진공으로 없어짐"
+  },
+  {
+   "id": "G18",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Minimizing Tombstoning",
+   "by": "Indium Corporation (blog)",
+   "y": "-",
+   "url": "https://www.indium.com/blog/minimizing-tombstoning/",
+   "note": "Tombstone 은 양쪽 젖는 힘이 다른 데서 옴. N₂ 는 젖음을 빠르게 해 늘릴 수 있음"
+  },
+  {
+   "id": "G19",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Chemical and morphological studies of plasma-treated integrated circuit bond pads",
+   "by": "Y.F. Chong 외",
+   "y": "J. Electron. Mater. 30, 275-282, 2001",
+   "url": "https://link.springer.com/article/10.1007/s11664-001-0029-8",
+   "note": "CF₄ Plasma 뒤 Ball Shear 약 17 % 상승. 남은 F 와 패인 자리는 부식의 시작점"
+  },
+  {
+   "id": "G20",
+   "kind": "업체 자료",
+   "grade": "B",
+   "t": "Silver Epoxy Turns Black After an Oxygen Plasma Clean Prior to Wire Bonding",
+   "by": "Mycronic",
+   "y": "2021",
+   "url": "https://www.mycronic.com/product-areas/die-bonding/news--events/news/silver-epoxy-turns-black-after-an-oxygen-plasma-clean-prior-to-wire-bonding--but-so-what/",
+   "note": "O₂ Plasma 로 번진 수지와 방출 유기물을 지움. 은 에폭시가 검게 변하지만 그 자체는 큰 문제가 아니라는 업체 설명"
+  },
+  {
+   "id": "G21",
+   "kind": "특허",
+   "grade": "B",
+   "t": "Solder Ball Supplying Apparatus (US20130306709A1)",
+   "by": "Samsung Electro-Mechanics",
+   "y": "2013",
+   "url": "https://patents.google.com/patent/US20130306709A1/en",
+   "note": "Ball Cartridge 에 N₂ 를 넣어 Ball 산화를 막는 구성"
+  },
+  {
+   "id": "G22",
+   "kind": "특허",
+   "grade": "B",
+   "t": "Method and Device for Transporting Solder Spheres (WO2012159241A1)",
+   "by": "Linde",
+   "y": "2012",
+   "url": "https://patents.google.com/patent/WO2012159241A1/en",
+   "note": "Ball 을 옮기는 Chamber 에 N₂ 를 흘리는 구성"
+  },
+  {
+   "id": "G23",
+   "kind": "저널 논문",
+   "grade": "A",
+   "t": "Statistical Analysis of the Influence of Thinning Processes on the Strength of Silicon",
+   "by": "Y. Yang 외 (imec)",
+   "y": "MRS Proc. 1112, 2008",
+   "url": "https://www.cambridge.org/core/journals/mrs-online-proceedings-library-archive/article/abs/statistical-analysis-of-the-influence-of-thinning-processes-on-the-strength-of-silicon/287E946EE8865E43EE28C644D4929B4B",
+   "note": "연삭 뒤 CMP · Plasma 식각으로 칩 강도가 오름(약 17 % · 15 %)"
+  },
+  {
+   "id": "G24",
+   "kind": "업체 기고",
+   "grade": "B",
+   "t": "Plasma Dicing 101: The Basics",
+   "by": "R. Barnett (KLA), Semiconductor Engineering",
+   "y": "2022",
+   "url": "https://semiengineering.com/plasma-dicing-101-the-basics/",
+   "note": "모든 Scribe Lane 을 한꺼번에 식각, Blade · 레이저보다 칩 강도가 높다는 설명"
+  },
+  {
+   "id": "G25",
+   "kind": "표준 자료",
+   "grade": "A",
+   "t": "표준 생성 엔탈피 · 표준 엔트로피 (298 K)",
+   "by": "CRC Handbook 계열 값, 산화물 값 일부는 Wikipedia 물질 문서로 대조",
+   "y": "-",
+   "url": "https://en.wikipedia.org/wiki/Copper(I)_oxide",
+   "note": "ΔH · ΔS 를 온도에 관계없이 일정하다고 놓고 ΔG = ΔH − TΔS 로 계산"
+  }
+ ],
+ "roles": [
+  [
+   "prot",
+   "산화 막기"
+  ],
+  [
+   "red",
+   "산화막 걷기"
+  ],
+  [
+   "oxi",
+   "유기물 태우기"
+  ],
+  [
+   "phys",
+   "두드리기 · 쌓기"
+  ],
+  [
+   "vac",
+   "공기 · 수분 빼기"
+  ],
+  [
+   "etc",
+   "압력 · 건조 · 정전기"
+  ]
+ ],
+ "procs": [
+  {
+   "p": "BL",
+   "lv": "opt",
+   "s": "연삭은 물로 하므로 분위기 가스를 쓰지 않는다. 뒤쪽 응력 제거 · Tape UV 에서만 나온다.",
+   "items": [
+    {
+     "g": "SF₆ · CF₄ Plasma",
+     "step": "응력 제거 (Dry 방식일 때)",
+     "why": "연삭 손상층을 화학적으로 깎아 칩 강도를 올린다",
+     "r": "phys",
+     "redox": "산화 · 환원이 아니라 F 가 Si 를 SiF₄ 로 날려 보내는 식각",
+     "low": "손상층이 남아 칩이 약하다",
+     "high": "과하게 깎여 두께가 벗어나고 Tape 가 탄다",
+     "see": "깎인 두께, 3점 굽힘 강도",
+     "ref": [
+      "G23"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "BL",
+       "d-low-strength"
+      ]
+     ]
+    },
+    {
+     "g": "N₂",
+     "step": "UV Tape 조사",
+     "why": "공기 중 산소가 점착제 겉면의 굳음을 방해하는 것을 막는다",
+     "r": "prot",
+     "redox": "산소를 밀어냄 (라디칼 반응 방해 제거)",
+     "low": "겉면이 덜 굳어 끈적임 · 잔사가 남는다",
+     "high": "비용만 는다",
+     "see": "조사 뒤 점착력, 잔사",
+     "ref": [
+      "G13"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": [
+      [
+       "BL",
+       "d-tape-residue"
+      ]
+     ]
+    },
+    {
+     "g": "CDA",
+     "step": "건조 · 이송",
+     "why": "연삭 뒤 물을 불어 말리고 척을 뗀다",
+     "r": "etc",
+     "redox": "공기라 산화를 막지 않는다",
+     "low": "물자국",
+     "high": "얇은 웨이퍼가 떨린다",
+     "see": "물자국, 이송 중 파손",
+     "ref": [],
+     "tag": "정성",
+     "opt": 0,
+     "df": [
+      [
+       "BL",
+       "d-contam"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "SAW",
+   "lv": "opt",
+   "s": "절단 자리에 채우는 분위기 가스는 없다. CO₂ 는 물에 녹여 쓰는 것이라 분위기 가스와 다르다.",
+   "items": [
+    {
+     "g": "CO₂ (물에 녹임)",
+     "step": "절단 · 세정 물",
+     "why": "DI Water 의 비저항을 낮춰 정전기와 가루 부착을 막는다",
+     "r": "etc",
+     "redox": "물을 약한 산성으로 만든다. Al Pad · Ni 본드에는 부식 쪽",
+     "low": "정전기로 가루가 Pad 에 붙고 소자가 상한다",
+     "high": "물이 산성이 되어 Blade 의 Ni 본드와 Al Pad 가 녹는다",
+     "see": "비저항(예 0.5~1.0 MΩ·cm), Blade 마모",
+     "ref": [
+      "G11",
+      "G12"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "SAW",
+       "d-si-dust"
+      ],
+      [
+       "SAW",
+       "d-pad-corr"
+      ]
+     ]
+    },
+    {
+     "g": "N₂",
+     "step": "UV Tape 조사",
+     "why": "산소가 굳음을 방해하는 것을 막는다",
+     "r": "prot",
+     "redox": "산소를 밀어냄",
+     "low": "Pick-up 이 안 떨어지고 접착제가 남는다",
+     "high": "비용만 는다",
+     "see": "조사 뒤 점착력",
+     "ref": [
+      "G13"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": []
+    },
+    {
+     "g": "SF₆ · C₄F₈ Plasma",
+     "step": "Plasma Dicing (쓰는 경우)",
+     "why": "Scribe Lane 의 Si 를 한꺼번에 식각한다",
+     "r": "phys",
+     "redox": "F 가 Si 를 날려 보내고 C₄F₈ 이 옆면을 덮어 곧게 파이게 한다",
+     "low": "덜 파여 칩이 안 나뉜다",
+     "high": "옆면이 파이거나 F 가 Pad 에 남는다",
+     "see": "식각 깊이, Pad 의 F",
+     "ref": [
+      "G24"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": []
+    }
+   ]
+  },
+  {
+   "p": "DA",
+   "lv": "use",
+   "s": "도포 · 본딩은 공기 중에서 한다. 경화 Oven 의 N₂ 와 와이어 본딩 앞 Plasma 가 중요하다.",
+   "items": [
+    {
+     "g": "N₂",
+     "step": "접착제 · DAF 경화 Oven",
+     "why": "오래 데우는 동안 Cu · Ag 가 산화하는 것을 막고 나온 유기물을 실어 낸다",
+     "r": "prot",
+     "redox": "산화를 늦춤 (이미 생긴 산화막은 그대로)",
+     "low": "Cu Finger · 리드가 산화해 NSOL 과 EMC 박리로 이어진다",
+     "high": "유량이 세면 Oven 안 온도가 고르지 않다",
+     "see": "Oven O₂ 농도, 배기, Finger 변색",
+     "ref": [
+      "G14"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "DA",
+       "d-delam"
+      ],
+      [
+       "WB",
+       "d-nsol"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ · CDA 가압",
+     "step": "가압 경화 Oven",
+     "why": "경화 전 Void 를 눌러 작게 만들고 녹여 넣는다",
+     "r": "etc",
+     "redox": "압력이 일한다. 공기를 쓰면 산소도 압력만큼 많아진다",
+     "low": "Void 가 남는다",
+     "high": "가스가 접착제에 녹았다가 압력을 뺄 때 다시 부푼다",
+     "see": "압력을 거는 때와 빼는 때(겔화 앞 · 뒤)",
+     "ref": [
+      "G15"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "DA",
+       "d-void"
+      ]
+     ]
+    },
+    {
+     "g": "Ar · Ar + H₂ · O₂ Plasma",
+     "step": "경화 뒤, 와이어 본딩 앞",
+     "why": "번진 수지와 경화 중 나온 유기막을 걷는다",
+     "r": "oxi",
+     "redox": "O₂ 는 유기물을 태우고 Ar 은 두드리고 H₂ 는 산화막을 되돌림",
+     "low": "NSOP · NSOL",
+     "high": "O₂ 가 Ag · Cu 를 산화시켜 색이 변한다",
+     "see": "접촉각, 처리 뒤 지난 시간",
+     "ref": [
+      "G3",
+      "G4",
+      "G20"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "DA",
+       "d-bleed"
+      ],
+      [
+       "WB",
+       "d-nsop"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ + H₂",
+     "step": "솔더 접착일 때",
+     "why": "솔더와 Pad 의 산화막을 걷고 새로 생기지 않게 한다",
+     "r": "red",
+     "redox": "H₂ 가 Cu 산화물을 Cu 로",
+     "low": "젖지 않고 Void 가 는다",
+     "high": "H₂ 농도는 안전 기준을 따른다",
+     "see": "Dew point, O₂ 농도",
+     "ref": [
+      "G3"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": []
+    }
+   ]
+  },
+  {
+   "p": "WB",
+   "lv": "use",
+   "s": "Cu 와이어는 가스가 접합 품질을 바로 정한다. Au 와이어는 산화하지 않아 필수가 아니다.",
+   "items": [
+    {
+     "g": "Forming gas (N₂ + 5 % H₂)",
+     "step": "FAB 를 만들 때 (Cu · PCC 와이어)",
+     "why": "방전으로 녹은 끝이 산화하지 않고 둥글게 뭉치게 한다",
+     "r": "red",
+     "redox": "N₂ 가 공기를 밀어내고 H₂ 가 Cu 산화물을 되돌린다. H₂ 는 열도 보탠다",
+     "low": "FAB 가 찌그러지고 산화해 단단해진다. NSOP · Cratering",
+     "high": "약 0.65~0.7 l/min 을 넘으면 흐름이 흐트러져 공기가 섞이고 오히려 산화한다",
+     "see": "유량, 노즐과 와이어 끝 위치, FAB 모양",
+     "ref": [
+      "G2"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "WB",
+       "d-off-center"
+      ],
+      [
+       "WB",
+       "d-cratering"
+      ],
+      [
+       "WB",
+       "d-nsop"
+      ]
+     ]
+    },
+    {
+     "g": "N₂",
+     "step": "FAB (PCC 와이어 일부) · 와이어 보관",
+     "why": "공기를 밀어내 산화를 늦춘다",
+     "r": "prot",
+     "redox": "걷는 힘은 없다",
+     "low": "Cu FAB 산화 · 찌그러짐",
+     "high": "흐름이 세면 FAB 가 기운다",
+     "see": "와이어 종류별 FAB 산포, 개봉 뒤 시간",
+     "ref": [
+      "G2"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "WB",
+       "d-off-center"
+      ]
+     ]
+    },
+    {
+     "g": "Ar · Ar + H₂ Plasma",
+     "step": "본딩 앞 세정",
+     "why": "Pad · Finger 의 유기물과 얇은 산화막을 걷는다",
+     "r": "phys",
+     "redox": "Ar 이온이 두드리고 H₂ 가 Cu 산화물을 되돌림. Al 산화막은 H₂ 로 안 걷혀 Ar 이 맡는다",
+     "low": "Stitch 가 약하고 산포가 크다",
+     "high": "SR 이 거칠어지고 튄 금속이 옆에 붙는다",
+     "see": "접촉각, 처리 뒤 본딩까지 시간",
+     "ref": [
+      "G3",
+      "G4"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "WB",
+       "d-nsol"
+      ]
+     ]
+    },
+    {
+     "g": "CF₄ Plasma",
+     "step": "Al Pad 세정 (쓰는 경우)",
+     "why": "Al 산화막 · 오염을 화학적으로 바꾼다",
+     "r": "phys",
+     "redox": "산화막을 불화물로 바꿈",
+     "low": "-",
+     "high": "F 가 남아 Al Pad 부식의 시작점이 된다",
+     "see": "Pad 의 F(EDX)",
+     "ref": [
+      "G19"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "WB",
+       "d-cu-corrosion"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "FCM",
+   "lv": "use",
+   "s": "리플로든 TCB 든 산소를 낮추는 것이 기본이고, Flux 없이 붙일 때는 환원 가스가 Flux 의 일을 맡는다.",
+   "items": [
+    {
+     "g": "N₂",
+     "step": "리플로 Oven · TCB Head 둘레",
+     "why": "솔더와 Pad 가 다시 산화하지 않게 해 Flux 가 할 일을 줄인다",
+     "r": "prot",
+     "redox": "산화를 늦춤. 산화막을 걷는 것은 Flux",
+     "low": "젖음이 늦고 NWO · 냉접합 · 잔사가 는다",
+     "high": "젖음이 빨라져 솔더가 타고 오르거나 붙을 수 있다",
+     "see": "O₂ ppm 추이, 입구 · 출구 Seal",
+     "ref": [
+      "G1"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "FCM",
+       "d-nonwet"
+      ],
+      [
+       "FCM",
+       "d-nwo"
+      ],
+      [
+       "FCM",
+       "d-wicking"
+      ]
+     ]
+    },
+    {
+     "g": "개미산 (HCOOH) + N₂",
+     "step": "Flux 없는 리플로 · TCB",
+     "why": "Sn · Cu 산화막을 걷어 Flux 와 잔사를 없앤다",
+     "r": "red",
+     "redox": "산화물을 formate 로 바꾸고 데우면 금속 + CO₂ + H₂. Sn 은 150 °C 에서 생겨 180 °C 이상, Cu 는 약 140 °C 부터 분해",
+     "low": "산화막이 남는다. 산화물보다 적으면 온도를 올려도 안 빨라진다",
+     "high": "배관 · Cu 가 부식하고 formate 가 남는다",
+     "see": "농도 · 유지 온도와 시간, 배기, 처리 뒤 지난 시간",
+     "ref": [
+      "G7",
+      "G8"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "FCM",
+       "d-flux-residue"
+      ],
+      [
+       "FCM",
+       "d-nonwet"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ + H₂ (활성화 포함)",
+     "step": "Flux 없는 솔더링",
+     "why": "H₂ 로 산화막을 걷는다",
+     "r": "red",
+     "redox": "Cu 산화물은 쉽고 Sn 산화물은 어렵다. 물이 조금만 있어도 반응이 멈춘다",
+     "low": "Sn 산화막이 그대로 남는다",
+     "high": "순수 H₂ 는 폭발 위험이라 5 % 이하 혼합을 쓴다",
+     "see": "H₂O(Dew point) · O₂ ppm. ② 산화 · 환원 계산 참고",
+     "ref": [
+      "G9",
+      "G10"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "FCM",
+       "d-nonwet"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "UF",
+   "lv": "opt",
+   "s": "도포는 공기 중에서 한다. 앞 단계 Plasma 와 가압 경화에서 가스를 쓴다.",
+   "items": [
+    {
+     "g": "O₂ · Ar Plasma",
+     "step": "도포 앞",
+     "why": "SR · 칩 면의 유기 오염을 걷어 표면 에너지를 올린다",
+     "r": "oxi",
+     "redox": "O₂ 가 유기물을 CO₂ · H₂O 로",
+     "low": "흐름이 늦고 Void · 박리",
+     "high": "Fillet 이 멀리 번지고, 드러난 Cu · 솔더가 산화한다",
+     "see": "접촉각, 처리 뒤 도포까지 시간",
+     "ref": [
+      "G3",
+      "G4"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "UF",
+       "d-void"
+      ],
+      [
+       "UF",
+       "d-bleed"
+      ],
+      [
+       "UF",
+       "d-delam"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ · CDA 가압",
+     "step": "가압 경화 Oven",
+     "why": "남은 Void 를 눌러 없앤다",
+     "r": "etc",
+     "redox": "압력이 일한다",
+     "low": "Void 가 남는다",
+     "high": "압력을 일찍 빼면 다시 부푼다",
+     "see": "압력 · 온도 곡선, 겔화 시점",
+     "ref": [
+      "G15"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": [
+      [
+       "UF",
+       "d-void"
+      ]
+     ]
+    },
+    {
+     "g": "N₂",
+     "step": "일반 경화 Oven",
+     "why": "데우는 동안 드러난 Cu · 솔더의 산화를 줄인다",
+     "r": "prot",
+     "redox": "산화를 늦춤",
+     "low": "Pad 변색",
+     "high": "비용만 는다",
+     "see": "O₂ 농도, 변색",
+     "ref": [],
+     "tag": "정성",
+     "opt": 1,
+     "df": []
+    },
+    {
+     "g": "N₂ (앞 공정 리플로)",
+     "step": "FCM 리플로",
+     "why": "Flux 잔사를 줄여 Underfill 이 막히지 않게 한다",
+     "r": "prot",
+     "redox": "산화가 줄면 Flux 가 덜 탄다",
+     "low": "잔사 둘레에 Void",
+     "high": "-",
+     "see": "잔사 무늬와 Void 위치",
+     "ref": [
+      "G16"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "UF",
+       "d-void"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "C-MD",
+   "lv": "use",
+   "s": "채우는 가스가 아니라 빼는 공정이다. 진공으로 공기와 수분을 뺀다.",
+   "items": [
+    {
+     "g": "진공",
+     "step": "금형을 닫고 누르기 전 · 누르는 동안",
+     "why": "가루 사이 공기 · 수분 · 휘발분을 빼 Void 를 막는다",
+     "r": "vac",
+     "redox": "산소도 함께 빠지지만 시간이 짧아 산화 방지가 목적은 아니다",
+     "low": "가장자리와 칩 아래 Void",
+     "high": "가루 EMC 가 빨려 나가거나 끓어 기포가 생긴다",
+     "see": "진공도와 도달 시간, Seal, 필터 막힘",
+     "ref": [
+      "G17"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "C-MD",
+       "d-void"
+      ],
+      [
+       "C-MD",
+       "d-incomplete"
+      ]
+     ]
+    },
+    {
+     "g": "Ar · O₂ Plasma",
+     "step": "성형 앞 (쓰는 경우)",
+     "why": "SR · 칩 면의 유기물을 걷어 EMC 접착을 올린다",
+     "r": "oxi",
+     "redox": "O₂ 는 유기물을 태운다. Cu 가 드러난 제품은 Ar 쪽",
+     "low": "박리",
+     "high": "SR 이 상하고 Cu 가 산화한다",
+     "see": "접촉각, 처리 뒤 성형까지 시간",
+     "ref": [
+      "G3"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "C-MD",
+       "d-delam"
+      ]
+     ]
+    },
+    {
+     "g": "공기 또는 N₂",
+     "step": "PMC Oven",
+     "why": "오래 데우므로 드러난 금속이 산화하면 N₂ 를 쓴다",
+     "r": "prot",
+     "redox": "산화를 늦춤",
+     "low": "Ball Pad · 접지 Cu 변색, 다음 공정 비젖음",
+     "high": "비용만 는다",
+     "see": "PMC 뒤 Pad 색, 젖음성",
+     "ref": [
+      "G14"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": []
+    }
+   ]
+  },
+  {
+   "p": "T-MD",
+   "lv": "use",
+   "s": "금형 안 공기를 빼는 진공(또는 Vent)이 중심이다.",
+   "items": [
+    {
+     "g": "진공 · Vent",
+     "step": "EMC 이송 직전 ~ 채우는 동안",
+     "why": "밀려오는 EMC 앞의 공기가 갇히지 않게 뺀다",
+     "r": "vac",
+     "redox": "산소가 줄지만 목적은 Void 방지",
+     "low": "칩 아래 · 흐름이 만나는 곳에 Void, 공기가 눌려 타는 자국",
+     "high": "Vent 로 수지가 새어 Flash",
+     "see": "진공 도달 시간, Vent 막힘",
+     "ref": [
+      "G17"
+     ],
+     "tag": "정성",
+     "opt": 0,
+     "df": [
+      [
+       "T-MD",
+       "d-void"
+      ],
+      [
+       "T-MD",
+       "d-flash"
+      ]
+     ]
+    },
+    {
+     "g": "Ar · O₂ · Ar + H₂ Plasma",
+     "step": "성형 앞",
+     "why": "유기물과 산화막을 걷어 EMC 접착을 올린다",
+     "r": "oxi",
+     "redox": "O₂ 는 유기물을 태우고 H₂ 는 Cu 산화막을 되돌림",
+     "low": "박리 · 팝콘",
+     "high": "O₂ 를 오래 쬐면 Cu · Ag 가 산화한다",
+     "see": "접촉각, 처리 뒤 성형까지 시간",
+     "ref": [
+      "G3",
+      "G4"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "T-MD",
+       "d-delam"
+      ],
+      [
+       "T-MD",
+       "d-popcorn"
+      ]
+     ]
+    },
+    {
+     "g": "공기 또는 N₂",
+     "step": "PMC Oven",
+     "why": "오래 데우므로 드러난 금속이 산화하면 N₂ 를 쓴다",
+     "r": "prot",
+     "redox": "산화를 늦춤",
+     "low": "Pad 변색, 다음 공정 비젖음",
+     "high": "비용만 는다",
+     "see": "PMC 뒤 Pad 색",
+     "ref": [
+      "G14"
+     ],
+     "tag": "정성",
+     "opt": 1,
+     "df": []
+    }
+   ]
+  },
+  {
+   "p": "SHD",
+   "lv": "use",
+   "s": "진공 안에서 가스가 직접 일한다. Ar 이 금속을 떼어 내고, N₂ 가 계면을 붙인다.",
+   "items": [
+    {
+     "g": "진공",
+     "step": "탈가스 · 성막 전",
+     "why": "몰드 속 수분을 미리 빼 막이 산화하거나 부풀지 않게 한다",
+     "r": "vac",
+     "redox": "남은 수분은 Cu 막을 산화시킨다",
+     "low": "기포 · 박리 · 저항 상승",
+     "high": "시간이 길어 생산이 준다",
+     "see": "도달 진공도, 남은 H₂O, 탈가스 시간",
+     "ref": [
+      "G6"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "SHD",
+       "d-blister"
+      ],
+      [
+       "SHD",
+       "d-peel"
+      ]
+     ]
+    },
+    {
+     "g": "Ar + N₂ Plasma",
+     "step": "성막 앞 식각",
+     "why": "몰드 겉 수지와 이형제를 깎아 Filler 를 드러내고 접착 계면을 만든다",
+     "r": "phys",
+     "redox": "Ar 이 두드리고 N₂ 가 계면에 질화물을 만든다. 접지 Cu 의 산화막도 걷는다",
+     "low": "Ar 만 쓰면 Cu 막은 다 벗겨졌고, Ar + N₂ 는 벗겨지지 않았다",
+     "high": "표면이 거칠어지고 가루가 난다",
+     "see": "드러난 Filler 비율, Cross-cut",
+     "ref": [
+      "G5"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "SHD",
+       "d-peel"
+      ],
+      [
+       "SHD",
+       "d-ground-r"
+      ]
+     ]
+    },
+    {
+     "g": "Ar",
+     "step": "Sputter 성막",
+     "why": "Ar 이온이 Target 을 때려 금속을 튀겨 쌓는다",
+     "r": "phys",
+     "redox": "반응하지 않아 순수한 금속막이 쌓인다",
+     "low": "Plasma 가 꺼지거나 느리다",
+     "high": "튄 원자가 부딪혀 측면이 얇고 막이 성글다",
+     "see": "압력 · 유량, 측면 두께, 면저항",
+     "ref": [
+      "G5"
+     ],
+     "tag": "정성",
+     "opt": 0,
+     "df": [
+      [
+       "SHD",
+       "d-side-thin"
+      ],
+      [
+       "SHD",
+       "d-low-se"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ · 공기",
+     "step": "Chamber 를 열 때(Vent)",
+     "why": "뜨거운 Cu · SUS 막이 공기를 바로 만나지 않게 한다",
+     "r": "prot",
+     "redox": "식은 뒤 열면 산화가 준다",
+     "low": "막 변색",
+     "high": "-",
+     "see": "꺼낼 때 온도, 변색",
+     "ref": [],
+     "tag": "정성",
+     "opt": 1,
+     "df": [
+      [
+       "SHD",
+       "d-discolor"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "MK",
+   "lv": "none",
+   "s": "분위기 가스를 쓰지 않는다. 공기 중에서 새기고 연기만 빨아낸다.",
+   "items": [
+    {
+     "g": "배기 · CDA",
+     "step": "마킹하는 동안",
+     "why": "연기와 가루를 빨아내고 렌즈에 붙지 않게 분다",
+     "r": "etc",
+     "redox": "공기 중 산소가 있어 EMC 수지는 타면서 깎인다",
+     "low": "가루가 다시 붙고 렌즈가 흐려져 글자가 옅어진다",
+     "high": "바람이 세면 Strip 이 떨린다",
+     "see": "배기 유량, 필터 · 렌즈 오염",
+     "ref": [],
+     "tag": "정성",
+     "opt": 0,
+     "df": [
+      [
+       "MK",
+       "d-debris"
+      ],
+      [
+       "MK",
+       "d-vis"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "SBA",
+   "lv": "use",
+   "s": "리플로 N₂ 가 중심이다. 산화막을 걷는 것은 Flux 이고, N₂ 는 다시 산화하지 않게 지킨다.",
+   "items": [
+    {
+     "g": "N₂",
+     "step": "리플로 Oven",
+     "why": "녹은 Ball 과 Pad 가 다시 산화하지 않게 해 젖음을 돕고 변색을 줄인다",
+     "r": "prot",
+     "redox": "산화를 늦춤. 산화막 제거는 Flux 몫",
+     "low": "비젖음 · 변색 · Void · 잔사가 는다",
+     "high": "비용이 늘고, 산소를 더 낮춰도 좋아지지 않는 구간이 있다",
+     "see": "입구 · 가운데 · 출구 O₂, 유량 · Seal, 투입 간격",
+     "ref": [
+      "G1"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "SBA",
+       "non-wetting"
+      ],
+      [
+       "SBA",
+       "discoloration"
+      ],
+      [
+       "SBA",
+       "void"
+      ]
+     ]
+    },
+    {
+     "g": "N₂",
+     "step": "Ball 보관 · 공급부",
+     "why": "Ball 이 부딪히고 공기를 만나 검게 산화하는 것을 막는다",
+     "r": "prot",
+     "redox": "산화를 늦춤",
+     "low": "Ball 겉 산화막이 두꺼워져 HiP · 비젖음",
+     "high": "바람이 세면 Ball 이 튄다",
+     "see": "공급부 안 O₂, 투입 뒤 지난 시간",
+     "ref": [
+      "G21",
+      "G22"
+     ],
+     "tag": "업체",
+     "opt": 1,
+     "df": [
+      [
+       "SBA",
+       "head-in-pillow"
+      ],
+      [
+       "SBA",
+       "non-wetting"
+      ]
+     ]
+    },
+    {
+     "g": "N₂ · 건조 공기",
+     "step": "Strip · 자재 보관함",
+     "why": "습기를 막아 흡습과 Pad 산화를 늦춘다",
+     "r": "etc",
+     "redox": "수분 · 산소를 함께 줄인다",
+     "low": "흡습 박리, OSP · Ni 산화",
+     "high": "-",
+     "see": "보관함 습도, 개봉 뒤 시간",
+     "ref": [],
+     "tag": "정성",
+     "opt": 1,
+     "df": [
+      [
+       "SBA",
+       "popcorn-delamination"
+      ]
+     ]
+    },
+    {
+     "g": "개미산 · N₂ + H₂",
+     "step": "Flux 없는 Ball Attach (쓰는 경우)",
+     "why": "가스가 Flux 대신 산화막을 걷는다",
+     "r": "red",
+     "redox": "산화물을 금속으로 되돌림",
+     "low": "산화막이 남아 비젖음",
+     "high": "부식 · 안전 관리가 필요하다",
+     "see": "Ball 을 잡아 줄 다른 방법(점착이 없음)",
+     "ref": [
+      "G8",
+      "G9"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "SBA",
+       "ball-shift"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "SMT",
+   "lv": "use",
+   "s": "N₂ 를 쓰면 젖음은 좋아지지만 Tombstone 이 늘 수 있어 제품마다 시험해 정한다.",
+   "items": [
+    {
+     "g": "N₂",
+     "step": "리플로 Oven",
+     "why": "Paste 분말 · 단자 · Pad 의 산화를 줄여 젖음과 자리 맞춤을 돕는다",
+     "r": "prot",
+     "redox": "산화를 늦춤. 산화막 제거는 Flux",
+     "low": "비젖음 · Graping · 솔더볼. 공기에서 부품 위치 회복이 100 → 50 % 로 준 시험이 있다",
+     "high": "젖는 힘이 빨리 걸려 작은 부품이 선다",
+     "see": "O₂ ppm 과 Tombstone · Graping 을 같이 그려 본다",
+     "ref": [
+      "G1",
+      "G18"
+     ],
+     "tag": "문헌값",
+     "opt": 0,
+     "df": [
+      [
+       "SMT",
+       "d-tombstone"
+      ],
+      [
+       "SMT",
+       "d-graping"
+      ],
+      [
+       "SMT",
+       "d-nonwet"
+      ],
+      [
+       "SMT",
+       "d-solderball"
+      ]
+     ]
+    },
+    {
+     "g": "진공",
+     "step": "진공 리플로 (쓰는 경우)",
+     "why": "녹은 솔더 속 기포를 빼낸다",
+     "r": "vac",
+     "redox": "산소도 함께 준다",
+     "low": "큰 Pad 아래 Void",
+     "high": "솔더가 튀고 부품이 움직인다",
+     "see": "진공을 거는 때와 속도",
+     "ref": [],
+     "tag": "정성",
+     "opt": 1,
+     "df": [
+      [
+       "SMT",
+       "d-void"
+      ],
+      [
+       "SMT",
+       "d-shift"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "p": "SS",
+   "lv": "none",
+   "s": "분위기 가스를 쓰지 않는다. 물로 식히며 자르고 바람으로 말린다.",
+   "items": [
+    {
+     "g": "CO₂ (물에 녹임)",
+     "step": "절단 물 (쓰는 경우)",
+     "why": "정전기와 가루 부착을 줄인다",
+     "r": "etc",
+     "redox": "물을 약한 산성으로 만든다",
+     "low": "가루가 붙고 정전기",
+     "high": "Ni 본드가 녹아 Blade 가 빨리 닳고 Ball · Cu 가 변색할 수 있다",
+     "see": "비저항, Blade 마모, Ball 색",
+     "ref": [
+      "G11",
+      "G12"
+     ],
+     "tag": "문헌값",
+     "opt": 1,
+     "df": [
+      [
+       "SS",
+       "sing-defect-contamination"
+      ]
+     ]
+    },
+    {
+     "g": "CDA",
+     "step": "세정 뒤 건조",
+     "why": "물을 불어 물자국과 Ball 부식을 막는다",
+     "r": "etc",
+     "redox": "공기라 산화를 막지 않는다. 물을 빨리 없애 부식을 막는 쪽",
+     "low": "물자국, Ball 변색",
+     "high": "작은 Unit 이 날린다",
+     "see": "건조 뒤 남은 물, Unit 흡착",
+     "ref": [],
+     "tag": "정성",
+     "opt": 0,
+     "df": [
+      [
+       "SS",
+       "sing-defect-contamination"
+      ],
+      [
+       "SS",
+       "sing-defect-unit-flying"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "gases": [
+  {
+   "n": "N₂ (질소)",
+   "k": "막기",
+   "do": "공기를 밀어내 산소를 낮춘다",
+   "eq": "반응 없음",
+   "T": "-",
+   "good": "솔더 · Cu · Ag 를 데울 때",
+   "bad": "이미 생긴 산화막은 못 걷는다",
+   "who": [
+    "SBA",
+    "SMT",
+    "FCM",
+    "DA",
+    "UF"
+   ],
+   "ref": [
+    "G1"
+   ]
+  },
+  {
+   "n": "Forming gas (N₂ + H₂)",
+   "k": "환원",
+   "do": "공기를 밀어내고 Cu 산화물을 되돌린다",
+   "eq": "CuO + H₂ → Cu + H₂O",
+   "T": "Cu 는 낮은 온도에서도, Sn 은 보통 350 °C 이상",
+   "good": "Cu 와이어 FAB, Cu 면",
+   "bad": "Al 산화막은 못 걷는다. H₂ 안전 기준",
+   "who": [
+    "WB",
+    "DA",
+    "FCM"
+   ],
+   "ref": [
+    "G2",
+    "G9",
+    "G10"
+   ]
+  },
+  {
+   "n": "개미산 (HCOOH)",
+   "k": "환원",
+   "do": "산화물을 formate 로 바꾸고, 데우면 금속만 남는다",
+   "eq": "CuO + 2HCOOH → Cu(HCOO)₂ + H₂O → Cu + H₂ + 2CO₂",
+   "T": "Cu 약 140 °C 부터, Sn 150 → 180 °C 이상",
+   "good": "Flux 없는 솔더링",
+   "bad": "부식 · 배기, 습하면 다시 산화",
+   "who": [
+    "FCM",
+    "SBA"
+   ],
+   "ref": [
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "n": "Ar Plasma",
+   "k": "물리",
+   "do": "무거운 이온으로 두드려 산화막 · 얇은 유기막을 튕겨 낸다",
+   "eq": "반응 없음",
+   "T": "상온 근처",
+   "good": "Al Pad, Cu · Ag Finger",
+   "bad": "느리고, 튄 금속이 옆에 붙는다",
+   "who": [
+    "WB",
+    "DA",
+    "SHD",
+    "T-MD"
+   ],
+   "ref": [
+    "G3",
+    "G4"
+   ]
+  },
+  {
+   "n": "O₂ Plasma",
+   "k": "산화",
+   "do": "유기물을 CO₂ 와 H₂O 로 태운다",
+   "eq": "CₓHᵧ + O → CO₂ + H₂O",
+   "T": "상온 근처",
+   "good": "SR · 칩 면 유기 오염, 번진 수지",
+   "bad": "Cu · Ag · Al 이 산화한다",
+   "who": [
+    "UF",
+    "DA",
+    "T-MD",
+    "C-MD"
+   ],
+   "ref": [
+    "G3",
+    "G4",
+    "G20"
+   ]
+  },
+  {
+   "n": "H₂ Plasma (Ar + H₂)",
+   "k": "환원",
+   "do": "쪼개진 H 가 낮은 온도에서도 산화막을 되돌린다",
+   "eq": "Cu₂O + 2H → 2Cu + H₂O",
+   "T": "상온 근처",
+   "good": "Cu 리드 · Finger",
+   "bad": "Al 산화막은 못 걷어 Ar 이 필요",
+   "who": [
+    "WB",
+    "DA",
+    "T-MD"
+   ],
+   "ref": [
+    "G3",
+    "G4"
+   ]
+  },
+  {
+   "n": "N₂ Plasma (Ar + N₂)",
+   "k": "계면",
+   "do": "표면에 질화물 · 아민을 만들어 금속막이 붙게 한다",
+   "eq": "수지 · SUS 계면에 질화물",
+   "T": "성막 앞",
+   "good": "차폐막 접착",
+   "bad": "과하면 표면 가루",
+   "who": [
+    "SHD"
+   ],
+   "ref": [
+    "G5"
+   ]
+  },
+  {
+   "n": "진공",
+   "k": "빼기",
+   "do": "공기 · 수분 · 휘발분을 뺀다",
+   "eq": "-",
+   "T": "-",
+   "good": "성형 · 성막 · 진공 리플로",
+   "bad": "너무 빠르면 끓고 튄다",
+   "who": [
+    "C-MD",
+    "T-MD",
+    "SHD",
+    "SMT"
+   ],
+   "ref": [
+    "G17",
+    "G6"
+   ]
+  },
+  {
+   "n": "CO₂ (물에 녹임)",
+   "k": "정전기",
+   "do": "물이 전기를 통하게 한다",
+   "eq": "CO₂ + H₂O ⇌ H⁺ + HCO₃⁻",
+   "T": "상온",
+   "good": "절단 물",
+   "bad": "산성이라 Ni · Al 이 녹을 수 있다",
+   "who": [
+    "SAW",
+    "SS"
+   ],
+   "ref": [
+    "G11",
+    "G12"
+   ]
+  },
+  {
+   "n": "SF₆ · CF₄ Plasma",
+   "k": "식각",
+   "do": "F 가 Si 를 날려 보낸다",
+   "eq": "Si + 4F → SiF₄",
+   "T": "상온 근처",
+   "good": "응력 제거, Plasma Dicing",
+   "bad": "F 가 Pad 에 남으면 부식",
+   "who": [
+    "BL",
+    "SAW",
+    "WB"
+   ],
+   "ref": [
+    "G19",
+    "G23",
+    "G24"
+   ]
+  }
+ ],
+ "thermo": {
+  "ox": [
+   [
+    "Cu₂O",
+    -168.6,
+    93.1,
+    66.4,
+    0.5,
+    "Cu"
+   ],
+   [
+    "CuO",
+    -157.3,
+    42.6,
+    33.2,
+    0.5,
+    "Cu"
+   ],
+   [
+    "NiO",
+    -239.7,
+    38.0,
+    29.9,
+    0.5,
+    "Ni"
+   ],
+   [
+    "SnO₂",
+    -577.6,
+    49.0,
+    51.2,
+    1,
+    "Sn"
+   ],
+   [
+    "Ag₂O",
+    -31.1,
+    121.3,
+    85.2,
+    0.5,
+    "Ag"
+   ],
+   [
+    "Al₂O₃",
+    -1675.7,
+    50.9,
+    56.6,
+    1.5,
+    "Al"
+   ]
+  ],
+  "SO2": 205.2,
+  "SH2": 130.7,
+  "SH2O": 188.8,
+  "HH2O": -241.8
+ },
+ "gaps": [
+  "공정별 실제 O₂ 관리 기준(ppm): 설비 · Flux · 표면처리마다 달라 공개값으로 정하지 않음",
+  "MK 에서 보조 가스(N₂ 등)를 쓴 EMC 마킹 비교 문헌",
+  "UV Tape 의 산소 방해를 숫자로 보인 업체 자료",
+  "PMC 를 공기와 N₂ 로 나눠 본 Pad 산화 비교"
+ ],
+ "note": "문헌값 표시는 옮긴 숫자나 결론에 출처가 있다는 뜻이고, 정성은 일반 원리로 적은 것이다. 우리 설비의 실제 설정값은 넣지 않았다. ② 의 계산은 평형만 본다. 반응이 일어날 수 있는지를 알려 줄 뿐 얼마나 빨리 걷히는지는 온도 · 산화막 두께 · 가스 흐름이 정한다."
+}

@@ -1,0 +1,34 @@
+{
+ "type": "pgb-board",
+ "schema": 1,
+ "kind": "standards",
+ "file": "data/config/Standard.json",
+ "exported": "2026-12-20 09:00",
+ "by": "test01",
+ "docs": [
+  {
+   "id": "COM-STD-002",
+   "md": "---\ntype: standard\nschema: 1\nid: COM-STD-002\ntitle: 패키지 설계 규칙 (예시)\ncategory: Design rule\nprocess: []\nlink: https://docs.example/standards/design-rule\nversion: 1.0\nupdated: 2026-12-08\nupdated_by: test01\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# 패키지 설계 규칙 (예시)\n\n## 요약\n\n볼 피치 · SRO · 볼-절단선 거리 같은 설계 규칙을 모은 문서입니다 (가상).\n"
+  },
+  {
+   "id": "SBA-STD-003",
+   "md": "---\ntype: standard\nschema: 1\nid: SBA-STD-003\ntitle: 솔더볼 규격 (예시)\ncategory: 재료 규격\nprocess: [SBA]\nlink: https://docs.example/standards/solder-ball\nversion: 2.0\nupdated: 2026-11-02\nupdated_by: test01\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# 솔더볼 규격 (예시)\n\n## 요약\n\n합금 · 직경 공차 · 산화막 기준을 정리한 문서입니다. 모든 값은 가상 예시입니다.\n\n## 주의\n\n- 개정 2.0부터 직경 공차 표기가 ±값에서 범위로 바뀌었습니다 (예시).\n"
+  },
+  {
+   "id": "SS-STD-001",
+   "md": "---\ntype: standard\nschema: 1\nid: SS-STD-001\ntitle: 블레이드 선정 규칙표 (예시)\ncategory: Tool 규칙\nprocess: [SS]\nlink: \\\\fileserver\\standards\\blade-rule\nversion: 1.1\nupdated: 2026-10-15\nupdated_by: test01\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# 블레이드 선정 규칙표 (예시)\n\n## 요약\n\n패키지 두께와 EMC 필러 크기로 블레이드 grit·본드를 고르는 규칙입니다. 계산은 SS › 신제품 점검 › Blade RI에서 합니다.\n"
+  },
+  {
+   "id": "SS-STD-004",
+   "md": "---\ntype: standard\nschema: 1\nid: SS-STD-004\ntitle: 블레이드 업체 카탈로그 모음 (예시)\ncategory: 업체 자료\nprocess: [SS]\nversion: 1.0\nupdated: 2026-09-20\nupdated_by: test01\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# 블레이드 업체 카탈로그 모음 (예시)\n\n## 요약\n\n공개된 업체 자료의 주소와 typical 값을 모으는 글입니다. 예전 SS 공정 지식의 DB 탭 자리입니다. 업체 값은 보증값이 아닙니다.\n"
+  },
+  {
+   "id": "MK-STD-001",
+   "md": "---\ntype: standard\nschema: 1\nid: MK-STD-001\ntitle: 2D Code 판독 등급 기준 정리 (예시)\ncategory: 규격 요약\nlink: https://docs.example/standards/2d-code-grade\nprocess: [MK]\nversion: 1.0\nupdated: 2026-12-05\nupdated_by: test01\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# 2D Code 판독 등급 기준 정리 (예시)\n\n## 요약\n\n2D Code(Data Matrix) 판독 등급을 볼 때 쓰는 공개 규격 이름과 항목을 정리하는 글입니다. 사내 합격 등급은 이 글에 적지 않고 사내 문서를 따릅니다. 모든 내용은 가상 예시입니다.\n\n## 항목\n\n| 항목 | 뜻 | 비고 |\n| --- | --- | --- |\n| Symbol Contrast | 밝은 칸과 어두운 칸의 차이 | 예시 |\n| Modulation | 칸마다 밝기 고르기 | 예시 |\n| Axial Non-uniformity | 가로 · 세로 칸 크기 차이 | 예시 |\n\n## 관련 규격\n\n- ISO/IEC 15415 (2D 심벌 인쇄 품질)\n- ISO/IEC 29158 (직접 부품 마킹 DPM)\n"
+  },
+  {
+   "id": "SMT-STD-001",
+   "md": "---\ntype: standard\nschema: 1\nid: SMT-STD-001\ntitle: Stencil 개구 설계 기준 메모 (예시)\ncategory: 설계 기준\nlink: https://docs.example/standards/stencil-aperture\nprocess: [SMT]\nversion: 1.0\nupdated: 2026-12-03\nupdated_by: test02\norigin: sample\nreviewed: true\nstatus: active\n---\n\n# Stencil 개구 설계 기준 메모 (예시)\n\n## 요약\n\nStencil 개구를 정할 때 보는 비율과 참고 규격을 모은 글입니다. 숫자는 모두 가상 예시이며 사내 기준이 아닙니다.\n\n## 항목\n\n| 항목 | 식 | 예시 값 |\n| --- | --- | --- |\n| Area Ratio | 개구 바닥 면적 / 벽 면적 | 0.66 이상 (예시) |\n| Aspect Ratio | 개구 폭 / 두께 | 1.5 이상 (예시) |\n\n## 관련 규격\n\n- IPC-7525 (Stencil 설계 가이드)\n"
+  }
+ ]
+}

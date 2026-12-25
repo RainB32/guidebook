@@ -1,0 +1,1394 @@
+{
+  "schema": 1,
+  "version": "2.8.0",
+  "updated": "2026-12-09",
+  "processes": [
+    {
+      "code": "BL",
+      "name": "Back Lap",
+      "order": 1,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "SAW",
+      "name": "Wafer Saw",
+      "order": 2,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "SMT",
+      "name": "MLCC SMT",
+      "order": 3,
+      "status": "active"
+    },
+    {
+      "code": "DA",
+      "name": "Die Attach",
+      "order": 4,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "WB",
+      "name": "Wire Bonding",
+      "order": 5,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "FCM",
+      "name": "Flip Chip Mount",
+      "order": 6,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "UF",
+      "name": "Under Fill",
+      "order": 7,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "C-MD",
+      "name": "Compression Mold",
+      "order": 8,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "T-MD",
+      "name": "Transfer Mold",
+      "order": 9,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "MK",
+      "name": "Marking",
+      "order": 11,
+      "status": "active"
+    },
+    {
+      "code": "SBA",
+      "name": "Solder Ball Attach",
+      "order": 12,
+      "status": "active"
+    },
+    {
+      "code": "SS",
+      "name": "Saw Sorter",
+      "order": 13,
+      "status": "active"
+    },
+    {
+      "code": "SHD",
+      "name": "EMI Shield",
+      "order": 10,
+      "status": "active",
+      "only": [
+        "concept",
+        "atlas",
+        "equipment",
+        "newcheck",
+        "material",
+        "defect",
+        "commonality",
+        "ref"
+      ]
+    },
+    {
+      "code": "COM",
+      "name": "공통",
+      "order": 99,
+      "status": "active",
+      "common": true
+    }
+  ],
+  "groups": [
+    {
+      "code": "process",
+      "name": "Process",
+      "order": 1
+    },
+    {
+      "code": "equip",
+      "name": "Equipment",
+      "order": 2
+    },
+    {
+      "code": "product",
+      "name": "Product",
+      "order": 3
+    },
+    {
+      "code": "material",
+      "name": "Material",
+      "order": 4
+    },
+    {
+      "code": "data",
+      "name": "Data Analysis",
+      "order": 5
+    },
+    {
+      "code": "defect",
+      "name": "Failure Analysis",
+      "order": 6
+    },
+    {
+      "code": "ref",
+      "name": "Reference",
+      "order": 7
+    }
+  ],
+  "menus": [
+    {
+      "code": "concept",
+      "name": "공정 상세 Step",
+      "order": 1,
+      "scope": "process",
+      "group": "process"
+    },
+    {
+      "code": "atlas",
+      "name": "원리 메커니즘",
+      "order": 2,
+      "scope": "process",
+      "group": "process"
+    },
+    {
+      "code": "newcheck",
+      "name": "신제품 점검",
+      "order": 3,
+      "scope": "process",
+      "group": "product"
+    },
+    {
+      "code": "equipment",
+      "name": "설비",
+      "order": 4,
+      "scope": "process",
+      "group": "equip"
+    },
+    {
+      "code": "report",
+      "name": "MTS Report",
+      "order": 5,
+      "scope": "process",
+      "group": "data",
+      "procs": [
+        "SBA",
+        "SS",
+        "MK"
+      ]
+    },
+    {
+      "code": "defect",
+      "name": "불량 분석",
+      "order": 6,
+      "scope": "process",
+      "group": "defect"
+    },
+    {
+      "code": "commonality",
+      "name": "Commonality",
+      "order": 7,
+      "scope": "process",
+      "group": "defect"
+    },
+    {
+      "code": "ref",
+      "name": "참고자료",
+      "order": 8,
+      "scope": "process",
+      "group": "ref"
+    },
+    {
+      "code": "tools",
+      "name": "Tool",
+      "order": 9,
+      "scope": "process",
+      "group": "equip"
+    },
+    {
+      "code": "material",
+      "name": "소재",
+      "order": 10,
+      "scope": "process",
+      "group": "material"
+    },
+    {
+      "code": "warp",
+      "name": "Expanding / Warpage",
+      "order": 11,
+      "scope": "process",
+      "group": "data",
+      "procs": [
+        "SBA"
+      ]
+    },
+    {
+      "code": "dbana",
+      "name": "DB 분석",
+      "order": 12,
+      "scope": "process",
+      "group": "data",
+      "procs": [
+        "SBA",
+        "MK",
+        "SS"
+      ]
+    },
+    {
+      "code": "product",
+      "name": "제품정보",
+      "order": 1,
+      "scope": "common"
+    },
+    {
+      "code": "eqp",
+      "name": "설비",
+      "order": 1.5,
+      "scope": "common"
+    },
+    {
+      "code": "standard",
+      "name": "표준정보",
+      "order": 2,
+      "scope": "common"
+    },
+    {
+      "code": "sop",
+      "name": "SOP",
+      "order": 3,
+      "scope": "common"
+    },
+    {
+      "code": "term",
+      "name": "용어 사전",
+      "order": 4,
+      "scope": "common"
+    },
+    {
+      "code": "refs",
+      "name": "문헌",
+      "order": 5,
+      "scope": "common"
+    }
+  ],
+  "cells": [
+    {
+      "process": "SMT",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/smt/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "MK",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/mk/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SBA",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/sba/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SS",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/ss/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SMT",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "MK",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SBA",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SS",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 · 이론 · 관계도"
+    },
+    {
+      "process": "SMT",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "MK",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SBA",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SS",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서"
+    },
+    {
+      "process": "SBA",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/sba/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "SBA",
+      "menu": "warp",
+      "kind": "app",
+      "path": "apps/sba/mts-report.html?go=warp",
+      "status": "active",
+      "label": "Expanding / Warpage",
+      "desc": "MTS Report 안 Warpage(SBA 전 · 후) · Expanding 입력 (DB화 전까지 평가마다 한 번씩)"
+    },
+    {
+      "process": "SS",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/ss/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "MK",
+      "menu": "report",
+      "kind": "app",
+      "path": "apps/mk/mts-report.html",
+      "status": "active",
+      "desc": "입력 → 분포 판정 · Ppk · Cpm → 리포트(PNG · PPT) · DB 누적"
+    },
+    {
+      "process": "SBA",
+      "menu": "dbana",
+      "kind": "app",
+      "path": "apps/sba/mts-report.html#records",
+      "status": "active",
+      "desc": "MTS DB: Filter · X축(작업일 · PKG Code · 설비 …) · Y값(Ppk · Cpm · Avg …) 그래프"
+    },
+    {
+      "process": "SS",
+      "menu": "dbana",
+      "kind": "app",
+      "path": "apps/ss/mts-report.html#records",
+      "status": "active",
+      "desc": "MTS DB: Filter · X축(작업일 · PKG Code · 설비 …) · Y값(Ppk · Cpm · Avg …) 그래프"
+    },
+    {
+      "process": "MK",
+      "menu": "dbana",
+      "kind": "app",
+      "path": "apps/mk/mts-report.html#records",
+      "status": "active",
+      "desc": "MTS DB: Filter · X축(작업일 · PKG Code · 설비 …) · Y값(Ppk · Cpm · Avg …) 그래프"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "check",
+      "status": "active",
+      "desc": "신제품 때 볼 항목 · LSL · Target · USL (data/config/newcheck_sba.csv)"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/short-ri.html",
+      "status": "active",
+      "label": "Short Risk Index",
+      "desc": "Ball Bridge (Short) 위험 지수 · 원본 v0.2.1"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/ball-height.html",
+      "status": "active",
+      "label": "Ball Height Simulator",
+      "desc": "Reflow 후 Ball Height·D_Max·Gap · 원본 v0.3"
+    },
+    {
+      "process": "SMT",
+      "menu": "newcheck",
+      "kind": "check",
+      "status": "active",
+      "desc": "신제품 때 볼 항목 · LSL · Target · USL (data/config/newcheck_smt.csv)"
+    },
+    {
+      "process": "SMT",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/smt/diag.html?m=newcheck#tomb",
+      "status": "active",
+      "label": "Tombstone 위험 계산",
+      "desc": "Pad 연장 · Paste 부피 · 단자 온도 차로 토크 비 · 용융 시차"
+    },
+    {
+      "process": "SMT",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/smt/diag.html?m=newcheck#ar",
+      "status": "active",
+      "label": "Area Ratio · Stencil 판정",
+      "desc": "Aperture · 두께 · 분말로 Area Ratio · Aspect · 전사율, 여러 줄 한 번에"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "check",
+      "status": "active",
+      "desc": "신제품 때 볼 항목 · LSL · Target · USL (data/config/newcheck_ss.csv)"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/blade.html",
+      "status": "active",
+      "label": "Blade RI (Blade 선정)",
+      "desc": "블레이드 마모 위험 지수·추천 · 원본 v0.4"
+    },
+    {
+      "process": "SBA",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/sba/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 패키지의 어느 면이 무엇에 닿는지 (Ball면 · EMC면)"
+    },
+    {
+      "process": "SBA",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/sba/ball-mount.html",
+      "status": "active",
+      "label": "Ball Mount Type",
+      "desc": "1Up-1Step · 1Up-2Step · 2Up-2Step Type 비교 · 조건 Simulator · 정렬 오차 계산"
+    },
+    {
+      "process": "SMT",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/smt/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 부품의 어느 면이 무엇에 닿는지"
+    },
+    {
+      "process": "SS",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/ss/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "공정마다 패키지의 어느 면이 무엇에 닿는지 (BTM · TOP · SIDE · X)"
+    },
+    {
+      "process": "SS",
+      "menu": "equipment",
+      "kind": "app",
+      "path": "apps/ss/tools.html#detail",
+      "status": "active",
+      "label": "Saw 상세",
+      "desc": "블레이드 · 절단부 상세"
+    },
+    {
+      "process": "SS",
+      "menu": "equipment",
+      "kind": "app",
+      "path": "apps/ss/tools.html#handling",
+      "status": "active",
+      "label": "Unit 핸들링",
+      "desc": "절단 뒤 Unit 이송 · 뒤집기 · 분류"
+    },
+    {
+      "process": "MK",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/mk/tools.html#contact",
+      "status": "active",
+      "label": "Contact Map",
+      "desc": "스텝마다 Strip 의 어느 면이 무엇에 닿는지 (EMC면 · Ball면 · 끝 Frame), T-MK 는 Tray 에 담긴 Unit"
+    },
+    {
+      "process": "MK",
+      "menu": "tools",
+      "kind": "app",
+      "path": "apps/mk/tools.html#laser",
+      "status": "active",
+      "label": "Laser 조건",
+      "desc": "출력 · 주파수 · 속도 → 펄스 에너지 · 겹침"
+    },
+    {
+      "process": "*",
+      "menu": "commonality",
+      "kind": "doc",
+      "folder": "data/checklists",
+      "status": "active"
+    },
+    {
+      "process": "SBA",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SMT",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "MK",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SS",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SBA",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "Ball · Flux · Pad 표면처리 · IMC"
+    },
+    {
+      "process": "SBA",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Solder 조성 → 녹는 온도 · IMC · 상태도 · BLR 문헌, Flux, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "SMT",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "Paste · MLCC · 기판 소재"
+    },
+    {
+      "process": "SMT",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=smt",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Solder 조성 → 녹는 온도 · IMC · 상태도 · BLR 문헌, Flux, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "MK",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "EMC 소재"
+    },
+    {
+      "process": "MK",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=mk#emc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "EMC 성분 · Filler 계산 · Tg · CTE · 휨 · 몰드 불량, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "SS",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "블레이드 · EMC · 기판 · die/DAF · 부자재"
+    },
+    {
+      "process": "SS",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=ss#emc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "EMC 성분 · Filler 계산 · Tg · CTE · 휨 · 몰드 불량, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "*",
+      "menu": "equipment",
+      "kind": "data",
+      "type": "equipment",
+      "status": "active"
+    },
+    {
+      "process": "*",
+      "menu": "ref",
+      "kind": "ref",
+      "status": "active",
+      "desc": "이 공정의 표준정보 · SOP · 문헌 (공통 글 포함)"
+    },
+    {
+      "process": "COM",
+      "menu": "product",
+      "kind": "data",
+      "type": "product",
+      "status": "active"
+    },
+    {
+      "process": "COM",
+      "menu": "eqp",
+      "kind": "data",
+      "type": "equipment",
+      "status": "active",
+      "label": "설비 (전체 공정)"
+    },
+    {
+      "process": "COM",
+      "menu": "standard",
+      "kind": "doc",
+      "folder": "data/standards",
+      "status": "active",
+      "label": "표준정보 게시판"
+    },
+    {
+      "process": "COM",
+      "menu": "standard",
+      "kind": "data",
+      "type": "standard",
+      "status": "active",
+      "label": "표 (CSV)"
+    },
+    {
+      "process": "COM",
+      "menu": "sop",
+      "kind": "doc",
+      "folder": "data/sop",
+      "status": "active"
+    },
+    {
+      "process": "COM",
+      "menu": "term",
+      "kind": "know",
+      "status": "active",
+      "desc": "세 공정 합본"
+    },
+    {
+      "process": "COM",
+      "menu": "refs",
+      "kind": "know",
+      "status": "active",
+      "desc": "공정 지식의 근거 문헌"
+    },
+    {
+      "process": "BL",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/bl/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "BL",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/bl/calc.html",
+      "status": "active",
+      "label": "Back Lap Calculator",
+      "desc": "두께 예산(Z1 · Z2 · 응력 제거, 손상층 걷힘) · 연삭 자국 회전수 비 · 얇아질 때 휨"
+    },
+    {
+      "process": "BL",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "BL",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "웨이퍼 · 소모품 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "BL",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=bl#gp",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "공정별 분위기 가스 · 산화 환원, EMC · Solder · Substrate 물성"
+    },
+    {
+      "process": "BL",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "BL",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/c-md/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "C-MD",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/c-md/calc.html",
+      "status": "active",
+      "label": "Compression Mold Calculator",
+      "desc": "EMC 공급량 · 부품 위 여유 · 무게 → 두께 편차 · 금형 온도별 Gel time 환산"
+    },
+    {
+      "process": "C-MD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=c-md#emc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "EMC 성분 · Filler 계산 · Tg · CTE · 휨 · 몰드 불량, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "C-MD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "C-MD",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "DA",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/da/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "DA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/da/calc.html",
+      "status": "active",
+      "label": "Die Attach Calculator",
+      "desc": "도포량 · Fillet 높이 · KOZ 번짐, 네 귀 BLT Tilt · 위치 어긋남, X-ray Void % · 경화 온도 시간"
+    },
+    {
+      "process": "DA",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "DA",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "접착 재료 · 다이/기판/테이프 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "DA",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=da#sbc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Substrate 조건 비교 · 표면처리, 경화 · Plasma 분위기 가스"
+    },
+    {
+      "process": "DA",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "DA",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "FCM",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/fcm/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "FCM",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/fcm/calc.html",
+      "status": "active",
+      "label": "Flip Chip Calculator",
+      "desc": "Bump 부피 → Standoff · 굵기 · 옆 간격, 열팽창 차 끝 Bump 어긋남, Reflow 휨 vs 내려앉는 양(Non-wet)"
+    },
+    {
+      "process": "FCM",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "FCM",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "칩/범프 · 기판/재료 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "FCM",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=fcm#ex",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Bump(Solder) 조성 → 녹는 온도 · IMC · 상태도, Flux 활성 · 잔사, Substrate 조건 비교, 분위기 가스"
+    },
+    {
+      "process": "FCM",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "FCM",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SAW",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/saw/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SAW",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/saw/calc.html",
+      "status": "active",
+      "label": "Wafer Saw Calculator",
+      "desc": "Street 여유(Kerf · Chipping · 정렬) · Blade 높이 · 노출량 수명 · θ · Index 어긋남"
+    },
+    {
+      "process": "SAW",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "SAW",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "웨이퍼 · Tape · Blade · 물/보호막 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "SAW",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=saw#gp",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "공정별 분위기 가스 · 산화 환원, EMC · Solder · Substrate 물성"
+    },
+    {
+      "process": "SAW",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "SAW",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SHD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/shd/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "SHD",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/shd/calc.html",
+      "status": "active",
+      "label": "EMI Shield Calculator",
+      "desc": "층별 막 두께 → 측면 두께 · 면저항, XRF 실측 판정, 주파수별 차폐 효과(SE)"
+    },
+    {
+      "process": "SHD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "SHD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "재료 · 소모품 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "SHD",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=shd#gp",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "성막 · 식각 가스와 산화 환원, EMC · Substrate 물성"
+    },
+    {
+      "process": "SHD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "SHD",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/t-md/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "T-MD",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/t-md/calc.html",
+      "status": "active",
+      "label": "Transfer Mold Calculator",
+      "desc": "Tablet 무게 · 충전 시간과 Gel time · Wire sweep 비교 (기준 기종 대비)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전, C-MD 와 같은 공통 지식은 C-MD 링크)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=t-md#emc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "EMC 성분 · Filler 계산 · Tg · CTE · 휨 · 몰드 불량, Substrate 조건 비교, 공정별 분위기 가스"
+    },
+    {
+      "process": "T-MD",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "T-MD",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "UF",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/uf/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "UF",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/uf/calc.html",
+      "status": "active",
+      "label": "Underfill Calculator",
+      "desc": "Dispense 양 · KOZ 여유 · 흐름 시간(기준 기종 비) · 도포 패턴별 Void 위험"
+    },
+    {
+      "process": "UF",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "UF",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "소재 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "UF",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=uf#sbc",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Substrate 조건 비교 · SR, Plasma · 가압 경화 가스"
+    },
+    {
+      "process": "UF",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "UF",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "WB",
+      "menu": "concept",
+      "kind": "app",
+      "path": "apps/wb/concept.html",
+      "status": "active"
+    },
+    {
+      "process": "WB",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/wb/calc.html",
+      "status": "active",
+      "label": "Wire Bond Calculator",
+      "desc": "Loop 높이 → Wire 길이 · Die 끝 · Mold 여유, Ball 크기 · Pad · Capillary 여유, Pull 장력 나눔 · Shear g/mil²"
+    },
+    {
+      "process": "WB",
+      "menu": "atlas",
+      "kind": "know",
+      "status": "active",
+      "desc": "지도 · 항목 (공개 자료 조사 · 검토 전)"
+    },
+    {
+      "process": "WB",
+      "menu": "material",
+      "kind": "know",
+      "status": "active",
+      "desc": "와이어 · 패드/리드 · 소모품 (공정 지식의 소재 분류)"
+    },
+    {
+      "process": "WB",
+      "menu": "material",
+      "kind": "app",
+      "path": "apps/material/lab.html?p=wb#gp",
+      "status": "active",
+      "label": "Material Lab",
+      "desc": "Forming gas · Plasma, Substrate 표면처리 · 조건 비교"
+    },
+    {
+      "process": "WB",
+      "menu": "defect",
+      "kind": "know",
+      "status": "active",
+      "desc": "불량 → 원인 → 가설 → 확인 순서 (검토 전)"
+    },
+    {
+      "process": "WB",
+      "menu": "commonality",
+      "kind": "comm",
+      "status": "active",
+      "desc": "번호 · 항목 · 방법 · 설명 (사내 시스템 접속 안내)"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/H",
+      "status": "active",
+      "label": "Pad 노출 Map",
+      "desc": "볼 위치 오차 · 크기로 패드 노출 위험 지도 · 개념 앱 H"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/B",
+      "status": "active",
+      "label": "Scale Slider",
+      "desc": "nm ~ mm 길이 스케일에서 현상 보기 · 개념 앱 B"
+    },
+    {
+      "process": "SBA",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/sba/lab.html?m=newcheck#apps/F",
+      "status": "active",
+      "label": "Bond 수",
+      "desc": "중력 · 표면장력 비로 볼 거동 이해 · 개념 앱 F"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-1",
+      "status": "active",
+      "label": "깊이 예산 · 몰드갭 마진",
+      "desc": "마킹 깊이와 몰드 위 여유 계산 · 개념 앱 LM-1"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-2",
+      "status": "active",
+      "label": "warpage → defocus 지도",
+      "desc": "휨이 초점 이탈로 바뀌는 지도 · 개념 앱 LM-2"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-6",
+      "status": "active",
+      "label": "펄스 · 겹침 계산",
+      "desc": "주파수 · 속도 · 스폿으로 펄스 겹침률 · 개념 앱 LM-6"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/LM-11",
+      "status": "active",
+      "label": "조건 환산 · 설비 간 이전",
+      "desc": "다른 설비로 조건을 옮길 때 환산 · 개념 앱 LM-11"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/CL-1",
+      "status": "active",
+      "label": "신규 EMC · 신제품 도입 체크리스트",
+      "desc": "새 EMC · 제품을 받을 때 확인 순서 · 개념 앱 CL-1"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/mk/lab.html?m=newcheck#apps/CL-2",
+      "status": "active",
+      "label": "설비 간 recipe 이전 체크리스트",
+      "desc": "recipe를 옮길 때 확인 순서 · 개념 앱 CL-2"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a1",
+      "status": "active",
+      "label": "블레이드 코드 해독기",
+      "desc": "업체 코드 → mesh · 입도 · 집중도 · 개념 앱 a1"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a3",
+      "status": "active",
+      "label": "상호작용 지도 (Risk Index)",
+      "desc": "블레이드 × 제품 궁합과 공정 창 · 개념 앱 a3"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a8",
+      "status": "active",
+      "label": "형상 · 수명",
+      "desc": "노출 · 마모 한계와 교체 기준 · 개념 앱 a8"
+    },
+    {
+      "process": "SS",
+      "menu": "newcheck",
+      "kind": "app",
+      "path": "apps/ss/lab.html?m=newcheck#apps/a11",
+      "status": "active",
+      "label": "방식 선택",
+      "desc": "블레이드 · 레이저 · 워터젯 · 펀치 비교 · 개념 앱 a11"
+    }
+  ]
+}

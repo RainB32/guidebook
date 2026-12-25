@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; frame-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Tool Kit - C.PKG</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%23d9730d'/%3e%3cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M8 24V16M16 24V8M24 24V13'/%3e%3c/svg%3e">
+<meta name="color-scheme" content="light dark">
+<!-- ============================================================
+  APP_LINKS : 다른 앱으로 가는 주소 (Tool Kit 관리자만 고칩니다)
+  - 메모장으로 이 파일을 열고 Ctrl+F 로 APP_LINKS 를 찾습니다.
+  - 한 줄에 "이름 = 주소" 하나. = 오른쪽 주소만 바꾸고 저장합니다. 따옴표 · 쉼표는 없어도 됩니다.
+  - 예) guide = ../GuideBook/   (GitHub Pages 의 전체 주소도 됩니다. 앞의 https:// 는 빠져도 됨)
+  - 주소를 비우거나 줄을 지우면 기본 주소를 씁니다. 바꾼 주소는 [설정] › 정보 에서 확인합니다.
+  - Tool Kit 의 다른 화면들도 이 첫 화면이 읽은 주소를 같이 씁니다 (이 파일 하나만 고치면 됨).
+============================================================= -->
+<script type="text/plain" id="APP_LINKS">
+main  = ../Main/
+guide = ../GuideBook/
+tour  = ../LineTour/
+</script>
+<!-- APP_LINKS 끝 (main = Main · guide = Process Guide Book · tour = Line Tour) -->
+<!-- ============================================================
+  APP_BRAND : 화면에 보이는 표시 문구 (Tool Kit 관리자가 GitHub 에 올리기 전에 고칩니다)
+  - 한 줄에 "이름 = 문구" 하나. = 오른쪽만 바꾸고 저장합니다. 비우면 화면에 안 나옵니다.
+  - 네 앱을 함께 쓰면 여기 대신 옆 폴더 Settings/settings.html 을 열어 [설정 파일 저장]으로 settings.json 을 만듭니다 (거기 적은 값이 우선).
+  - 회사 · 소속 · 보안 문구는 사내에서만 넣습니다 (공개 저장소에는 비워 둠).
+============================================================= -->
+<script type="text/plain" id="APP_BRAND">
+mark   =
+org    =
+credit =
+</script>
+<!-- APP_BRAND 끝 (mark = 보안 문구 (붉은 글씨) · org = 소속 (로고 옆) · credit = 제작 (설정 › 정보)) -->
+<!-- ============================================================
+  APP_POUCH : Pouch Time 노선 카드 4개 (Tool Kit 관리자가 GitHub 에 올리기 전에 고칩니다)
+  - 한 줄에 "routeN = 이름 | 요일 | 그림 파일". = 오른쪽만 바꾸고 저장합니다.
+  - 그림 파일은 data/pouch/ 폴더에 넣습니다 (png · jpg). 비우면 bus1.png ~ bus4.png.
+  - 줄을 비우면 기본값(노선 N · 평일)을 씁니다. 실제 노선 · 지명은 사내에서만 넣습니다.
+============================================================= -->
+<script type="text/plain" id="APP_POUCH">
+route1 = 노선 1 | 평일 | bus1.png
+route2 = 노선 2 | 평일 | bus2.png
+route3 = 노선 3 | 토요일 | bus3.png
+route4 = 노선 4 | 노선 시간표 | bus4.png
+</script>
+<!-- APP_POUCH 끝 -->
+<!-- ============================================================
+  APP_DEFAULTS : 모든 사용자가 처음 받는 기본 설정값 (Tool Kit 관리자가 GitHub 에 올리기 전에 고칩니다)
+  - 관리자 모드의 [기본값 내보내기] 단추가 복사해 주는 글을 아래 두 줄 사이에 통째로 붙여 넣습니다.
+  - 새 기본값을 올리면 각 PC 에 남아 있던 예전 관리자 설정은 쓰지 않습니다. 테마 · 즐겨찾기 같은 개인 설정은 그대로.
+  - 들어가는 설정: 첫 화면 도구 순서 · 켜짐
+  - 비워 두면 앱에 들어 있는 기본값을 씁니다.
+============================================================= -->
+<script type="application/json" id="APP_DEFAULTS">
+
+</script>
+<!-- APP_DEFAULTS 끝 -->
+<style>
+
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#20252c;--muted:#69727e;--line:#dfe3e8;--accent:#2457a6;--soft:#edf2fa;--top:#fff}
+:root[data-theme="dark"]{--bg:#14181d;--surface:#1c2128;--ink:#e6e9ee;--muted:#a3adb9;--line:#303740;--accent:#8aafe8;--soft:#263449;--top:#1c2128}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+button,a{font:inherit}
+.shell{max-width:1040px;margin:auto;padding:0 22px 30px}
+.top{height:54px;min-height:54px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);background:var(--top)}
+.brand{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.spacer{flex:1}
+.theme,.settings-btn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.theme:hover,.settings-btn:hover,.btn:hover{border-color:var(--accent)}
+.intro{padding:28px 0 18px}
+.intro h1{font-size:25px;line-height:1.2;margin:0 0 7px;letter-spacing:-.04em}
+.intro p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.app{min-height:112px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:5px}
+.app:hover{border-color:var(--accent)}
+.app-id{font-size:10px;color:var(--muted);letter-spacing:.05em}
+.app-name{font-weight:700;font-size:14px}
+.app-desc{font-size:12px;color:var(--muted)}
+.app-state{margin-top:auto;font-size:11px;color:var(--accent)}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.settings-panel{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px}
+.settings-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.settings-head h2{font-size:14px;margin:0}
+.settings-head .muted{font-size:11px;color:var(--muted);margin-left:auto}
+.setting-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.setting-row:last-child{border-bottom:0}
+.setting-title{font-size:12px;font-weight:650}
+.setting-id{font-size:10px;color:var(--muted);margin-right:7px}
+.setting-controls{display:flex;gap:5px}
+.setting-controls .btn{padding:4px 8px}
+.toggle{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap}
+.toggle input{accent-color:var(--accent)}
+.muted{color:var(--muted);font-size:11px}
+.settings-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.notice{font-size:11px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shell{padding:0 16px 24px}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}
+.intro{padding-top:22px}
+.shell{padding:0 13px 22px}
+.setting-row{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+.setting-controls{grid-column:1/-1;justify-content:flex-end}
+.toggle{justify-self:end}
+}
+
+.app-id,.setting-id{display:none!important}
+
+/* v1.14.0 Hub refinement */
+:root{--scroll-track:#eef1f5;--scroll-thumb:#c6ced9;--scroll-thumb-hover:#aab5c4}
+:root[data-theme="dark"]{--scroll-track:#20262e;--scroll-thumb:#465261;--scroll-thumb-hover:#5b6879}
+*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track)}
+*::-webkit-scrollbar{width:9px;height:9px}*::-webkit-scrollbar-track{background:var(--scroll-track);border-radius:9px}*::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid var(--scroll-track);border-radius:9px}*::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+.shell{max-width:1600px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.app{min-height:116px;box-shadow:0 1px 3px rgba(24,36,52,.045);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}.app:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(24,36,52,.08)}
+:root[data-theme="dark"] .app{box-shadow:0 1px 3px rgba(0,0,0,.16)}
+:root[data-theme="dark"] .app:hover{box-shadow:0 4px 12px rgba(0,0,0,.22)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Tool Kit 1단 머리글 (세 앱 공통 규칙 spec/62 1장): [C.PKG 로고 + 앱 이름] · 기능 단추 · (오른쪽) 붉은 보안 문구 */
+.tk-logo { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .5px; line-height: 1.2;
+  color: #ffffff; background: #2563eb; border-radius: 7px; padding: 4px 8px; margin-right: 9px; }
+:root[data-theme="dark"] .tk-logo { color: #04121c; background: #3fd6ff; }
+.tk-app { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+.tk-brand, .brand-home { display: inline-flex !important; align-items: center; text-decoration: none; }
+.tk-link { display: inline-flex; align-items: center; min-height: 34px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px;
+  font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--ink); background: var(--surface, transparent);
+  text-decoration: none; white-space: nowrap; }
+/* 앱 이동 단추 = 옅은 파랑, 기능 단추와 구분 (BK 2026-12-24) */
+.tk-link[data-tk-app] { background: #e8f0fd; border-color: #b9cff5; color: #1d4a94; }
+:root[data-theme="dark"] .tk-link[data-tk-app] { background: #16304f; border-color: #2c5486; color: #a9ceff; }
+.tk-digs { display: inline-flex; gap: 12px; margin-left: auto; }
+.pgb-dig { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.pgb-dig select { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.tk-link:hover { border-color: var(--accent); }
+.tk-link[hidden], .tk-mark[hidden] { display: none !important; }
+/* hidden 속성은 늘 숨김 (BK 2026-12-23: Pouch Time 그림 아래 "파일을 찾을 수 없습니다"가 display:flex 때문에 같이 보였음) */
+[hidden] { display: none !important; }
+.tk-mark { color: #d32f2f; font-weight: 700; font-size: 13px; white-space: nowrap; margin-left: 6px; }
+:root[data-theme="dark"] .tk-mark { color: #ff7b72; }
+.et-global-top { gap: 8px; }
+@media (max-width: 760px) { .tk-link { display: none; } .tk-app { font-size: 15px; } }
+/* 첫 화면 설정 › 추가 칸 */
+.tk-sec { margin: 18px 0 6px; font-size: 15px; }
+.tk-grid { display: grid; grid-template-columns: 160px 1fr; gap: 6px 10px; align-items: center; max-width: 720px; }
+.tk-grid input, .tk-grid select, .tk-fb textarea, .tk-fb input, .tk-fb select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+.tk-fb { display: grid; gap: 6px; max-width: 720px; margin-top: 8px; }
+.tk-tbl { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+.tk-tbl th, .tk-tbl td { border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+.tk-small { color: var(--muted); font-size: 12.5px; }
+.tk-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+/* v1.21.0 설정 화면 (BK 2026-12-22): 도구 목록을 가리지 않게 따로 한 화면(#/settings), 왼쪽 = 도구 순서 · 켜기, 오른쪽 = 테마 · 개선 요청 · 관리자 모드 */
+.settings-panel { margin: 18px 0 14px !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+.tk-sethead { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.tk-sethead h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.tk-sethead .btn { text-decoration: none; }
+.tk-setgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 980px) { .tk-setgrid { grid-template-columns: minmax(0, 1fr); } }
+.tk-col { display: grid; gap: 14px; }
+.tk-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 16px; }
+.tk-card .tk-sec { margin: 0 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.tk-card .tk-sec .muted { margin-left: auto; font-weight: 400; }
+.tk-card > .tk-small { margin: 0 0 8px; }
+.tk-sub { margin: 14px 0 4px; font-size: 13.5px; }
+.tk-card .setting-row { padding: 5px 0; }
+.tk-card .settings-actions { margin-top: 8px; }
+.tk-about { margin: 2px 4px 0; }
+#tkPin { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); max-width: 150px; }
+.app-state:empty { display: none; }
+#appGrid[hidden], .intro[hidden] { display: none !important; }
+.app { min-height: 0 !important; }
+/* v1.22.0 도구 카드 (BK 2026-12-22): 번호 대신 아이콘 · 색, Main 카드와 같은 모양 (아이콘 칸 · 이름 · 한 줄) */
+:root { --tk-data: #2563eb; --tk-image: #7c3aed; --tk-calc: #0f9d8a; --tk-life: #c2410c; }
+:root[data-theme="dark"] { --tk-data: #5b9bff; --tk-image: #b18cff; --tk-calc: #34d1b6; --tk-life: #ff9b5e; }
+.tk-g-data { --cc: var(--tk-data); } .tk-g-image { --cc: var(--tk-image); } .tk-g-calc { --cc: var(--tk-calc); } .tk-g-life { --cc: var(--tk-life); }
+#appGrid .app { flex-direction: row !important; align-items: center !important; gap: 14px !important; padding: 16px 18px !important; border-radius: 14px !important; }
+#appGrid .app:hover { border-color: var(--cc) !important; }
+.tk-ico { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: var(--cc); background: color-mix(in srgb, var(--cc) 12%, transparent); }
+.tk-ico svg { width: 26px; height: 26px; }
+.tk-ico.sm { width: 26px; height: 26px; border-radius: 7px; } .tk-ico.sm svg { width: 16px; height: 16px; }
+.tk-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#appGrid .app-name { font-size: 15px; }
+.tk-rowt { display: flex; align-items: center; gap: 10px; }
+
+.tk-org{font-size:12px;color:var(--muted);margin-left:2px;white-space:nowrap}
+#tkAbout p{margin:4px 0}
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 62424, c: 1024, h: '8effa7ba93a63909b8f2bff3661d21fb3cdaf78b70909375198c1bbb688abc3ad564887ad44a94643b809afea2f4f0e2b89aef8a41c660fc855bad882ef36b3175b96622b29f97df7007fc3bdfdc346cc9c967f4a1ef9467a6bd962997a6eeccc6ce81c1b32032fb55e83d6f674b38d89e52e3f633ba7e6147a4358fff8782e7' +
+    '533496a01d1e4b60f022e548f3660c144f875c4eb387180e8d3ae42b78b19d8316841670babb81741547ac4293800e8e17920ae9ec9b31fcf9865842ebc65d60724e42684789778b3bdcf6d08fa1b306595a3de7fb8c2b9a70f77097d69c01796706cc97845d8f20cc6500512a93a79931487ff4' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__tkReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__tkReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<div class="shell"><header class="top"><a class="brand tk-brand" href="index.html" title="Tool Kit 첫 화면"><span class="tk-logo">C.PKG</span><span class="tk-app">Tool Kit</span></a><div class="spacer"></div><a class="tk-link" data-tk-app="main" title="Main 열기">Main</a><a class="tk-link" data-tk-app="guide" title="Guide Book 열기">Guide Book</a><a class="tk-link" data-tk-app="tour" title="Line Tour 열기">Line Tour</a><button class="settings-btn" id="settingsToggle" aria-expanded="false">⚙ 설정</button><span class="tk-mark" id="tkMark"></span></header><main><section class="intro"><h1>Tools</h1>
+</section>
+<section class="settings-panel" id="settingsPanel" hidden><div class="tk-sethead"><a class="btn" href="#/" id="closeSettings">&#8592; 뒤로</a><h1>Settings</h1></div>
+<div class="tk-setgrid"><div class="tk-card"><h3 class="tk-sec">1. 도구 순서 · 켜기 <span class="muted" id="settingsSummary"></span></h3><p class="tk-small">끈 도구는 첫 화면과 도구 선택에서만 숨겨지고, 파일 · 데이터는 그대로입니다.</p><div id="settingsList"></div><div class="settings-actions"><button class="btn" id="resetSettings">기본 순서로</button></div></div>
+<div class="tk-col"><div class="tk-card"><h3 class="tk-sec">2. 화면 테마</h3><p class="tk-small">모든 도구에 같이 적용됩니다.</p><select class="btn" id="globalTheme"><option value="light">Light</option><option value="dark">Dark</option></select></div><div id="tkMore"></div></div></div></section>
+<section class="grid" id="appGrid" aria-label="도구 목록"></section></main><footer class="foot" id="tkFoot">Offline · 이 PC 에서만 처리 · 설정은 이 브라우저에 저장됩니다.</footer></div>
+<script data-main>
+window.TK = {"ver":"1.27.0","built":"2026-12-25 05:37 KST","apps":{"main":"../Main/","guide":"../GuideBook/","tour":"../LineTour/"},"tools":[{"id":"ET-06","en":"Statistical Analysis","file":"et-06-statistical-analysis.html"},{"id":"ET-07","en":"Data Comparison","file":"et-07-data-comparison.html"},{"id"
+:"ET-11","en":"Dummy Data Generator","file":"et-11-dummy-data-generator.html"},{"id":"ET-05","en":"Excel Data Processor","file":"et-05-excel-data-processor.html"},{"id":"ET-09","en":"Image Metrology","file":"et-09-image-metrology.html"},{"id":"ET-01","en":"Engineering Calculator","file":"et-01-engineering-calculator.html"
+},{"id":"ET-02","en":"Unit Converter","file":"et-02-unit-converter.html"},{"id":"ET-03","en":"Physical Constants","file":"et-03-physical-constants.html"},{"id":"ET-14","en":"Pouch Time","file":"et-14-pouch-time.html"},{"id":"ET-12","en":"Ladder Game","file":"et-12-ladder-game.html"}],"page":"hub"};
+// \uc571 \uc8fc\uc18c \ube14\ub85d (BK 2026-12-22): \uc138 \uc571(Main \u00b7 Line Tour \u00b7 Tool Kit) \uacf5\ud1b5.
+// index.html \uc704\ucabd <script type="text/plain" id="APP_LINKS"> \uc548\uc5d0 "\uc774\ub984 = \uc8fc\uc18c" \ub97c \ud55c \uc904\uc529 \uc801\ub294\ub2e4.
+// \uba54\ubaa8\uc7a5\uc5d0\uc11c \uace0\uce58\ub2e4 \ub530\uc634\ud45c \u00b7 \uc27c\ud45c \u00b7 \ucf5c\ub860\uc744 \ube7c\uba39\uac70\ub098 \ub354 \ub123\uc5b4\ub3c4 \uc77d\ud788\uac8c \ub108\uadf8\ub7fd\uac8c \uc77d\ub294\ub2e4 (\uc608\uc804 JSON \ubaa8\uc591\ub3c4 \uc77d\uc74c).
+// \uccab \ud654\uba74(index.html)\uc774 \uc77d\uc740 \uc8fc\uc18c\ub294 \uc774 PC \uc5d0 \ub0a8\uaca8 \ub450\uace0, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+(function () {
+  // ---- \ub124 \uc571 \uacf5\uc6a9 \uc124\uc815 (BK 2026-12-23): \ub124 \ud3f4\ub354 \uc606 Settings/settings.html ----
+  // \uccab \ud654\uba74(APP_BRAND \ube14\ub85d\uc774 \uc788\ub294 \ud654\uba74)\uc774 \uadf8 \ud654\uba74\uc744 \uc228\uc740 \ucc3d(iframe)\uc73c\ub85c \uc5f0\ub2e4. \uadf8 \ud654\uba74\uc774 \uac19\uc740 \ud3f4\ub354\uc758 settings.json \u00b7 Work_link.csv \u00b7 eqp_*.csv \u2026 \ub97c \uc77d\uc5b4 \uae00\uc790\ub97c \ub118\uaca8 \uc8fc\uba74 \uc774 PC \uc5d0 \ub0a8\uae34\ub2e4.
+  // \ubc1b\uc740 \uae00\uc790\uac00 \uc9c0\ub09c\ubc88\uacfc \ub2e4\ub974\uba74 \ud55c \ubc88\ub9cc \ub2e4\uc2dc \uc5f4\uc5b4 \ubc14\ub85c \ubc18\uc601\ud55c\ub2e4. \uacf5\uc6a9 \uc124\uc815\uc5d0 \uc801\uc740 \uac12\uc774 index.html \uac12\ubcf4\ub2e4 \uc6b0\uc120\uc774\uace0, \ube44\uc6b4 \uce78\uc740 index.html \uac12\uc744 \uc4f4\ub2e4.
+  // \ud30c\uc77c\uc774 \uc5c6\uc73c\uba74 \uc544\ubb34 \uc77c\ub3c4 \uc5c6\ub2e4 (\uc571\ub9c8\ub2e4 index.html \uac12 \uadf8\ub300\ub85c).
+  var SK = 'pgb.shared', SHARED = {};
+  try { SHARED = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { SHARED = {}; }
+  function sharedText(id) { return typeof SHARED[id] === 'string' ? SHARED[id] : ''; }
+  // \uacf5\uc6a9 \uc790\ub8cc \ud30c\uc77c(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u00b7 SOP \u2026)\uc740 DATA_<\ud30c\uc77c \uc774\ub984> \ube14\ub85d (BK 2026-12-23: \ud3f4\ub354\ub97c \uace0\ub974\uc9c0 \uc54a\uc544\ub3c4 \ubaa8\ub450\uc5d0\uac8c \ubcf4\uc774\uac8c)
+  function sharedData(name) { return sharedText('DATA_' + String(name).toUpperCase()); }
+  function sharedSync() {
+    if (window.PGB_NOSYNC || !document.getElementById('APP_BRAND') || window.parent !== window) return;
+    var f = document.createElement('iframe'), got = false, t0 = 0;
+    f.hidden = true; f.title = 'settings'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    function put(o) { // \ub2ec\ub77c\uc84c\uc744 \ub54c\ub9cc \uc800\uc7a5 \u2192 \ub2e4\uc2dc \uc5f4\uae30. \uc800\uc7a5\uc774 \uc548 \ub418\ub294 PC \uc5d0\uc11c\ub294 \ub2e4\uc2dc \uc5f4\uc9c0 \uc54a\ub294\ub2e4 (\ub418\ud480\uc774 \ubc29\uc9c0)
+      var t = JSON.stringify(o);
+      if (t === JSON.stringify(SHARED)) return;
+      try { localStorage.setItem(SK, t); if (localStorage.getItem(SK) === t) location.reload(); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    }
+    function end(o) { if (got) return; got = true; clearTimeout(t0); if (o) put(o); f.remove(); }
+    window.addEventListener('message', function (e) {
+      if (got || e.source !== f.contentWindow || !e.data) return;
+      if (e.data.type === 'pgb-shared-wait') { clearTimeout(t0); t0 = setTimeout(end, 30000); f.dataset.wait = '1'; return; } // \ud30c\uc77c\uc744 \uc77d\ub294 \uc911. \ub05d\ub0b4 \ub2f5\uc774 \uc5c6\uc73c\uba74 \uc9c0\ub09c\ubc88 \uac12 \uadf8\ub300\ub85c
+      if (e.data.type !== 'pgb-shared' || !e.data.blocks) return;
+      var o = {}, k;
+      for (k in e.data.blocks) if (/^[A-Z][A-Z0-9_-]{2,40}$/.test(k) && typeof e.data.blocks[k] === 'string' && e.data.blocks[k].length <= 3000000) o[k] = e.data.blocks[k];
+      (e.data.keep || []).forEach(function (x) { if (typeof SHARED[x] === 'string') o[x] = SHARED[x]; }); // \uc5f0\uacb0\uc774 \ub04a\uaca8 \ubabb \uc77d\uc740 \ud30c\uc77c\uc740 \uc9c0\ub09c\ubc88 \uac12
+      var q = {}; Object.keys(o).sort().forEach(function (x) { q[x] = o[x]; });
+      end(q);
+    });
+    f.addEventListener('load', function () { if (!got && !f.dataset.wait) t0 = setTimeout(function () { end({}); }, 1500); }); // \ud30c\uc77c\uc744 \uce58\uc6e0\uc73c\uba74 \uc608\uc804 \uac12\ub3c4 \ubc84\ub9b0\ub2e4
+    f.src = '../Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); // \uc6f9\uc5d0\uc11c\ub294 \ube0c\ub77c\uc6b0\uc800\uac00 \uc608\uc804 \uae00\uc790\ub97c \uae30\uc5b5\ud574 \ub450\uc9c0 \uc54a\uac8c
+    document.body.appendChild(f);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sharedSync); else sharedSync();
+  function clean(v) {
+    var s = String(v || '').trim();
+    s = s.replace(/[,;]+\s*$/, '').trim();          // \ub05d \uc27c\ud45c
+    s = s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim(); // \uc55e\ub4a4 \ub530\uc634\ud45c (\ud55c\ucabd\ub9cc \uc788\uc5b4\ub3c4)
+    s = s.replace(/\\/g, '/');                          // \uc5ed\uc2ac\ub798\uc2dc \u2192 /
+    if (/^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/|$)/i.test(s) && !/^[a-z]+:\/\//i.test(s)) s = 'https://' + s; // https:// \ube60\uc9d0
+    return s;
+  }
+  function parse(text) {
+    var out = {}, bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (line, n) {
+      var t = line.trim();
+      if (!t || /^[{}\[\]]+,?$/.test(t) || /^(#|\/\/)/.test(t)) return;
+      var m = /^["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*(=|:(?!\/\/))\s*(.*)$/.exec(t);
+      if (!m) { bad.push(n + 1); return; }
+      var v = clean(m[3]);
+      if (v) out[m[1].toLowerCase()] = v; else bad.push(n + 1);
+    });
+    return { links: out, bad: bad };
+  }
+  /** \uc8fc\uc18c + \uadf8 \uc571 \uc548\uc758 \ud654\uba74(hash). \ud3f4\ub354 \uc8fc\uc18c\uba74 index.html \uc744 \ubd99\uc778\ub2e4 */
+  function join(base, hash) {
+    var u = String(base || '');
+    if (!/\.html?(\?|#|$)/i.test(u)) u = u.replace(/\/?$/, '/') + 'index.html';
+    return u + (hash || '');
+  }
+  /** key = \uc800\uc7a5 \ud0a4(\uc608: pgb.linetour.links). \ube14\ub85d\uc774 \uc788\uc73c\uba74 \uc77d\uc5b4\uc11c \uc800\uc7a5, \uc5c6\uc73c\uba74 \uc800\uc7a5\ub41c \uac12. defs = \ube4c\ub4dc \uae30\ubcf8\uac12 */
+  function read(key, defs) {
+    var el = document.getElementById('APP_LINKS'), got = null, res = { links: {}, bad: [], from: 'default' };
+    if (el) {
+      res = parse(el.textContent); res.from = 'file';
+      try { localStorage.setItem(key, JSON.stringify(res.links)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    } else {
+      try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; }
+      if (got && typeof got === 'object') { res.links = got; res.from = 'saved'; }
+    }
+    var all = {};
+    Object.keys(defs || {}).forEach(function (k) { all[k] = defs[k]; });
+    Object.keys(res.links).forEach(function (k) { all[k] = res.links[k]; });
+    res.all = all;
+    return res;
+  }
+  window.PGB_LINKS = { parse: parse, clean: clean, join: join, read: read };
+
+  // ---- \ud45c\uc2dc \ubb38\uad6c \ube14\ub85d APP_BRAND (BK 2026-12-23) ----
+  // index.html \uc704\ucabd <script type="text/plain" id="APP_BRAND"> \uc548\uc5d0 "\uc774\ub984 = \ubb38\uad6c" \ud55c \uc904\uc529 (mark = \ubcf4\uc548 \ubb38\uad6c \u00b7 org = \uc18c\uc18d \u00b7 credit = \uc81c\uc791 \u2026).
+  // \uad00\ub9ac\uc790\uac00 GitHub \uc5d0 \uc62c\ub9ac\uae30 \uc804\uc5d0 \uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce5c\ub2e4. \ud654\uba74 \uc124\uc815\uc5d0\uc11c\ub294 \ubc14\uafb8\uc9c0 \uc54a\ub294\ub2e4.
+  // \uc774 \uac12\uc774 \ud56d\uc0c1 \uc774\uae34\ub2e4: \uc608\uc804\uc5d0 \uc774 PC \uc5d0 \uc800\uc7a5\ub41c \ubb38\uad6c(\uc124\uc815 \u00b7 \uad00\ub9ac\uc790 \uc785\ub825)\ub294 \uc77d\uc9c0 \uc54a\ub294\ub2e4. \ube44\uc6b4 \uce78\uc740 \ud654\uba74\uc5d0 \uc548 \ub098\uc628\ub2e4.
+  // key \ub97c \uc8fc\uba74 \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc744 \uadf8 \ud0a4\uc5d0 \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function text(v) {
+    var s = String(v || '').trim().replace(/[,;]+\s*$/, '').trim();
+    return s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim();
+  }
+  function parseBrand(src, names) {
+    var out = {};
+    names.forEach(function (n) { out[n] = ''; });
+    String(src || '').split(/\r?\n/).forEach(function (line) {
+      var m = /^\s*["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*[=:]\s*(.*)$/.exec(line);
+      if (m && Object.prototype.hasOwnProperty.call(out, m[1].toLowerCase())) out[m[1].toLowerCase()] = text(m[2]);
+    });
+    return out;
+  }
+  // blockId: \uae30\ubcf8 APP_BRAND. \uac19\uc740 "\uc774\ub984 = \uac12" \uaf34\uc758 \ub2e4\ub978 \ube14\ub85d(\uc608: Tool Kit APP_POUCH)\ub3c4 \uac19\uc740 \uaddc\uce59\uc73c\ub85c \uc77d\ub294\ub2e4
+  function readBrand(key, names, blockId) {
+    var el = document.getElementById(blockId || 'APP_BRAND'), out = {}, got = null, i, sh = parseBrand(sharedText(blockId || 'APP_BRAND'), names);
+    function over(o) { names.forEach(function (n) { if (sh[n]) o[n] = sh[n]; }); return o; } // \uacf5\uc6a9 \uc124\uc815\uc774 \uc6b0\uc120
+    names.forEach(function (n) { out[n] = ''; });
+    if (el) {
+      out = over(parseBrand(el.textContent, names));
+      if (key) try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      out.from = 'file';
+      return out;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object') for (i = 0; i < names.length; i++) if (typeof got[names[i]] === 'string') out[names[i]] = got[names[i]];
+    over(out);
+    out.from = got ? 'saved' : 'none';
+    return out;
+  }
+  window.PGB_BRAND = { parse: parseBrand, read: readBrand };
+  // \uae30\ubcf8 \uc124\uc815\uac12 \ube14\ub85d (BK 2026-12-23): index.html \uc704\ucabd APP_DEFAULTS \ube14\ub85d (application/json).
+  // \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c [\uae30\ubcf8\uac12 \ub0b4\ubcf4\ub0b4\uae30] \ub85c \ub9cc\ub4e0 \uae00\uc744 \ubd99\uc5ec \ub123\uace0 GitHub \uc5d0 \uc62c\ub9ac\uba74 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc758 \uae30\ubcf8\uac12\uc774 \ub41c\ub2e4.
+  // stamp = \ube14\ub85d \uae00\uc790\uc758 \uc9c0\ubb38. \uc774 PC \uc5d0 \ub0a8\uc740 \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uac19\uc740 stamp \uc77c \ub54c\ub9cc \uc4f0\uace0, \uc0c8 \uae30\ubcf8\uac12\uc774 \uc62c\ub77c\uc624\uba74 \ubb34\uc2dc\ud55c\ub2e4.
+  // \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc740 key \uc5d0 {stamp, data} \ub85c \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(MTS \ub4f1)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; }
+  function readDefaults(key) {
+    var el = document.getElementById('APP_DEFAULTS'), got = null, data = {}, txt;
+    if (el) {
+      txt = sharedText(/toolkit/.test(key || '') ? 'TOOLKIT_DEFAULTS' : 'GUIDE_DEFAULTS').trim() || el.textContent.trim(); var bad = false;
+      if (txt) { try { data = JSON.parse(txt); if (!data || typeof data !== 'object' || Array.isArray(data)) { data = {}; bad = true; } } catch (e) { data = {}; bad = true; } }
+      var o = { stamp: bad ? '' : stampOf(txt), data: data, from: 'file', bad: bad };
+      if (key) try { localStorage.setItem(key, JSON.stringify({ stamp: o.stamp, data: data })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      return o;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object' && got.data && typeof got.data === 'object') return { stamp: String(got.stamp || ''), data: got.data, from: 'saved', bad: false };
+    return { stamp: '', data: {}, from: 'none', bad: false };
+  }
+  // \uc774 PC \uac12(local)\uc744 \uc4f8\uc9c0: \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uc9c0\uae08 \uae30\ubcf8\uac12(stamp) \uc704\uc5d0\uc11c \uc800\uc7a5\ud55c \uac83\ub9cc \uc4f4\ub2e4
+  function fresh(local, stamp) { return !!(local && typeof local === 'object' && (local.__base || '') === (stamp || '')); }
+  // \ub0b4\ubcf4\ub0b4\uae30 \uae00: \uc0ac\ub78c\uc774 \uc77d\uae30 \uc26c\uc6b4 JSON (\ud55c \ub2e8\uacc4 \ub4e4\uc5ec\uc4f0\uae30)
+  function exportText(data) { return JSON.stringify(data, null, 1); }
+  window.PGB_SHARED = { on: Object.keys(SHARED).length > 0, text: sharedText, data: sharedData };
+  window.PGB_DEFAULTS = { read: readDefaults, fresh: fresh, stamp: stampOf, text: exportText };
+})();
+
+;
+// \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12: \ud5c8\ube0c \u00b7 \uacf5\uc815 \ud654\uba74 \u00b7 \uc9dd \uc571 \u00b7 \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \uac19\uc774 \uc4f4\ub2e4 (spec/62 10\uc7a5)
+(function () {
+  // ---- \uc2dc\ud5d8 \uac12 (BK 2026-12-23): \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c \ubc14\uafbc \uac12\uc740 \uc774 PC \uc5d0\uc11c\ub9cc \ubcf4\uc774\ub294 '\uc2dc\ud5d8 \uac12'\uc774\ub2e4 ----
+  // \uc9c0\uae08 \uacf5\uc6a9 \uac12(\uc9c0\ubb38) \uc704\uc5d0\uc11c \ub9cc\ub4e0 \uac83\ub9cc \uc4f0\uc778\ub2e4. \uc0c8 \uacf5\uc6a9 \ud30c\uc77c\uc744 \uc62c\ub9ac\uba74 \uc9c0\ubb38\uc774 \ub2ec\ub77c\uc838 \uc800\uc808\ub85c \ubc84\ub824\uc9c4\ub2e4 \u2192 \uc61b \uac12\uc774 \uc0c8 \uacf5\uc6a9 \uac12\uc744 \uc774\uae30\uc9c0 \uc54a\ub294\ub2e4.
+  //   pgb.test.<\uc774\ub984> = {base, v}   registry(\uba54\ub274) \u00b7 DATA_<\ud30c\uc77c>(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u2026)
+  //   pgb.mts.<\uacf5\uc815>.conf \u00b7 pgb.comm.<\uacf5\uc815> = {\u2026, __base, __src}   __src 'folder' = \ub370\uc774\ud130 \ud3f4\ub354\uc5d0\uc11c \uc77d\uc740 \uc0ac\ubcf8 (\uc2dc\ud5d8 \uac12 \uc544\ub2d8)
+  //   pgb.toolkit.hub = {order, enabled, __base, __test}
+  var TP = 'pgb.test.', SH = ls('pgb.shared') || {};
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; } // applinks.js \uc640 \uac19\uc740 \uc9c0\ubb38
+  function sharedText(id) { return typeof SH[id] === 'string' ? SH[id] : ''; }
+  function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function baseOf(id) { return id.indexOf('DATA_') === 0 ? stampOf(sharedText(id)) : (ls('pgb.guide.defaults') || {}).stamp || ''; }
+  function testGet(id) { var x = ls(TP + id); return x && x.v != null && (x.base || '') === baseOf(id) ? x.v : null; }
+  function testPut(id, v) { try { localStorage.setItem(TP + id, JSON.stringify({ base: baseOf(id), v: v })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ } testBar(); }
+  function testList() {
+    var out = [], i, k, m, v, keys = [];
+    try { for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return out; }
+    keys.sort().forEach(function (k) {
+      if (k.indexOf(TP) === 0) { m = k.slice(TP.length); v = testGet(m); if (v != null) out.push({ key: k, kind: m === 'registry' ? 'registry' : 'data', id: m, name: m === 'registry' ? '\uba54\ub274' : m === 'DATA_WORK_LINK' ? '\uc5c5\ubb34 \uc0ac\uc774\ud2b8' : m.replace(/^DATA_EQP_/, '\uc124\ube44 '
+).replace(/^DATA_NEWCHECK_/, '\uc2e0\uc81c\ud488 \uc810\uac80\ud45c ').replace(/^DATA_/, '').replace('STANDARD', '\ud45c\uc900\uc815\ubcf4').replace('CHECKLIST', '\uccb4\ud06c\ub9ac\uc2a4\ud2b8'), v: v }); return; }
+      m = /^pgb\.mts\.([a-z0-9-]+)\.conf$/.exec(k);
+      if (m) { v = ls(k); if (v && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'mts', id: m[1], name: m[1].toUpperCase() + ' MTS', v: v }); return; }
+      m = /^pgb\.comm\.([a-z0-9-]+)$/.exec(k);
+      if (m) { v = ls(k); if (v && Array.isArray(v.rows) && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'comm', id: m[1], name: m[1].toUpperCase() + ' Commonality', v: v.rows }); return; }
+      if (k === 'pgb.toolkit.hub') { v = ls(k); if (v && v.__test && (v.__base || '') === ((ls('pgb.toolkit.defaults') || {}).stamp || '')) out.push({ key: k, kind: 'hub', id: '', name: 'Tool Kit \ub3c4\uad6c \uc21c\uc11c', v: v }); }
+    });
+    return out;
+  }
+  /** \uc774 \uc571\uc5d0\uc11c \ubcf4\uc774\ub294 \uc2dc\ud5d8 \uac12\ub9cc (Tool Kit = \ub3c4\uad6c \uc21c\uc11c, Guide Book = \ub098\uba38\uc9c0, \ub2e4\ub978 \uc571\uc740 \uc5c6\uc74c) */
+  function mine() { var tk = !!window.TK, gb = !!(window.PGB_APP || document.getElementById('pgb-registry')); return testList().filter(function (x) { return x.kind === 'hub' ? tk : gb && !tk; }); }
+  function testClear() { mine().forEach(function (x) { try { localStorage.removeItem(x.key); } catch (e) { /* \ubb34\uc2dc */ } }); }
+  /** \ub124 \uc571 \ud3f4\ub354 \uc606 \uacf5\uc6a9 \uc124\uc815 \ud30c\uc77c\uc758 \uc0c1\ub300 \uc8fc\uc18c (\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74\uc740 \ub354 \uc548\ucabd \ud3f4\ub354\uc5d0 \uc788\ub2e4) */
+  function settingsHref() { var p = location.pathname; return (/\/apps\/[^/]+\/[^/]*$/.test(p) ? '../../../' : /\/modules\/[^/]*$/.test(p) ? '../../' : '../') + 'Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); } // \uc6f9\uc5d0\uc11c\ub294 \ub298 \uc0c8 \ud30c\uc77c\uc744 \uc5f0\ub2e4
+  // ---- [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5] (BK 2026-12-24): \uc2dc\ud5d8 \uac12\uc744 \uc9c0\uae08 \uacf5\uc6a9 \uac12\uc5d0 \ud569\uccd0 settings.json \ud558\ub098\ub85c \ubc1b\ub294\ub2e4. \ud45c \u00b7 \uac8c\uc2dc\ud310\uc740 \uc6d0\ub798 \uc774\ub984\uc758 \ud30c\uc77c\ub85c \ub530\ub85c ----
+  /** settings.json \uc758 \uae00 \u2192 \uc571\uc774 \uc77d\ub294 \ube14\ub85d \uae00\uc790 */
+  function toBlocks(o) {
+    var out = {}, g = o.guide || {}, tk = o.toolkit || {}, k;
+    function lines(x) { return Object.keys(x || {}).map(function (n) { return n + ' = ' + String(x[n] == null ? '' : x[n]).replace(/[\r\n]+/g, ' ').trim(); }).join('\n'); }
+    if (o.brand) out.APP_BRAND = lines(o.brand);
+    if (o.pouch) out.APP_POUCH = lines(o.pouch);
+    for (k in g) { out.GUIDE_DEFAULTS = JSON.stringify(g); break; }
+    if (tk.hub) out.TOOLKIT_DEFAULTS = JSON.stringify({ toolkit: tk });
+    return out;
+  }
+  function parseSet(t) { try { var o = JSON.parse(String(t || '').replace(/^\uFEFF/, '') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function fileOf(id) { var n = id.replace(/^DATA_/, ''); return { WORK_LINK: 'Work_link.csv', SOP: 'SOP.json', STANDARD: 'Standard.json', CHECKLIST: 'Checklist.json' }[n] || n.toLowerCase() + '.csv'; }
+  /** \uc9c0\uae08 settings.json(\uae00) + \uc2dc\ud5d8 \uac12 \u2192 { json, took: [\uc774\ub984], files: [{name, text}] } */
+  function merge(base, list) {
+    var o = JSON.parse(JSON.stringify(base || {})), took = [], files = [], g = o.guide || {}, k;
+    list.forEach(function (x) {
+      var before = JSON.stringify([g, o.toolkit]), v;
+      if (x.kind === 'data') { files.push({ name: fileOf(x.id), text: (/json$/.test(fileOf(x.id)) ? '' : '\ufeff') + String(x.v).replace(/^\uFEFF/, '') }); took.push(x.name); return; }
+      if (x.kind === 'registry') { g.registry = JSON.parse(JSON.stringify(x.v)); delete g.registry.updated_by; }
+      else if (x.kind === 'mts') { v = {}; for (k in x.v) if (k.slice(0, 2) !== '__') v[k] = x.v[k]; (g.mts = g.mts || {})[x.id] = v; }
+      else if (x.kind === 'comm') (g.comm = g.comm || {})[x.id] = x.v;
+      else if (x.kind === 'hub') (o.toolkit = o.toolkit || {}).hub = { order: x.v.order, enabled: x.v.enabled };
+      if (JSON.stringify([g, o.toolkit]) !== before) took.push(x.name);
+    });
+    if (Object.keys(g).length) o.guide = g;
+    var top = { type: 'pgb-settings', schema: 1 };
+    for (k in o) if (!(k in top)) top[k] = o[k];
+    return { json: top, took: took, files: files, set: list.some(function (x) { return x.kind !== 'data'; }) };
+  }
+  function give(files) { // \uc5ec\ub7ec \uac1c\uba74 \uc870\uae08\uc529 \ub744\uc6cc \ub0b4\ub824\ubc1b\ub294\ub2e4 (\ud55c\uaebc\ubc88\uc5d0 \ub204\ub974\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \ub4a4\uc758 \uac83\uc744 \ubc84\ub9b0\ub2e4)
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.text], { type: 'application/octet-stream' })); a.download = f.name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }, i * 400);
+    });
+  }
+  /** \uc2dc\ud5d8 \uac12 \uc804\ubd80(\ub124 \uc571)\ub97c \ud30c\uc77c\ub85c \ubc1b\ub294\ub2e4. base \u00b7 extra = \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \ub118\uae30\ub294 \uac12 */
+  function save(base, force, more) {
+    var m = merge(base || parseSet(sharedText('SETTINGS_JSON')), testList()), out = m.files.slice(), has = {};
+    out.forEach(function (f) { has[f.name] = 1; });
+    (more || []).forEach(function (f) { if (!has[f.name]) out.push(f); });
+    if (m.set || force) out.unshift({ name: 'settings.json', text: JSON.stringify(m.json, null, 2) + '\n' });
+    give(out);
+    return out.map(function (f) { return f.name; });
+  }
+  function saved(names) { return '\ubc1b\uc740 \ud30c\uc77c: ' + names.join(', ') + '\nGitHub\uc758 Settings \ud3f4\ub354\uc5d0 \uc774 \uc774\ub984 \uadf8\ub300\ub85c \uc62c\ub9ac\uba74 \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ub429\ub2c8\ub2e4. (\uc774\ub984\uc5d0 (1)\uc774 \ubd99\uc5c8\uc73c\uba74 \uc9c0\uc6b0\uc138\uc694)'
+; }
+  /** \uc2dc\ud5d8 \uac12\uc774 \uc788\ub294 \ub3d9\uc548 \ud654\uba74 \uc544\ub798 \uac00\uc6b4\ub370\uc5d0 \uc54c\ub824 \uc900\ub2e4 */
+  function testBar() {
+    if (window.PGB_NOSYNC || !document.body) return;
+    try { if (window.top !== window) return; } catch (e) { return; }
+    var old = document.getElementById('pgbTest'), l = mine(), b, a, d;
+    if (old) old.remove();
+    if (!l.length) return;
+    b = document.createElement('div'); b.id = 'pgbTest'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 24px);display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:8px;background:#7a4b00;color:#fff;white-space:pre-line;font:13px/1.4 "Malgun Gothic",system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.25)'
+;
+    var t = document.createElement('span'), names = l.map(function (x) { return x.name; });
+    t.textContent = '\uc2dc\ud5d8 \uc911, \uc774 PC\uc5d0\uc11c\ub9cc \ubcf4\uc784: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' \uc678 ' + (names.length - 3) + '\uac1c' : ''); b.appendChild(t);
+    var css = 'font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap';
+    a = document.createElement('button'); a.type = 'button'; a.id = 'pgbTestGo'; a.textContent = '\uc124\uc815 \ud30c\uc77c \uc800\uc7a5'; a.style.cssText = css;
+    a.addEventListener('click', function () { t.textContent = saved(save()); }); b.appendChild(a);
+    d = document.createElement('button'); d.type = 'button'; d.id = 'pgbTestDrop'; d.textContent = '\uc2dc\ud5d8 \uac12 \ubc84\ub9ac\uae30'; d.style.cssText = css;
+    d.addEventListener('click', function () { if (!d.dataset.sure) { d.dataset.sure = '1'; d.textContent = '\ud55c \ubc88 \ub354 \ub204\ub974\uba74 \ubc84\ub9bd\ub2c8\ub2e4'; return; } testClear(); location.reload(); });
+    b.appendChild(d);
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'complete') testBar(); else window.addEventListener('load', testBar);
+  window.PGB_TEST = { get: testGet, put: testPut, list: testList, clear: testClear, show: testBar, href: settingsHref, blocks: toBlocks, parse: parseSet, merge: merge, save: save, saved: saved, give: give, file: fileOf };
+})();
+
+;
+// \uacb0\uacfc \uc22b\uc790\uc758 \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (BK 2026-12-24): \uacc4\uc0b0 \uc571 \u00b7 Tool Kit \ud654\uba74\ub9c8\ub2e4 [\uc18c\uc218\uc810] \uace0\ub974\uae30. \uc774 PC \uc5d0 \ub0a8\ub294\ub2e4 (pgb.digits \uc758 app \uce78).
+// \uc790\ub3d9 = \uc571\uc774 \uac12 \ud06c\uae30\uc5d0 \ub9de\ucdb0 \uc815\ud55c \uc790\ub9ac\uc218. \ud45c\uc2dc\ub9cc \ubc14\uafb8\uace0, \ud310\uc815\uacfc \uacc4\uc0b0\uc740 \ub298 \ubc18\uc62c\ub9bc \uc804 \uac12\uc73c\ub85c \ud55c\ub2e4.
+(function () {
+  var K = 'pgb.digits', ID = window.TK && window.TK.id ? window.TK.id : (/\/apps\/(.+?)\.html/.exec(location.pathname) || [])[1] || '';
+  function all() { try { return JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) { return {}; } }
+  var cur = null;
+  function get(sub) { cur = cur || all().app || {}; var v = cur[ID + (sub || '')]; return Number.isInteger(v) && v >= 0 && v <= 6 ? v : null; }
+  function set(v, sub) {
+    var o = all(), k = ID + (sub || ''); o.app = o.app || {};
+    if (v == null) delete o.app[k]; else o.app[k] = v;
+    cur = o.app;
+    try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00: \uc774 \ud654\uba74\uc5d0\uc11c\ub9cc */ }
+  }
+  /** \uace0\ub978 \uc790\ub9ac\uc218\uac00 \uc788\uc73c\uba74 \uadf8 \uc790\ub9ac\uc218, \uc5c6\uc73c\uba74 auto. \uc6d0\ub798 \uc815\uc218\uc778 \uac12(\uac1c\uc218 \u00b7 \uce35\uc218)\uc740 \uadf8\ub300\ub85c \ub454\ub2e4 */
+  function n(v, auto, sub) { var d = get(sub); return d == null || (auto === 0 && Number.isInteger(v)) ? auto : d; }
+  /** \uace0\ub974\uae30 \uce78. redraw = \uac12\uc774 \ubc14\ub00c\uba74 \ub2e4\uc2dc \uadf8\ub9ac\ub294 \ud568\uc218 */
+  function pick(redraw, sub, label) {
+    var l = document.createElement('label'), s = document.createElement('select');
+    l.className = 'pgb-dig'; l.title = '\uacb0\uacfc \uc22b\uc790\uc758 \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (\uc774 PC\uc5d0 \ub0a8\uc74c, \ud310\uc815\uc740 \ubc18\uc62c\ub9bc \uc804 \uac12)';
+    l.appendChild(document.createTextNode((label || '\uc18c\uc218\uc810') + ' '));
+    s.setAttribute('data-dig', sub || '');
+    ['\uc790\ub3d9', 0, 1, 2, 3, 4, 5, 6].forEach(function (x, i) { var o = document.createElement('option'); o.value = i ? x : ''; o.textContent = i ? x + '\uc790\ub9ac' : x; s.appendChild(o); });
+    s.value = get(sub) == null ? '' : get(sub);
+    s.addEventListener('change', function () { set(s.value === '' ? null : +s.value, sub); redraw(); });
+    l.appendChild(s);
+    return l;
+  }
+  window.PGB_NUM = { get: get, set: set, n: n, pick: pick };
+})();
+
+;
+// Tool Kit \uacf5\ud1b5 (\ubaa8\ub4c8 \uc2a4\ud06c\ub9bd\ud2b8\ubcf4\ub2e4 \uba3c\uc800): \uc608\uc804 \uc800\uc7a5 \ud0a4(et.*)\ub97c \uc0c8 \ud0a4(pgb.toolkit.*)\ub85c \ud55c \ubc88 \uc62e\uae34\ub2e4 (spec/62 3\uc7a5: \uc800\uc7a5 \ud0a4 pgb. \uc811\ub450\uc5b4)
+(function () {
+  var MAP = { 'et.theme': 'pgb.toolkit.theme', 'et.hub.settings': 'pgb.toolkit.hub', 'et.pouchtime.dataset': 'pgb.toolkit.pouch',
+    'et.ladder.draft': 'pgb.toolkit.ladder.draft', 'et.ladder.presets': 'pgb.toolkit.ladder.presets', 'et.calcKeysCollapsed': 'pgb.toolkit.calcKeys',
+    'et.et10.userWords': 'pgb.toolkit.et10.userWords', 'et.et10.userPatterns': 'pgb.toolkit.et10.userPatterns' };
+  try {
+    Object.keys(MAP).forEach(function (k) {
+      var v = localStorage.getItem(k);
+      if (v !== null && localStorage.getItem(MAP[k]) === null) localStorage.setItem(MAP[k], v);
+    });
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+// \ub3c4\uad6c \uc21c\uc11c (BK 2026-12-22 \uc0c8 \uc21c\uc11c 10\uac1c): \uc608\uc804 \uc21c\uc11c\uac00 \uc800\uc7a5\ub3fc \uc788\uc73c\uba74 \ud55c \ubc88\ub9cc \uc0c8 \uae30\ubcf8 \uc21c\uc11c\ub85c \ubc14\uafbc\ub2e4. \ucf1c\uace0 \ub048 \uac12\uc740 \uadf8\ub300\ub85c
+(function () {
+  try {
+    var k = 'pgb.toolkit.hub', x = JSON.parse(localStorage.getItem(k) || 'null');
+    if (x && x.v !== 2 && window.TK && window.TK.tools) {
+      x.order = window.TK.tools.map(function (t) { return t.id; }); x.v = 2;
+      localStorage.setItem(k, JSON.stringify(x));
+    }
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+// \uae30\ubcf8 \uc124\uc815\uac12 (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_DEFAULTS \uc758 toolkit.hub = {order, enabled}.
+// \uad00\ub9ac\uc790\uac00 \uc0c8 \uae30\ubcf8\uac12\uc744 \uc62c\ub9ac\uba74(\uc9c0\ubb38 stamp \uac00 \ubc14\ub00c\uba74) \uc774 PC \uc5d0 \ub0a8\uc740 \ub3c4\uad6c \uc21c\uc11c \u00b7 \ucf1c\uc9d0\uc740 \ud55c \ubc88 \uc0c8 \uae30\ubcf8\uac12\uc73c\ub85c \ubc14\ub010\ub2e4.
+// \uacf5\uc6a9 \uc21c\uc11c\uac00 \uc5c6\uc73c\uba74 \uac01\uc790 \ubc14\uafbc \uc21c\uc11c\ub97c \uadf8 PC \uc5d0\uc11c \uc4f0\uace0, \uc788\uc73c\uba74 \ubaa8\ub450 \uacf5\uc6a9 \uc21c\uc11c\ub97c \ubcf8\ub2e4 (\uad00\ub9ac\uc790\uac00 \uc2dc\ud5d8 \uc911\uc778 PC \ub9cc \uc608\uc678, BK 2026-12-23)
+(function () {
+  try {
+    if (!window.PGB_DEFAULTS) return;
+    var D = window.PGB_DEFAULTS.read('pgb.toolkit.defaults'), k = 'pgb.toolkit.hub';
+    window.TKBASE = D.stamp;
+    var def = D.data && D.data.toolkit && D.data.toolkit.hub, x = JSON.parse(localStorage.getItem(k) || 'null');
+    window.TKDEF = !!(def && Array.isArray(def.order) && def.enabled && typeof def.enabled === 'object'); // \uacf5\uc6a9 \uc21c\uc11c\uac00 \uc788\uc73c\uba74 \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12\ub9cc \uadf8\ubcf4\ub2e4 \uc6b0\uc120
+    if (window.PGB_DEFAULTS.fresh(x, D.stamp) && (!window.TKDEF || x.__test)) return;
+    if (def && Array.isArray(def.order) && def.enabled && typeof def.enabled === 'object') x = { order: def.order.slice(), enabled: def.enabled, v: 2 };
+    if (!x) return;
+    x.__base = D.stamp; localStorage.setItem(k, JSON.stringify(x));
+  } catch (e) { /* \uc800\uc7a5\uc18c\ub97c \uc4f8 \uc218 \uc5c6\ub294 \ud658\uacbd */ }
+})();
+
+;
+// Tool Kit \ub3c4\uad6c \uc544\uc774\ucf58 \u00b7 \uc0c9 (BK 2026-12-22: \ubc88\ud638 \ub300\uc2e0 \ub0b4\uc6a9\uc5d0 \ub9de\ub294 \uadf8\ub9bc\uacfc \uc0c9, Main \uce74\ub4dc\uc640 \uac19\uc740 \ubaa8\uc591)
+// \uc0c9 \ubb36\uc74c: data = \ub370\uc774\ud130 \ubd84\uc11d, image = \uc774\ubbf8\uc9c0, calc = \uacc4\uc0b0 \u00b7 \ub2e8\uc704, life = \uc0dd\ud65c
+(function () {
+  var S = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  window.TK_ICONS = {
+    'ET-06': { g: 'data', svg: S('<path d="M3 20h18"/><path d="M4 17c2.5 0 3.5-11 8-11s5.5 11 8 11"/><path d="M12 6v14" stroke-dasharray="2 2"/>') },
+    'ET-07': { g: 'data', svg: S('<path d="M3 20h18"/><rect x="5" y="9" width="4" height="8" rx="1"/><rect x="15" y="5" width="4" height="12" rx="1"/><path d="M7 6v3M7 17v2M17 3v2M17 17v2"/>') },
+    'ET-11': { g: 'data', svg: S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/>'
+) },
+    'ET-05': { g: 'data', svg: S('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>') },
+    'ET-09': { g: 'image', svg: S('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 7v1.6M12 15.4V17M7 12h1.6M15.4 12H17"/>') },
+    'ET-01': { g: 'calc', svg: S('<rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.4"/>') },
+    'ET-02': { g: 'calc', svg: S('<path d="M4 8h14l-3-3M20 16H6l3 3"/>') },
+    'ET-03': { g: 'calc', svg: S('<ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>') },
+    'ET-14': { g: 'life', svg: S('<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2.5M16 17v2.5"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>') },
+    'ET-12': { g: 'life', svg: S('<path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"/>') },
+    'ET-10': { g: 'image', svg: S('<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 10h8M8 14h5"/>') }
+  };
+})();
+
+;
+
+(function(){'use strict';var $=function(id){return document.getElementById(id)};var apps=[
+{id:'ET-06',name:'Statistical Analysis',desc:'\uc5ec\ub7ec \uc22b\uc790 \uc5f4 \uc694\uc57d \u00b7 \uc120\ud0dd \uc5f4 \uc0c1\uc138 \ubd84\uc11d \u00b7 \uadf8\ub798\ud504 \uc774\ubbf8\uc9c0 \ubcf5\uc0ac',file:'modules/et-06-statistical-analysis.html',ready:true},
+{id:'ET-07',name:'Data Comparison',desc:'\ub450 \uc5f4\u00b7\ub2e4\uc911 \uc5f4\u00b7\uadf8\ub8f9 \ube44\uad50 \u00b7 6\uc885 \uadf8\ub798\ud504',file:'modules/et-07-data-comparison.html',ready:true},
+{id:'ET-11',name:'Dummy Data Generator',desc:'\ub2e4\uc911 \ud2b9\uc131 \u00b7 11\uc885 \ubd84\ud3ec \u00b7 \uae30\ubcf8 \ud1b5\uacc4 \u00b7 CSV/\ud074\ub9bd\ubcf4\ub4dc',file:'modules/et-11-dummy-data-generator.html',ready:true},
+{id:'ET-05',name:'Excel Data Processor',desc:'\uc5f4 \uc120\ud0dd, \ud544\ud130, \uceec\ub7fc \ub9e4\ud551, \ud30c\uc77c \ud1b5\ud569',file:'modules/et-05-excel-data-processor.html',ready:true},
+{id:'ET-09',name:'Image Metrology',desc:'PC \uac00\ub85c\ud615 \uacc4\uce21 \u00b7 \uae38\uc774/\uba74\uc801 \uc624\ubc84\ub808\uc774 \u00b7 \uc194\ub354\ubcfc \uc77c\uad04 \ubd84\uc11d \u00b7 \uba85\uc554 \ud504\ub85c\ud30c\uc77c',file:'modules/et-09-image-metrology.html',ready:true},
+{id:'ET-01',name:'Engineering Calculator',desc:'\uc77c\ubc18 \uacf5\ud559\uc6a9 \uacc4\uc0b0',file:'modules/et-01-engineering-calculator.html',ready:true},
+{id:'ET-02',name:'Unit Converter',desc:'\uacf5\ud559 \ubc0f \ubc18\ub3c4\uccb4 \ub2e8\uc704 \ubcc0\ud658',file:'modules/et-02-unit-converter.html',ready:true},
+{id:'ET-03',name:'Physical Constants',desc:'CODATA \uad8c\uace0 \uc0c1\uc218 \u00b7 \uc774\ub984, \uac12, \ub2e8\uc704 \ubcf5\uc0ac',file:'modules/et-03-physical-constants.html',ready:true},
+{id:'ET-14',name:'Pouch Time',desc:'\ubc84\uc2a4 \ub178\uc120 \uc774\ubbf8\uc9c0 4\uc7a5 \ube60\ub978 \ubcf4\uae30',file:'modules/et-14-pouch-time.html',ready:true},
+{id:'ET-12',name:'Ladder Game',desc:'\ucc38\uac00\uc790 \uba85\ub2e8 \uc800\uc7a5 \u00b7 \uc0c1\ud488 \uc218\ub7c9 \uad00\ub9ac \u00b7 \uc21c\ucc28/\uc120\ud0dd\ud615 \uc560\ub2c8\uba54\uc774\uc158 \uacf5\uac1c',file:'modules/et-12-ladder-game.html',ready:true},
+];var defaults={order:apps.map(function(a){return a.id}),enabled:{}};apps.forEach(function(a){defaults.enabled[a.id]=typeof a.defaultEnabled==='boolean'?a.defaultEnabled:a.ready});var state=loadState();function cloneDefault(){return {order:defaults.order.slice(),enabled:Object.assign({},defaults.enabled
+)}}function loadState(){try{var x=JSON.parse(localStorage.getItem('pgb.toolkit.hub')||'null');if(!x||!Array.isArray(x.order)||!x.enabled)return cloneDefault();var valid=apps.map(function(a){return a.id}),order=x.order.filter(function(id,i){return valid.indexOf(id)>=0&&x.order.indexOf(id)===i});valid.
+forEach(function(id){if(order.indexOf(id)<0)order.push(id)});var enabled={};valid.forEach(function(id){enabled[id]=typeof x.enabled[id]==='boolean'?x.enabled[id]:defaults.enabled[id]});return {order:order,enabled:enabled}}catch(e){return cloneDefault()}}function adm(){try{return sessionStorage.getItem
+('pgb.toolkit.admin')==='1'}catch(e){return false}}function save(){try{localStorage.setItem('pgb.toolkit.hub',JSON.stringify({order:state.order,enabled:state.enabled,v:2,__base:window.TKBASE||'',__test:adm()?1:0}));if(window.PGB_TEST)window.PGB_TEST.show()}catch(e){$('settingsSummary').textContent='\uc800\uc7a5 \ubd88\uac00: \ube0c\ub77c\uc6b0\uc800 \uc800\uc7a5\uc18c\ub97c \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.'
+}}function ordered(){return state.order.map(function(id){return apps.find(function(a){return a.id===id})}).filter(Boolean)}function renderGrid(){var g=$('appGrid');g.textContent='';ordered().filter(function(a){return state.enabled[a.id]}).forEach(function(a,k){var link=document.createElement('a'),IC=
+(window.TK_ICONS||{})[a.id]||{};link.className='app tk-g-'+(IC.g||'data');link.href=a.file;var ico=document.createElement('span');ico.className='tk-ico';ico.innerHTML=IC.svg||'';link.appendChild(ico);var tx=document.createElement('span');tx.className='tk-txt';link.appendChild(tx);[['app-name',a.name]
+,['app-desc',a.desc],['app-state',a.state||(a.ready?'':'\uc900\ube44 \uc911')]].forEach(function(v){var s=document.createElement('span');s.className=v[0];s.textContent=v[1];tx.appendChild(s)});if(!a.ready){link.removeAttribute('href');link.style.opacity='.65';link.setAttribute('aria-disabled','true')
+}g.appendChild(link)});if(!g.children.length){var p=document.createElement('p');p.className='muted';p.textContent='\ud65c\uc131\ud654\ub41c \ub3c4\uad6c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4. \uc124\uc815\uc5d0\uc11c \ub3c4\uad6c\ub97c \ucf1c\uc138\uc694.';g.appendChild(p)}}window.TKSET=renderSettings;function renderSettings
+(){var lock=!!window.TKDEF&&!adm();$('resetSettings').disabled=lock;var list=$('settingsList');list.textContent='';var arr=ordered();arr.forEach(function(a,i){var row=document.createElement('div');row.className='setting-row';var title=document.createElement('div');title.innerHTML='';var id=document.createElement
+('span');id.className='setting-id';id.textContent=a.id;var name=document.createElement('span');name.className='setting-title';name.textContent=a.name;var IC=(window.TK_ICONS||{})[a.id]||{},ic=document.createElement('span');ic.className='tk-ico sm tk-g-'+(IC.g||'data');ic.innerHTML=IC.svg||'';title.className
+='tk-rowt';title.appendChild(ic);title.appendChild(id);title.appendChild(name);var label=document.createElement('label');label.className='toggle';var check=document.createElement('input');check.type='checkbox';check.checked=!!state.enabled[a.id];check.disabled=!a.ready||lock;check.setAttribute('aria-label'
+,a.name+' \ucf1c\uae30');check.addEventListener('change',function(){state.enabled[a.id]=check.checked;save();renderGrid();renderSettings()});label.appendChild(check);label.appendChild(document.createTextNode(!a.ready?'\ubbf8\uad6c\ud604':(state.enabled[a.id]?'\ucf1c\uc9d0':'\uaebc\uc9d0')));var controls
+=document.createElement('div');controls.className='setting-controls';[['\u2191',i>0,'\uc704\ub85c \uc774\ub3d9',-1],['\u2193',i<arr.length-1,'\uc544\ub798\ub85c \uc774\ub3d9',1]].forEach(function(c){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent=c[0];b.disabled
+=!c[1]||lock;b.title=c[2];b.setAttribute('aria-label',a.name+' '+c[2]);b.addEventListener('click',function(){var j=i+c[3],tmp=state.order[i];state.order[i]=state.order[j];state.order[j]=tmp;save();renderGrid();renderSettings()});controls.appendChild(b)});row.appendChild(title);row.appendChild(label);
+row.appendChild(controls);list.appendChild(row)});var n=apps.filter(function(a){return state.enabled[a.id]}).length;$('settingsSummary').textContent=n+' / '+apps.length+'\uac1c \ucf1c\uc9d0'+(lock?' \u00b7 \uad00\ub9ac\uc790\uac00 \uc815\ud55c \uc21c\uc11c':'')}function openSettings(open){$('settingsPanel'
+).hidden=!open;$('appGrid').hidden=open;document.querySelector('.intro').hidden=open;$('settingsToggle').setAttribute('aria-expanded',String(open));if(open)renderSettings();window.scrollTo(0,0)}var cameIn=false;function route(){openSettings(location.hash==='#/settings')}window.addEventListener('hashchange'
+,route);$('settingsToggle').addEventListener('click',function(){if(location.hash==='#/settings'){$('closeSettings').click()}else{cameIn=true;location.hash='#/settings'}});$('closeSettings').addEventListener('click',function(e){e.preventDefault();if(cameIn){cameIn=false;history.back()}else{location.hash
+='#/'}});$('resetSettings').addEventListener('click',function(){state=cloneDefault();save();renderGrid();renderSettings()});var theme='light';try{theme=localStorage.getItem('pgb.toolkit.theme')==='dark'?'dark':'light'}catch(e){}function applyTheme(t){theme=t==='dark'?'dark':'light';document.documentElement
+.setAttribute('data-theme',theme);$('globalTheme').value=theme;try{localStorage.setItem('pgb.toolkit.theme',theme)}catch(e){}}$('globalTheme').addEventListener('change',function(){applyTheme(this.value)});applyTheme(theme);renderGrid();route();
+})();
+
+;
+// Tool Kit \uacf5\ud1b5 (\ubaa8\ub4c8 \uc2a4\ud06c\ub9bd\ud2b8 \ub2e4\uc74c): 1\ub2e8 \uba38\ub9ac\uae00 \u00b7 \ub3c4\uad6c \uc774\ub984(\uc601\uc5b4, \ubc88\ud638 \uc5c6\uc74c BK 2026-12-22) \u00b7 \uc571 \ubc14\ub85c\uac00\uae30 \u00b7 \ubcf4\uc548 \ubb38\uad6c \u00b7 \uc0ac\uc6a9 \uae30\ub85d
+(function () {
+  var C = window.TK || {}, LS = window.localStorage;
+  function get(k) { try { return JSON.parse(LS.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* \ubb34\uc2dc */ } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // \ud45c\uc2dc \ubb38\uad6c (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_BRAND \ub9cc. \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12(pgb.toolkit.appbrand).
+  // \uc608\uc804 \uad00\ub9ac\uc790 \uc785\ub825\uac12(pgb.toolkit.brand) \u00b7 Guide Book \uac12\uc740 \uc4f0\uc9c0 \uc54a\ub294\ub2e4
+  var BR = window.PGB_BRAND ? window.PGB_BRAND.read('pgb.toolkit.appbrand', ['mark', 'org', 'credit']) : { mark: '', org: '', credit: '' };
+  try { LS.removeItem('pgb.toolkit.brand'); } catch (e) { /* \ubb34\uc2dc */ }
+  function brand() { return BR; }
+  var PN = ['route1', 'route2', 'route3', 'route4'];
+  var POUCH = window.PGB_BRAND ? window.PGB_BRAND.read('pgb.toolkit.apppouch', PN, 'APP_POUCH') : {};
+  try { LS.removeItem('pgb.toolkit.pouch.routes'); } catch (e) { /* \ubb34\uc2dc */ } // \uc608\uc804 PC\ubcc4 \uad00\ub9ac\uc790 \uc785\ub825\uac12
+  // \ub3c4\uad6c \uc21c\uc11c \u00b7 \ucf1c\uc9d0 (\uccab \ud654\uba74 \uc124\uc815 pgb.toolkit.hub)
+  function ordered() {
+    var st = get('pgb.toolkit.hub') || {}, order = Array.isArray(st.order) ? st.order : [], en = st.enabled || {};
+    var ids = C.tools.map(function (t) { return t.id; });
+    order = order.filter(function (id) { return ids.indexOf(id) >= 0; });
+    ids.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+    return order.map(function (id) { return C.tools[ids.indexOf(id)]; }).filter(function (t) { return typeof en[t.id] === 'boolean' ? en[t.id] : !t.off; });
+  }
+  var TK = window.TKUI = { get: get, put: put, today: today, brand: brand, pouch: function () { return POUCH; }, ordered: ordered };
+  var top = document.querySelector('.et-global-top, header.top');
+  var hidden = top && (top.hidden || /host=cpkg/.test(location.search));
+  if (top && !hidden) {
+    var b = brand(), m = document.getElementById('tkMark');
+    if (m) { m.textContent = b.mark; m.hidden = !b.mark; }
+    var home = document.querySelector('.tk-brand, .brand-home');
+    if (b.org && home && !document.getElementById('tkOrg')) { var og = document.createElement('span'); og.id = 'tkOrg'; og.className = 'tk-org'; og.textContent = b.org; home.parentNode.insertBefore(og, home.nextSibling); }
+    // \uc571 \uc8fc\uc18c = \uccab \ud654\uba74 index.html \uc704\ucabd APP_LINKS (BK 2026-12-22). \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12, \uc5c6\uc73c\uba74 \ube4c\ub4dc \uae30\ubcf8\uac12
+    var up = C.page === 'hub' ? '' : '../', L = window.PGB_LINKS ? window.PGB_LINKS.read('pgb.toolkit.links', C.apps || {}).all : (C.apps || {});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tk-app]'), function (a) {
+      var u = L[a.getAttribute('data-tk-app')];
+      if (!u) { a.hidden = true; return; }
+      var rel = !/^[a-z]+:/i.test(u) && !/^\//.test(u);
+      a.href = (rel ? up : '') + (window.PGB_LINKS ? window.PGB_LINKS.join(u) : u);
+    });
+    // [\uc0c8 \ud0ed] = \uc9c0\uae08 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c \ud558\ub098 \ub354 (BK 2026-12-24: \uc571 \uc774\ub3d9\uc740 \uac19\uc740 \ud0ed)
+    var ls = document.querySelectorAll('[data-tk-app]'), nt = document.createElement('a');
+    nt.className = 'tk-link tk-new'; nt.id = 'tkNewTab'; nt.target = '_blank'; nt.rel = 'noopener'; nt.title = '\uc774 \ud654\uba74\uc744 \uc0c8 \ud0ed\uc73c\ub85c'; nt.textContent = '\uc0c8 \ud0ed'; nt.href = location.href;
+    nt.addEventListener('click', function () { nt.href = location.href; });
+    if (ls.length) ls[ls.length - 1].parentNode.insertBefore(nt, ls[ls.length - 1].nextSibling);
+  }
+  if (C.page !== 'hub') {
+    var me = null;
+    C.tools.forEach(function (t) { if (t.id === C.id) me = t; });
+    var sel = document.getElementById('toolNavigator');
+    if (sel) {
+      sel.textContent = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '\ub3c4\uad6c \uc120\ud0dd\u2026'; sel.appendChild(o0);
+      ordered().forEach(function (t, i) {
+        var o = document.createElement('option'); o.value = t.file; o.textContent = t.en;
+        if (t.id === C.id) { o.disabled = true; o.textContent += '  (\uc9c0\uae08)'; }
+        sel.appendChild(o);
+      });
+      sel.value = '';
+    }
+    if (me) {
+      document.title = me.en + ' - Tool Kit';
+      var h = document.querySelector('main h1');
+      if (h) {
+        var tn = null;
+        Array.prototype.forEach.call(h.childNodes, function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) tn = n; });
+        if (tn) tn.nodeValue = me.en; else h.appendChild(document.createTextNode(me.en));
+      }
+    }
+    // Pouch Time \ub178\uc120 (BK 2026-12-23): \uccab \ud654\uba74 index.html \uc704\ucabd APP_POUCH \ub9cc. \ub3c4\uad6c \ud654\uba74\uc740 \uccab \ud654\uba74\uc774 \uc77d\uc5b4 \ub454 \uac12
+    if (C.id === 'ET-14') {
+      Array.prototype.forEach.call(document.querySelectorAll('.route-icon-card'), function (btn, i) {
+        var r = POUCH['route' + (i + 1)]; if (!r) return;
+        var f = r.split('|').map(function (x) { return x.trim(); });
+        var s = btn.querySelector('strong'), sm = btn.querySelector('small');
+        if (f[0] && s) s.textContent = f[0];
+        if (f[1] && sm) sm.textContent = f[1];
+        if (f[2] && /^[\w.-]+\.(png|jpe?g)$/i.test(f[2])) btn.setAttribute('data-image', f[2]);
+        btn.setAttribute('data-title', (s ? s.textContent : '') + (sm && sm.textContent ? ' (' + sm.textContent + ')' : ''));
+      });
+    }
+  }
+  // \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (BK 2026-12-24): \ub3c4\uad6c\uac00 window.TKDIG = [[\ub2e4\uc2dc \uadf8\ub9ac\uae30, \uad6c\ubd84, \uc774\ub984], \u2026] \ub97c \ub0b4\ub193\uc73c\uba74 \uc81c\ubaa9 \uc904 \uc624\ub978\ucabd\uc5d0 \uace0\ub974\uae30 \uce78
+  if (window.TKDIG && window.PGB_NUM) {
+    var hd = document.querySelector('main .heading') || document.querySelector('main h1');
+    var dw = document.createElement('span'); dw.className = 'tk-digs'; dw.id = 'tkDigs';
+    window.TKDIG.forEach(function (x) { dw.appendChild(window.PGB_NUM.pick(x[0], x[1], x[2])); });
+    if (hd) hd.appendChild(dw);
+  }
+  // \ub123\uc740 \uc790\ub8cc\uac00 \uc788\uc73c\uba74 \ub098\uac00\uae30 \uc804\uc5d0 \ud55c \ubc88 \ubb3b\ub294\ub2e4 (BK 2026-12-24, \uc571 \uc774\ub3d9\uc774 \uac19\uc740 \ud0ed\uc73c\ub85c \ubc14\ub00c\uc5b4 \uc790\ub8cc\uac00 \uc0ac\ub77c\uc9c8 \uc218 \uc788\uc74c). \uc790\ub8cc\ub294 \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c \uc774 \ud654\uba74\uc5d0\ub9cc \uc788\ub2e4
+  if (['ET-05', 'ET-06', 'ET-07', 'ET-09', 'ET-10'].indexOf(C.id) >= 0) {
+    var has = false;
+    var mark = function (e) { var t = e.target; if (e.type === 'drop' || (t && ((t.type === 'file' && t.files && t.files.length) || (t.tagName === 'TEXTAREA' && t.value.trim())))) has = true; };
+    ['change', 'input', 'drop'].forEach(function (k) { document.addEventListener(k, mark, true); });
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#resetBtn, #clearBtn')) has = false; });
+    window.addEventListener('beforeunload', function (e) { if (has) { e.preventDefault(); e.returnValue = ''; } });
+  }
+  // \uc0ac\uc6a9 \uae30\ub85d (spec/62 4\uc7a5): \ud654\uba74\ubcc4 \uc5f0 \ud69f\uc218 \u00b7 \ub9c8\uc9c0\ub9c9 \ub0a0\uc9dc\ub9cc. \uc785\ub825\uac12 \u00b7 \uce21\uc815\uac12\uc740 \ub0a8\uae30\uc9c0 \uc54a\ub294\ub2e4
+  try {
+    var u = get('pgb.toolkit.usage') || {}, k = C.page === 'hub' ? 'home' : C.id, v = u[k] || [0, ''];
+    u[k] = [v[0] + 1, today()]; put('pgb.toolkit.usage', u);
+  } catch (e) { /* \ubb34\uc2dc */ }
+})();
+
+;
+(function () {
+// SHA-256 (\ubb38\uc790\uc5f4 \u2192 16\uc9c4\uc218). file:// \uc5d0\uc11c\ub3c4 \uac19\uac8c \ub3d9\uc791\ud558\ub3c4\ub85d \uc9c1\uc811 \uad6c\ud604 (crypto.subtle \uc5d0 \uae30\ub300\uc9c0 \uc54a\uc74c).
+const K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+
+function sha256(text) {
+  const msg = new TextEncoder().encode(String(text));
+  const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total);
+  buf.set(msg);
+  buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(len / 0x20000000));
+  dv.setUint32(total - 4, (len << 3) >>> 0);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const W = new Uint32Array(64);
+  const rot = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < total; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = W[i - 15], b = W[i - 2];
+      W[i] = (W[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + W[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10))) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+      const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, '0')).join('');
+}
+
+window.PGB_SHA256 = sha256;
+})();
+// Tool Kit \uccab \ud654\uba74 \u203a \uc124\uc815 \ucd94\uac00 \uce78: \ud45c\uc2dc \ubb38\uad6c \u00b7 \ud30c\uc6b0\uce58 \ub178\uc120 \uc774\ub984 \u00b7 \uc0ac\uc6a9 \uae30\ub85d \u00b7 \uac1c\uc120 \uc694\uccad \u00b7 \uc815\ubcf4
+(function () {
+  var C = window.TK || {}, U = window.TKUI, box = document.getElementById('tkMore');
+  if (!U || !box) return;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function download(name, text) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  }
+  var FB = 'pgb.toolkit.fb.mine';
+  function user() { return U.get('pgb.user') || {}; }
+  function usageRows() {
+    var u = U.get('pgb.toolkit.usage') || {}, id = user().id || '';
+    var rows = [['\uc885\ub958', '\uc571', '\ud654\uba74', '\ud69f\uc218', '\ub9c8\uc9c0\ub9c9 \ub0a0\uc9dc', '\uc81c\ubaa9', '\ub0b4\uc6a9', '\uc0ac\ub0b4 ID', '\uc571 \ubc84\uc804']];
+    Object.keys(u).sort(function (a, b) { return u[b][0] - u[a][0]; }).forEach(function (k) { rows.push(['\uc0ac\uc6a9', 'Tool Kit', k, u[k][0], u[k][1], '', '', id, C.ver]); });
+    (U.get(FB) || []).forEach(function (f) { rows.push(['\uac1c\uc120 \uc694\uccad', 'Tool Kit', f.target, '', f.date, f.title, f.body, id, C.ver]); });
+    return rows;
+  }
+  function name(id) { var n = id; C.tools.forEach(function (t) { if (t.id === id) n = t.en; }); return id === 'home' ? 'Home' : n; }
+  // \uc124\uc815 \uc624\ub978\ucabd \uce78 (BK 2026-12-22): 3. \uac1c\uc120 \uc694\uccad(\ub204\uad6c\ub098) \u00b7 4. \uad00\ub9ac\uc790 \ubaa8\ub4dc(\uc0ac\uc6a9 \uae30\ub85d \u00b7 \uc62c\ub9ac\uae30 \uc804\uc5d0 \uace0\uce58\ub294 \uac12 \ud45c) \u00b7 \ub9e8 \uc544\ub798 \ubc84\uc804 \ud55c \uc904
+  // \uad00\ub9ac\uc790 \ube44\ubc00\ubc88\ud638 = Guide Book \u00b7 Main \uacfc \uac19\uc74c. \uc800\uc7a5\uc18c\uc5d0\ub294 \ud574\uc2dc\ub9cc (sha256('pgb.admin:' + \ube44\ubc00\ubc88\ud638)), \uc2e4\uc218 \ubc29\uc9c0\uc6a9 \uc7a0\uae08
+  var PIN = 'a1fb4e703a9ef1fa4936801721ff285a97ac85330856674412e054892afe6972', K_ADM = 'pgb.toolkit.admin';
+  function admOn() { try { return sessionStorage.getItem(K_ADM) === '1'; } catch (e) { return false; } }
+  function setAdm(on) { try { if (on) sessionStorage.setItem(K_ADM, '1'); else sessionStorage.removeItem(K_ADM); } catch (e) { /* \ubb34\uc2dc */ } render(); if (window.TKSET) window.TKSET(); }
+  function render() {
+    var b = U.brand(), pz = U.pouch();
+    var u = U.get('pgb.toolkit.usage') || {}, fb = U.get(FB) || [], on = admOn();
+    var top = Object.keys(u).sort(function (a, c) { return u[c][0] - u[a][0]; }).slice(0, 8);
+    var h = '<div class="tk-card"><h3 class="tk-sec">3. \uac1c\uc120 \uc694\uccad</h3><p class="tk-small">\ubd88\ud3b8\ud55c \uc810 \u00b7 \ubc14\ub77c\ub294 \uae30\ub2a5\uc744 \ub0a8\uae30\uba74 \uc774 PC \uc5d0 \uc313\uc785\ub2c8\ub2e4. [\ubcf4\ub0bc \ud30c\uc77c \ub9cc\ub4e4\uae30] \ub85c \ubc1b\uc740 CSV \ub97c \uad00\ub9ac\uc790\uc5d0\uac8c \uc8fc\uc138\uc694.</p>' +
+      '<div class="tk-fb"><select id="tkFbTarget"><option value="home">Home (\uccab \ud654\uba74)</option>' + U.ordered().map(function (t) { return '<option value="' + t.id + '">' + esc(t.en) + '</option>'; }).join('') + '</select>' +
+      '<input id="tkFbTitle" placeholder="\uc81c\ubaa9"><textarea id="tkFbBody" rows="3" placeholder="\ub0b4\uc6a9"></textarea></div>' +
+      '<div class="tk-btns"><button type="button" class="btn" id="tkFbAdd">\ub0a8\uae30\uae30</button><button type="button" class="btn" id="tkUsageCsv">\ubcf4\ub0bc \ud30c\uc77c \ub9cc\ub4e4\uae30 (CSV)</button>' +
+      '<span class="tk-small" id="tkUsageInfo">\ub0a8\uae34 \uc694\uccad ' + fb.length + '\uac74</span></div></div>' +
+      '<div class="tk-card" id="tkAbout"><h3 class="tk-sec">4. \uc815\ubcf4</h3><p><b>Tool Kit</b> v' + esc(C.ver) + ' <span class="tk-small">\u00b7 \ube4c\ub4dc ' + esc(C.built || '') + '</span></p>' + (b.credit ? '<p class="tk-small">' + esc(b.credit) + '</p>' : '') + '</div>' +
+      '<div class="tk-card"><h3 class="tk-sec">5. \uad00\ub9ac\uc790 \ubaa8\ub4dc</h3>';
+    if (!on) {
+      h += '<div class="tk-btns"><input id="tkPin" type="password" inputmode="numeric" autocomplete="off" placeholder="\ube44\ubc00\ubc88\ud638" aria-label="\uad00\ub9ac\uc790 \ube44\ubc00\ubc88\ud638"><button type="button" class="btn" id="tkPinGo">\ucf1c\uae30</button><span class="tk-small" id="tkPinErr"></span></div>'
+;
+    } else {
+      h += '<div class="tk-btns"><button type="button" class="btn" id="tkPinOff">\uad00\ub9ac\uc790 \ubaa8\ub4dc \ub044\uae30</button></div>' +
+        '<h4 class="tk-sub">5-1. \uc0ac\uc6a9 \uae30\ub85d</h4><p class="tk-small">\uc774 PC \uc5d0\uc11c \uc5f0 \ub3c4\uad6c \ud69f\uc218\ub9cc \ub0a8\uc2b5\ub2c8\ub2e4 (\uc785\ub825\uac12 \u00b7 \uce21\uc815\uac12\uc740 \ub0a8\uae30\uc9c0 \uc54a\uc74c). \ubc1b\uc740 CSV \ub294 \uc0ac\ub0b4 GitHub \uc758 data/usage/ \uc5d0 \ubaa8\uc74d\ub2c8\ub2e4.</p>' +
+        '<table class="tk-tbl" id="tkUsage"><tr><th>\ud654\uba74</th><th>\ud69f\uc218</th><th>\ub9c8\uc9c0\ub9c9</th></tr>' +
+        (top.length ? top.map(function (k) { return '<tr><td>' + esc(name(k)) + '</td><td>' + u[k][0] + '</td><td>' + esc(u[k][1]) + '</td></tr>'; }).join('') : '<tr><td colspan="3" class="tk-small">\uc544\uc9c1 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</td></tr>') + '</table>' +
+        '<h4 class="tk-sub">5-2. \ud45c\uc2dc \ubb38\uad6c \u00b7 \ub178\uc120 (\uacf5\uc6a9 \uc124\uc815)</h4><p class="tk-small">\uacf5\uc6a9 \uc124\uc815 \ud654\uba74(Settings/settings.html)\uc5d0\uc11c \uace0\uce58\uace0 [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc73c\ub85c \ubc1b\uc740 settings.json \uc744 Settings \ud3f4\ub354\uc5d0 \uc62c\ub9bd\ub2c8\ub2e4.</p>' +
+        '<table class="tk-tbl" id="tkBrandNow"><tr><th>\ud45c\uc2dc \ubb38\uad6c</th><th>\uc9c0\uae08 \ubcf4\uc774\ub294 \ubb38\uad6c</th></tr>' + [['mark', '\ubcf4\uc548 \ubb38\uad6c (\ubd89\uc740 \uae00\uc528)'], ['org', '\uc18c\uc18d'], ['credit', '\uc81c\uc791 (\uc124\uc815 \u203a \uc815\ubcf4)']
+].map(function (x) { return '<tr><td>' + esc(x[0] + ' \u00b7 ' + x[1]) + '</td><td>' + (b[x[0]] ? esc(b[x[0]]) : '<span class="tk-small">(\ube44\uc5b4 \uc788\uc74c)</span>') + '</td></tr>'; }).join('') + '</table>' +
+        '<table class="tk-tbl" id="tkPouchNow"><tr><th>\ub178\uc120</th><th>\uc774\ub984 | \uc694\uc77c | \uadf8\ub9bc (data/pouch/)</th></tr>' + [1, 2, 3, 4].map(function (n) { var v = pz['route' + n]; return '<tr><td>route' + n + '</td><td>' + (v ? esc(v) : '<span class="tk-small">(\ube44\uc5b4 \uc788\uc74c \u00b7 \uae30\ubcf8\uac12)</span>'
+) + '</td></tr>'; }).join('') + '</table>' +
+        ('<h4 class="tk-sub">5-3. \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ud558\uae30</h4><p class="tk-small">\uad00\ub9ac\uc790 \ubaa8\ub4dc\uc5d0\uc11c \ubc14\uafbc \ub3c4\uad6c \uc21c\uc11c \u00b7 \ucf1c\uc9d0\uc740 \uc774 PC \uc5d0\uc11c\ub9cc ' +
+'\uc2dc\ud5d8\uc73c\ub85c \ubcf4\uc785\ub2c8\ub2e4. [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc73c\ub85c \ubc1b\uc740 settings.json \uc744 Settings \ud3f4\ub354\uc5d0 \uc62c\ub9ac\uba74 \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ub429\ub2c8\ub2e4' +
+'. \uc9c0\uae08 \uacf5\uc6a9 \uac12: ') + (window.TKDEF ? '\uc788\uc74c' : '\ube44\uc5b4 \uc788\uc74c (\uc571 \uae30\ubcf8\uac12)') + '</p>' +
+        '<div class="tk-btns"><a class="btn" id="tkDefGo" target="_blank" rel="noopener" href="' + esc(window.PGB_TEST ? window.PGB_TEST.href() : '../Settings/settings.html') + '">\uacf5\uc6a9 \uc124\uc815 \uc5f4\uae30</a></div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+  // \ub9e8 \uc544\ub798 \uc548\uc2ec \ubb38\uad6c (BK 2026-12-22): \uc0ac\ub0b4 \ub370\uc774\ud130\ub97c \ub123\ub294 \uc0ac\ub78c\uc774 \uc77d\ub294 \ub9d0
+  function foot() { var f = document.getElementById('tkFoot'); if (f) f.textContent = '\uc624\ud504\ub77c\uc778 \uc804\uc6a9: \ub123\uc740 \ud30c\uc77c\uacfc \uac12\uc740 \uc774 PC \ube0c\ub77c\uc6b0\uc800 \uc548\uc5d0\uc11c\ub9cc \ucc98\ub9ac\ub418\uace0, \uc5b4\ub5a4 \uc11c\ubc84\ub85c\ub3c4 \ubcf4\ub0b4\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.'
+; } // \ubc84\uc804 \u00b7 \uc81c\uc791\uc740 \uc124\uc815 \u203a 4. \uc815\ubcf4 (BK 2026-12-23)
+  box.addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'tkPinGo') { tryPin(); return; }
+    if (id === 'tkPinOff') { setAdm(false); return; }
+    if (id === 'tkFbAdd') {
+      var ti = document.getElementById('tkFbTitle').value.trim(), bo = document.getElementById('tkFbBody').value.trim();
+      if (!ti && !bo) return;
+      var fb = U.get(FB) || [];
+      fb.push({ target: document.getElementById('tkFbTarget').value, title: ti, body: bo, date: U.today() }); U.put(FB, fb); render();
+    } else if (id === 'tkUsageCsv') {
+      download('usage_' + (user().id || 'anon') + '_' + U.today().replace(/-/g, '') + '.csv', usageRows().map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n');
+    }
+  });
+  function tryPin() {
+    var v = document.getElementById('tkPin').value.trim();
+    if (window.PGB_SHA256 && window.PGB_SHA256('pgb.admin:' + v) === PIN) setAdm(true);
+    else { document.getElementById('tkPinErr').textContent = '\ube44\ubc00\ubc88\ud638\uac00 \ub9de\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.'; document.getElementById('tkPin').select(); }
+  }
+  box.addEventListener('keydown', function (e) { if (e.target.id === 'tkPin' && e.key === 'Enter') tryPin(); });
+  render(); foot();
+})();
+
+;window.__tkReady = Date.now();
+
+</script>
+</body>
+</html>

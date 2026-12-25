@@ -1,0 +1,42 @@
+{
+  "type": "product",
+  "schema": 1,
+  "id": "TST010",
+  "title": "예시 SiP 14x10",
+  "process": [
+    "SMT",
+    "SBA"
+  ],
+  "version": "1.0",
+  "updated": "2026-12-05 10:00",
+  "updated_by": "test02",
+  "origin": "sample",
+  "status": "active",
+  "values": {
+    "stage": "시양산",
+    "pkg_type": "SiP",
+    "body_x": {
+      "nom": 14.0,
+      "tp": 0.1,
+      "tm": 0.1
+    },
+    "body_y": {
+      "nom": 10.0,
+      "tp": 0.1,
+      "tm": 0.1
+    },
+    "smt_size": [
+      "0402",
+      "1005"
+    ],
+    "smt_count": 38,
+    "ball_pitch": 0.4,
+    "ball_size": {
+      "nom": 250,
+      "tp": 15,
+      "tm": 15
+    },
+    "ball_material": "COM-MAT-002",
+    "pad_type": "SMD"
+  }
+}

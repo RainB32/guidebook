@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>네 앱 공용 설정</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%235b6675'/%3e%3cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M7 11h18M7 21h18'/%3e%3cg fill='%23fff'%3e%3ccircle cx='20' cy='11' r='3.6'/%3e%3ccircle cx='12' cy='21' r='3.6'/%3e%3c/g%3e%3c/svg%3e">
+<meta name="color-scheme" content="light">
+<style>
+body { margin: 0; background: #f6f7f9; color: #20252c; font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 24px 48px; }
+h1 { font-size: 22px; margin: 0 0 6px; } h2 { font-size: 16px; margin: 24px 0 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #dfe3e8; padding: 7px 10px; text-align: left; overflow-wrap: anywhere; }
+th { width: 260px; font-weight: 600; background: #f0f2f5; } 
+.btns { margin: 10px 0 0; } button { font: inherit; padding: 6px 14px; border: 1px solid #1f5fa8; border-radius: 6px; background: #1f5fa8; color: #fff; cursor: pointer; }
+.sub { padding: 4px 12px; background: #fff; color: #20252c; border-color: #c3cad3; }
+button:disabled { background: #e3e7ec; border-color: #d3d9e0; color: #69727e; cursor: default; }
+header { position: sticky; top: 0; background: #f6f7f9; padding: 12px 0; border-bottom: 1px solid #dfe3e8; } header p { margin: 4px 0 0; }
+input:not([type=file]) { box-sizing: border-box; width: 100%; font: inherit; padding: 6px 8px; border: 1px solid #c3cad3; border-radius: 6px; } #msg { white-space: pre-line; margin-left: 8px; }
+.no { color: #69727e; font-weight: 400; } .ok { color: #1b7a3d; } .bad { color: #b3261e; }
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 44921, c: 1024, h: 'b8540c7b5dedcf0e9cf12ced24040eb1b781c599a836236bd46227ade55ba20d180abcae4811221fb5d0d4924014eb08bd7a8cb9c2b58ef1311cfca4e072d7cbc23ca2d14e50ee76c3d817514ca8196357f8efb83e8075156be698066a123a8f5f26228193879b01577846f3deb065992803205596b155b85b7782f69a8ac8a4' +
+    '3bbdcb1079c3dd9c79471ee3934f3b678825ef292d02d2a48e8d39cb996f14b9e4ff1138c74fe609c6a064195eb792fd' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__setReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__setReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<main>
+<header><h1>네 앱 공용 설정</h1>
+<p>Settings 폴더에 아래 이름의 파일을 두면 모든 사람의 Main · Guide Book · Line Tour · Tool Kit 에 똑같이 적용됩니다.</p>
+<p class="btns"><button type="button" id="save" disabled>설정 파일 저장</button> <span id="msg" role="status"></span></p></header>
+<h2>파일 상태</h2>
+<table id="data"></table>
+<p class="btns"><button type="button" id="pick" class="sub"></button> <span id="how" class="no"></span><input type="file" id="files" multiple hidden></p>
+<h2>표시 문구</h2>
+<table id="brand"></table>
+<h2>메뉴 · MTS · Commonality · 도구 순서</h2>
+<p>각 앱의 관리자 모드에서 고치고 화면으로 확인한 뒤 [설정 파일 저장]을 누릅니다.</p>
+<table id="defs"></table>
+<h2>Pouch Time 노선</h2>
+<table id="pouch"></table>
+</main>
+
+<script data-main>
+window.PGB_NOSYNC = true;
+window.SET_FILES = [{"f":"settings.json","kind":"set","use":"\ud45c\uc2dc \ubb38\uad6c \u00b7 \ub178\uc120 \u00b7 \uba54\ub274 \u00b7 MTS \u00b7 Commonality \u00b7 \ub3c4\uad6c \uc21c\uc11c"},{"f":"Work_link.csv","kind":"csv","use":"\uc5c5\ubb34 \uc0ac\uc774\ud2b8","head":["\ubb36\uc74c","\uc774\ub984"
+,"\uc8fc\uc18c","\uc124\uba85"]},{"f":"eqp_bl.csv","kind":"csv","use":"BL \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_saw.csv","kind":"csv","use":"SAW \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f"
+:"eqp_smt.csv","kind":"csv","use":"SMT \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_da.csv","kind":"csv","use":"DA \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_wb.csv","kind":"csv","use":"WB \uc124\ube44"
+,"head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_fcm.csv","kind":"csv","use":"FCM \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_uf.csv","kind":"csv","use":"UF \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778"
+,"\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_c-md.csv","kind":"csv","use":"C-MD \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_t-md.csv","kind":"csv","use":"T-MD \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]
+},{"f":"eqp_mk.csv","kind":"csv","use":"MK \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_sba.csv","kind":"csv","use":"SBA \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_ss.csv","kind":"csv","use"
+:"SS \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"eqp_shd.csv","kind":"csv","use":"SHD \uc124\ube44","head":["\uc124\ube44\uba85","\ub77c\uc778","\ubaa8\ub378","\uc124\uba85"]},{"f":"newcheck_sba.csv","kind":"csv","use":"SBA \uc2e0\uc81c\ud488 \uc810\uac80\ud45c"
+,"head":["#","\ud56d\ubaa9","\ub2e8\uc704","LSL","Target","USL","\ube44\uace0"]},{"f":"newcheck_ss.csv","kind":"csv","use":"SS \uc2e0\uc81c\ud488 \uc810\uac80\ud45c","head":["#","\ud56d\ubaa9","\ub2e8\uc704","LSL","Target","USL","\ube44\uace0"]},{"f":"newcheck_smt.csv","kind":"csv","use":"SMT \uc2e0\uc81c\ud488 \uc810\uac80\ud45c"
+,"head":["#","\ud56d\ubaa9","\ub2e8\uc704","LSL","Target","USL","\ube44\uace0"]},{"f":"newcheck_mk.csv","kind":"csv","use":"MK \uc2e0\uc81c\ud488 \uc810\uac80\ud45c","head":["#","\ud56d\ubaa9","\ub2e8\uc704","LSL","Target","USL","\ube44\uace0"]},{"f":"SOP.json","kind":"board","use":"SOP"},{"f":"Standard.json"
+,"kind":"board","use":"\ud45c\uc900\uc815\ubcf4"},{"f":"Checklist.json","kind":"board","use":"\uccb4\ud06c\ub9ac\uc2a4\ud2b8"}];
+// \uc571 \uc8fc\uc18c \ube14\ub85d (BK 2026-12-22): \uc138 \uc571(Main \u00b7 Line Tour \u00b7 Tool Kit) \uacf5\ud1b5.
+// index.html \uc704\ucabd <script type="text/plain" id="APP_LINKS"> \uc548\uc5d0 "\uc774\ub984 = \uc8fc\uc18c" \ub97c \ud55c \uc904\uc529 \uc801\ub294\ub2e4.
+// \uba54\ubaa8\uc7a5\uc5d0\uc11c \uace0\uce58\ub2e4 \ub530\uc634\ud45c \u00b7 \uc27c\ud45c \u00b7 \ucf5c\ub860\uc744 \ube7c\uba39\uac70\ub098 \ub354 \ub123\uc5b4\ub3c4 \uc77d\ud788\uac8c \ub108\uadf8\ub7fd\uac8c \uc77d\ub294\ub2e4 (\uc608\uc804 JSON \ubaa8\uc591\ub3c4 \uc77d\uc74c).
+// \uccab \ud654\uba74(index.html)\uc774 \uc77d\uc740 \uc8fc\uc18c\ub294 \uc774 PC \uc5d0 \ub0a8\uaca8 \ub450\uace0, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+(function () {
+  // ---- \ub124 \uc571 \uacf5\uc6a9 \uc124\uc815 (BK 2026-12-23): \ub124 \ud3f4\ub354 \uc606 Settings/settings.html ----
+  // \uccab \ud654\uba74(APP_BRAND \ube14\ub85d\uc774 \uc788\ub294 \ud654\uba74)\uc774 \uadf8 \ud654\uba74\uc744 \uc228\uc740 \ucc3d(iframe)\uc73c\ub85c \uc5f0\ub2e4. \uadf8 \ud654\uba74\uc774 \uac19\uc740 \ud3f4\ub354\uc758 settings.json \u00b7 Work_link.csv \u00b7 eqp_*.csv \u2026 \ub97c \uc77d\uc5b4 \uae00\uc790\ub97c \ub118\uaca8 \uc8fc\uba74 \uc774 PC \uc5d0 \ub0a8\uae34\ub2e4.
+  // \ubc1b\uc740 \uae00\uc790\uac00 \uc9c0\ub09c\ubc88\uacfc \ub2e4\ub974\uba74 \ud55c \ubc88\ub9cc \ub2e4\uc2dc \uc5f4\uc5b4 \ubc14\ub85c \ubc18\uc601\ud55c\ub2e4. \uacf5\uc6a9 \uc124\uc815\uc5d0 \uc801\uc740 \uac12\uc774 index.html \uac12\ubcf4\ub2e4 \uc6b0\uc120\uc774\uace0, \ube44\uc6b4 \uce78\uc740 index.html \uac12\uc744 \uc4f4\ub2e4.
+  // \ud30c\uc77c\uc774 \uc5c6\uc73c\uba74 \uc544\ubb34 \uc77c\ub3c4 \uc5c6\ub2e4 (\uc571\ub9c8\ub2e4 index.html \uac12 \uadf8\ub300\ub85c).
+  var SK = 'pgb.shared', SHARED = {};
+  try { SHARED = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { SHARED = {}; }
+  function sharedText(id) { return typeof SHARED[id] === 'string' ? SHARED[id] : ''; }
+  // \uacf5\uc6a9 \uc790\ub8cc \ud30c\uc77c(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u00b7 SOP \u2026)\uc740 DATA_<\ud30c\uc77c \uc774\ub984> \ube14\ub85d (BK 2026-12-23: \ud3f4\ub354\ub97c \uace0\ub974\uc9c0 \uc54a\uc544\ub3c4 \ubaa8\ub450\uc5d0\uac8c \ubcf4\uc774\uac8c)
+  function sharedData(name) { return sharedText('DATA_' + String(name).toUpperCase()); }
+  function sharedSync() {
+    if (window.PGB_NOSYNC || !document.getElementById('APP_BRAND') || window.parent !== window) return;
+    var f = document.createElement('iframe'), got = false, t0 = 0;
+    f.hidden = true; f.title = 'settings'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    function put(o) { // \ub2ec\ub77c\uc84c\uc744 \ub54c\ub9cc \uc800\uc7a5 \u2192 \ub2e4\uc2dc \uc5f4\uae30. \uc800\uc7a5\uc774 \uc548 \ub418\ub294 PC \uc5d0\uc11c\ub294 \ub2e4\uc2dc \uc5f4\uc9c0 \uc54a\ub294\ub2e4 (\ub418\ud480\uc774 \ubc29\uc9c0)
+      var t = JSON.stringify(o);
+      if (t === JSON.stringify(SHARED)) return;
+      try { localStorage.setItem(SK, t); if (localStorage.getItem(SK) === t) location.reload(); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    }
+    function end(o) { if (got) return; got = true; clearTimeout(t0); if (o) put(o); f.remove(); }
+    window.addEventListener('message', function (e) {
+      if (got || e.source !== f.contentWindow || !e.data) return;
+      if (e.data.type === 'pgb-shared-wait') { clearTimeout(t0); t0 = setTimeout(end, 30000); f.dataset.wait = '1'; return; } // \ud30c\uc77c\uc744 \uc77d\ub294 \uc911. \ub05d\ub0b4 \ub2f5\uc774 \uc5c6\uc73c\uba74 \uc9c0\ub09c\ubc88 \uac12 \uadf8\ub300\ub85c
+      if (e.data.type !== 'pgb-shared' || !e.data.blocks) return;
+      var o = {}, k;
+      for (k in e.data.blocks) if (/^[A-Z][A-Z0-9_-]{2,40}$/.test(k) && typeof e.data.blocks[k] === 'string' && e.data.blocks[k].length <= 3000000) o[k] = e.data.blocks[k];
+      (e.data.keep || []).forEach(function (x) { if (typeof SHARED[x] === 'string') o[x] = SHARED[x]; }); // \uc5f0\uacb0\uc774 \ub04a\uaca8 \ubabb \uc77d\uc740 \ud30c\uc77c\uc740 \uc9c0\ub09c\ubc88 \uac12
+      var q = {}; Object.keys(o).sort().forEach(function (x) { q[x] = o[x]; });
+      end(q);
+    });
+    f.addEventListener('load', function () { if (!got && !f.dataset.wait) t0 = setTimeout(function () { end({}); }, 1500); }); // \ud30c\uc77c\uc744 \uce58\uc6e0\uc73c\uba74 \uc608\uc804 \uac12\ub3c4 \ubc84\ub9b0\ub2e4
+    f.src = '../Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); // \uc6f9\uc5d0\uc11c\ub294 \ube0c\ub77c\uc6b0\uc800\uac00 \uc608\uc804 \uae00\uc790\ub97c \uae30\uc5b5\ud574 \ub450\uc9c0 \uc54a\uac8c
+    document.body.appendChild(f);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sharedSync); else sharedSync();
+  function clean(v) {
+    var s = String(v || '').trim();
+    s = s.replace(/[,;]+\s*$/, '').trim();          // \ub05d \uc27c\ud45c
+    s = s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim(); // \uc55e\ub4a4 \ub530\uc634\ud45c (\ud55c\ucabd\ub9cc \uc788\uc5b4\ub3c4)
+    s = s.replace(/\\/g, '/');                          // \uc5ed\uc2ac\ub798\uc2dc \u2192 /
+    if (/^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/|$)/i.test(s) && !/^[a-z]+:\/\//i.test(s)) s = 'https://' + s; // https:// \ube60\uc9d0
+    return s;
+  }
+  function parse(text) {
+    var out = {}, bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (line, n) {
+      var t = line.trim();
+      if (!t || /^[{}\[\]]+,?$/.test(t) || /^(#|\/\/)/.test(t)) return;
+      var m = /^["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*(=|:(?!\/\/))\s*(.*)$/.exec(t);
+      if (!m) { bad.push(n + 1); return; }
+      var v = clean(m[3]);
+      if (v) out[m[1].toLowerCase()] = v; else bad.push(n + 1);
+    });
+    return { links: out, bad: bad };
+  }
+  /** \uc8fc\uc18c + \uadf8 \uc571 \uc548\uc758 \ud654\uba74(hash). \ud3f4\ub354 \uc8fc\uc18c\uba74 index.html \uc744 \ubd99\uc778\ub2e4 */
+  function join(base, hash) {
+    var u = String(base || '');
+    if (!/\.html?(\?|#|$)/i.test(u)) u = u.replace(/\/?$/, '/') + 'index.html';
+    return u + (hash || '');
+  }
+  /** key = \uc800\uc7a5 \ud0a4(\uc608: pgb.linetour.links). \ube14\ub85d\uc774 \uc788\uc73c\uba74 \uc77d\uc5b4\uc11c \uc800\uc7a5, \uc5c6\uc73c\uba74 \uc800\uc7a5\ub41c \uac12. defs = \ube4c\ub4dc \uae30\ubcf8\uac12 */
+  function read(key, defs) {
+    var el = document.getElementById('APP_LINKS'), got = null, res = { links: {}, bad: [], from: 'default' };
+    if (el) {
+      res = parse(el.textContent); res.from = 'file';
+      try { localStorage.setItem(key, JSON.stringify(res.links)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    } else {
+      try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; }
+      if (got && typeof got === 'object') { res.links = got; res.from = 'saved'; }
+    }
+    var all = {};
+    Object.keys(defs || {}).forEach(function (k) { all[k] = defs[k]; });
+    Object.keys(res.links).forEach(function (k) { all[k] = res.links[k]; });
+    res.all = all;
+    return res;
+  }
+  window.PGB_LINKS = { parse: parse, clean: clean, join: join, read: read };
+
+  // ---- \ud45c\uc2dc \ubb38\uad6c \ube14\ub85d APP_BRAND (BK 2026-12-23) ----
+  // index.html \uc704\ucabd <script type="text/plain" id="APP_BRAND"> \uc548\uc5d0 "\uc774\ub984 = \ubb38\uad6c" \ud55c \uc904\uc529 (mark = \ubcf4\uc548 \ubb38\uad6c \u00b7 org = \uc18c\uc18d \u00b7 credit = \uc81c\uc791 \u2026).
+  // \uad00\ub9ac\uc790\uac00 GitHub \uc5d0 \uc62c\ub9ac\uae30 \uc804\uc5d0 \uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce5c\ub2e4. \ud654\uba74 \uc124\uc815\uc5d0\uc11c\ub294 \ubc14\uafb8\uc9c0 \uc54a\ub294\ub2e4.
+  // \uc774 \uac12\uc774 \ud56d\uc0c1 \uc774\uae34\ub2e4: \uc608\uc804\uc5d0 \uc774 PC \uc5d0 \uc800\uc7a5\ub41c \ubb38\uad6c(\uc124\uc815 \u00b7 \uad00\ub9ac\uc790 \uc785\ub825)\ub294 \uc77d\uc9c0 \uc54a\ub294\ub2e4. \ube44\uc6b4 \uce78\uc740 \ud654\uba74\uc5d0 \uc548 \ub098\uc628\ub2e4.
+  // key \ub97c \uc8fc\uba74 \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc744 \uadf8 \ud0a4\uc5d0 \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function text(v) {
+    var s = String(v || '').trim().replace(/[,;]+\s*$/, '').trim();
+    return s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim();
+  }
+  function parseBrand(src, names) {
+    var out = {};
+    names.forEach(function (n) { out[n] = ''; });
+    String(src || '').split(/\r?\n/).forEach(function (line) {
+      var m = /^\s*["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*[=:]\s*(.*)$/.exec(line);
+      if (m && Object.prototype.hasOwnProperty.call(out, m[1].toLowerCase())) out[m[1].toLowerCase()] = text(m[2]);
+    });
+    return out;
+  }
+  // blockId: \uae30\ubcf8 APP_BRAND. \uac19\uc740 "\uc774\ub984 = \uac12" \uaf34\uc758 \ub2e4\ub978 \ube14\ub85d(\uc608: Tool Kit APP_POUCH)\ub3c4 \uac19\uc740 \uaddc\uce59\uc73c\ub85c \uc77d\ub294\ub2e4
+  function readBrand(key, names, blockId) {
+    var el = document.getElementById(blockId || 'APP_BRAND'), out = {}, got = null, i, sh = parseBrand(sharedText(blockId || 'APP_BRAND'), names);
+    function over(o) { names.forEach(function (n) { if (sh[n]) o[n] = sh[n]; }); return o; } // \uacf5\uc6a9 \uc124\uc815\uc774 \uc6b0\uc120
+    names.forEach(function (n) { out[n] = ''; });
+    if (el) {
+      out = over(parseBrand(el.textContent, names));
+      if (key) try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      out.from = 'file';
+      return out;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object') for (i = 0; i < names.length; i++) if (typeof got[names[i]] === 'string') out[names[i]] = got[names[i]];
+    over(out);
+    out.from = got ? 'saved' : 'none';
+    return out;
+  }
+  window.PGB_BRAND = { parse: parseBrand, read: readBrand };
+  // \uae30\ubcf8 \uc124\uc815\uac12 \ube14\ub85d (BK 2026-12-23): index.html \uc704\ucabd APP_DEFAULTS \ube14\ub85d (application/json).
+  // \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c [\uae30\ubcf8\uac12 \ub0b4\ubcf4\ub0b4\uae30] \ub85c \ub9cc\ub4e0 \uae00\uc744 \ubd99\uc5ec \ub123\uace0 GitHub \uc5d0 \uc62c\ub9ac\uba74 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc758 \uae30\ubcf8\uac12\uc774 \ub41c\ub2e4.
+  // stamp = \ube14\ub85d \uae00\uc790\uc758 \uc9c0\ubb38. \uc774 PC \uc5d0 \ub0a8\uc740 \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uac19\uc740 stamp \uc77c \ub54c\ub9cc \uc4f0\uace0, \uc0c8 \uae30\ubcf8\uac12\uc774 \uc62c\ub77c\uc624\uba74 \ubb34\uc2dc\ud55c\ub2e4.
+  // \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc740 key \uc5d0 {stamp, data} \ub85c \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(MTS \ub4f1)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; }
+  function readDefaults(key) {
+    var el = document.getElementById('APP_DEFAULTS'), got = null, data = {}, txt;
+    if (el) {
+      txt = sharedText(/toolkit/.test(key || '') ? 'TOOLKIT_DEFAULTS' : 'GUIDE_DEFAULTS').trim() || el.textContent.trim(); var bad = false;
+      if (txt) { try { data = JSON.parse(txt); if (!data || typeof data !== 'object' || Array.isArray(data)) { data = {}; bad = true; } } catch (e) { data = {}; bad = true; } }
+      var o = { stamp: bad ? '' : stampOf(txt), data: data, from: 'file', bad: bad };
+      if (key) try { localStorage.setItem(key, JSON.stringify({ stamp: o.stamp, data: data })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      return o;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object' && got.data && typeof got.data === 'object') return { stamp: String(got.stamp || ''), data: got.data, from: 'saved', bad: false };
+    return { stamp: '', data: {}, from: 'none', bad: false };
+  }
+  // \uc774 PC \uac12(local)\uc744 \uc4f8\uc9c0: \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uc9c0\uae08 \uae30\ubcf8\uac12(stamp) \uc704\uc5d0\uc11c \uc800\uc7a5\ud55c \uac83\ub9cc \uc4f4\ub2e4
+  function fresh(local, stamp) { return !!(local && typeof local === 'object' && (local.__base || '') === (stamp || '')); }
+  // \ub0b4\ubcf4\ub0b4\uae30 \uae00: \uc0ac\ub78c\uc774 \uc77d\uae30 \uc26c\uc6b4 JSON (\ud55c \ub2e8\uacc4 \ub4e4\uc5ec\uc4f0\uae30)
+  function exportText(data) { return JSON.stringify(data, null, 1); }
+  window.PGB_SHARED = { on: Object.keys(SHARED).length > 0, text: sharedText, data: sharedData };
+  window.PGB_DEFAULTS = { read: readDefaults, fresh: fresh, stamp: stampOf, text: exportText };
+})();
+
+;
+// \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12: \ud5c8\ube0c \u00b7 \uacf5\uc815 \ud654\uba74 \u00b7 \uc9dd \uc571 \u00b7 \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \uac19\uc774 \uc4f4\ub2e4 (spec/62 10\uc7a5)
+(function () {
+  // ---- \uc2dc\ud5d8 \uac12 (BK 2026-12-23): \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c \ubc14\uafbc \uac12\uc740 \uc774 PC \uc5d0\uc11c\ub9cc \ubcf4\uc774\ub294 '\uc2dc\ud5d8 \uac12'\uc774\ub2e4 ----
+  // \uc9c0\uae08 \uacf5\uc6a9 \uac12(\uc9c0\ubb38) \uc704\uc5d0\uc11c \ub9cc\ub4e0 \uac83\ub9cc \uc4f0\uc778\ub2e4. \uc0c8 \uacf5\uc6a9 \ud30c\uc77c\uc744 \uc62c\ub9ac\uba74 \uc9c0\ubb38\uc774 \ub2ec\ub77c\uc838 \uc800\uc808\ub85c \ubc84\ub824\uc9c4\ub2e4 \u2192 \uc61b \uac12\uc774 \uc0c8 \uacf5\uc6a9 \uac12\uc744 \uc774\uae30\uc9c0 \uc54a\ub294\ub2e4.
+  //   pgb.test.<\uc774\ub984> = {base, v}   registry(\uba54\ub274) \u00b7 DATA_<\ud30c\uc77c>(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u2026)
+  //   pgb.mts.<\uacf5\uc815>.conf \u00b7 pgb.comm.<\uacf5\uc815> = {\u2026, __base, __src}   __src 'folder' = \ub370\uc774\ud130 \ud3f4\ub354\uc5d0\uc11c \uc77d\uc740 \uc0ac\ubcf8 (\uc2dc\ud5d8 \uac12 \uc544\ub2d8)
+  //   pgb.toolkit.hub = {order, enabled, __base, __test}
+  var TP = 'pgb.test.', SH = ls('pgb.shared') || {};
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; } // applinks.js \uc640 \uac19\uc740 \uc9c0\ubb38
+  function sharedText(id) { return typeof SH[id] === 'string' ? SH[id] : ''; }
+  function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function baseOf(id) { return id.indexOf('DATA_') === 0 ? stampOf(sharedText(id)) : (ls('pgb.guide.defaults') || {}).stamp || ''; }
+  function testGet(id) { var x = ls(TP + id); return x && x.v != null && (x.base || '') === baseOf(id) ? x.v : null; }
+  function testPut(id, v) { try { localStorage.setItem(TP + id, JSON.stringify({ base: baseOf(id), v: v })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ } testBar(); }
+  function testList() {
+    var out = [], i, k, m, v, keys = [];
+    try { for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return out; }
+    keys.sort().forEach(function (k) {
+      if (k.indexOf(TP) === 0) { m = k.slice(TP.length); v = testGet(m); if (v != null) out.push({ key: k, kind: m === 'registry' ? 'registry' : 'data', id: m, name: m === 'registry' ? '\uba54\ub274' : m === 'DATA_WORK_LINK' ? '\uc5c5\ubb34 \uc0ac\uc774\ud2b8' : m.replace(/^DATA_EQP_/, '\uc124\ube44 '
+).replace(/^DATA_NEWCHECK_/, '\uc2e0\uc81c\ud488 \uc810\uac80\ud45c ').replace(/^DATA_/, '').replace('STANDARD', '\ud45c\uc900\uc815\ubcf4').replace('CHECKLIST', '\uccb4\ud06c\ub9ac\uc2a4\ud2b8'), v: v }); return; }
+      m = /^pgb\.mts\.([a-z0-9-]+)\.conf$/.exec(k);
+      if (m) { v = ls(k); if (v && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'mts', id: m[1], name: m[1].toUpperCase() + ' MTS', v: v }); return; }
+      m = /^pgb\.comm\.([a-z0-9-]+)$/.exec(k);
+      if (m) { v = ls(k); if (v && Array.isArray(v.rows) && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'comm', id: m[1], name: m[1].toUpperCase() + ' Commonality', v: v.rows }); return; }
+      if (k === 'pgb.toolkit.hub') { v = ls(k); if (v && v.__test && (v.__base || '') === ((ls('pgb.toolkit.defaults') || {}).stamp || '')) out.push({ key: k, kind: 'hub', id: '', name: 'Tool Kit \ub3c4\uad6c \uc21c\uc11c', v: v }); }
+    });
+    return out;
+  }
+  /** \uc774 \uc571\uc5d0\uc11c \ubcf4\uc774\ub294 \uc2dc\ud5d8 \uac12\ub9cc (Tool Kit = \ub3c4\uad6c \uc21c\uc11c, Guide Book = \ub098\uba38\uc9c0, \ub2e4\ub978 \uc571\uc740 \uc5c6\uc74c) */
+  function mine() { var tk = !!window.TK, gb = !!(window.PGB_APP || document.getElementById('pgb-registry')); return testList().filter(function (x) { return x.kind === 'hub' ? tk : gb && !tk; }); }
+  function testClear() { mine().forEach(function (x) { try { localStorage.removeItem(x.key); } catch (e) { /* \ubb34\uc2dc */ } }); }
+  /** \ub124 \uc571 \ud3f4\ub354 \uc606 \uacf5\uc6a9 \uc124\uc815 \ud30c\uc77c\uc758 \uc0c1\ub300 \uc8fc\uc18c (\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74\uc740 \ub354 \uc548\ucabd \ud3f4\ub354\uc5d0 \uc788\ub2e4) */
+  function settingsHref() { var p = location.pathname; return (/\/apps\/[^/]+\/[^/]*$/.test(p) ? '../../../' : /\/modules\/[^/]*$/.test(p) ? '../../' : '../') + 'Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); } // \uc6f9\uc5d0\uc11c\ub294 \ub298 \uc0c8 \ud30c\uc77c\uc744 \uc5f0\ub2e4
+  // ---- [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5] (BK 2026-12-24): \uc2dc\ud5d8 \uac12\uc744 \uc9c0\uae08 \uacf5\uc6a9 \uac12\uc5d0 \ud569\uccd0 settings.json \ud558\ub098\ub85c \ubc1b\ub294\ub2e4. \ud45c \u00b7 \uac8c\uc2dc\ud310\uc740 \uc6d0\ub798 \uc774\ub984\uc758 \ud30c\uc77c\ub85c \ub530\ub85c ----
+  /** settings.json \uc758 \uae00 \u2192 \uc571\uc774 \uc77d\ub294 \ube14\ub85d \uae00\uc790 */
+  function toBlocks(o) {
+    var out = {}, g = o.guide || {}, tk = o.toolkit || {}, k;
+    function lines(x) { return Object.keys(x || {}).map(function (n) { return n + ' = ' + String(x[n] == null ? '' : x[n]).replace(/[\r\n]+/g, ' ').trim(); }).join('\n'); }
+    if (o.brand) out.APP_BRAND = lines(o.brand);
+    if (o.pouch) out.APP_POUCH = lines(o.pouch);
+    for (k in g) { out.GUIDE_DEFAULTS = JSON.stringify(g); break; }
+    if (tk.hub) out.TOOLKIT_DEFAULTS = JSON.stringify({ toolkit: tk });
+    return out;
+  }
+  function parseSet(t) { try { var o = JSON.parse(String(t || '').replace(/^\uFEFF/, '') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function fileOf(id) { var n = id.replace(/^DATA_/, ''); return { WORK_LINK: 'Work_link.csv', SOP: 'SOP.json', STANDARD: 'Standard.json', CHECKLIST: 'Checklist.json' }[n] || n.toLowerCase() + '.csv'; }
+  /** \uc9c0\uae08 settings.json(\uae00) + \uc2dc\ud5d8 \uac12 \u2192 { json, took: [\uc774\ub984], files: [{name, text}] } */
+  function merge(base, list) {
+    var o = JSON.parse(JSON.stringify(base || {})), took = [], files = [], g = o.guide || {}, k;
+    list.forEach(function (x) {
+      var before = JSON.stringify([g, o.toolkit]), v;
+      if (x.kind === 'data') { files.push({ name: fileOf(x.id), text: (/json$/.test(fileOf(x.id)) ? '' : '\ufeff') + String(x.v).replace(/^\uFEFF/, '') }); took.push(x.name); return; }
+      if (x.kind === 'registry') { g.registry = JSON.parse(JSON.stringify(x.v)); delete g.registry.updated_by; }
+      else if (x.kind === 'mts') { v = {}; for (k in x.v) if (k.slice(0, 2) !== '__') v[k] = x.v[k]; (g.mts = g.mts || {})[x.id] = v; }
+      else if (x.kind === 'comm') (g.comm = g.comm || {})[x.id] = x.v;
+      else if (x.kind === 'hub') (o.toolkit = o.toolkit || {}).hub = { order: x.v.order, enabled: x.v.enabled };
+      if (JSON.stringify([g, o.toolkit]) !== before) took.push(x.name);
+    });
+    if (Object.keys(g).length) o.guide = g;
+    var top = { type: 'pgb-settings', schema: 1 };
+    for (k in o) if (!(k in top)) top[k] = o[k];
+    return { json: top, took: took, files: files, set: list.some(function (x) { return x.kind !== 'data'; }) };
+  }
+  function give(files) { // \uc5ec\ub7ec \uac1c\uba74 \uc870\uae08\uc529 \ub744\uc6cc \ub0b4\ub824\ubc1b\ub294\ub2e4 (\ud55c\uaebc\ubc88\uc5d0 \ub204\ub974\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \ub4a4\uc758 \uac83\uc744 \ubc84\ub9b0\ub2e4)
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.text], { type: 'application/octet-stream' })); a.download = f.name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }, i * 400);
+    });
+  }
+  /** \uc2dc\ud5d8 \uac12 \uc804\ubd80(\ub124 \uc571)\ub97c \ud30c\uc77c\ub85c \ubc1b\ub294\ub2e4. base \u00b7 extra = \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \ub118\uae30\ub294 \uac12 */
+  function save(base, force, more) {
+    var m = merge(base || parseSet(sharedText('SETTINGS_JSON')), testList()), out = m.files.slice(), has = {};
+    out.forEach(function (f) { has[f.name] = 1; });
+    (more || []).forEach(function (f) { if (!has[f.name]) out.push(f); });
+    if (m.set || force) out.unshift({ name: 'settings.json', text: JSON.stringify(m.json, null, 2) + '\n' });
+    give(out);
+    return out.map(function (f) { return f.name; });
+  }
+  function saved(names) { return '\ubc1b\uc740 \ud30c\uc77c: ' + names.join(', ') + '\nGitHub\uc758 Settings \ud3f4\ub354\uc5d0 \uc774 \uc774\ub984 \uadf8\ub300\ub85c \uc62c\ub9ac\uba74 \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ub429\ub2c8\ub2e4. (\uc774\ub984\uc5d0 (1)\uc774 \ubd99\uc5c8\uc73c\uba74 \uc9c0\uc6b0\uc138\uc694)'
+; }
+  /** \uc2dc\ud5d8 \uac12\uc774 \uc788\ub294 \ub3d9\uc548 \ud654\uba74 \uc544\ub798 \uac00\uc6b4\ub370\uc5d0 \uc54c\ub824 \uc900\ub2e4 */
+  function testBar() {
+    if (window.PGB_NOSYNC || !document.body) return;
+    try { if (window.top !== window) return; } catch (e) { return; }
+    var old = document.getElementById('pgbTest'), l = mine(), b, a, d;
+    if (old) old.remove();
+    if (!l.length) return;
+    b = document.createElement('div'); b.id = 'pgbTest'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 24px);display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:8px;background:#7a4b00;color:#fff;white-space:pre-line;font:13px/1.4 "Malgun Gothic",system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.25)'
+;
+    var t = document.createElement('span'), names = l.map(function (x) { return x.name; });
+    t.textContent = '\uc2dc\ud5d8 \uc911, \uc774 PC\uc5d0\uc11c\ub9cc \ubcf4\uc784: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' \uc678 ' + (names.length - 3) + '\uac1c' : ''); b.appendChild(t);
+    var css = 'font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap';
+    a = document.createElement('button'); a.type = 'button'; a.id = 'pgbTestGo'; a.textContent = '\uc124\uc815 \ud30c\uc77c \uc800\uc7a5'; a.style.cssText = css;
+    a.addEventListener('click', function () { t.textContent = saved(save()); }); b.appendChild(a);
+    d = document.createElement('button'); d.type = 'button'; d.id = 'pgbTestDrop'; d.textContent = '\uc2dc\ud5d8 \uac12 \ubc84\ub9ac\uae30'; d.style.cssText = css;
+    d.addEventListener('click', function () { if (!d.dataset.sure) { d.dataset.sure = '1'; d.textContent = '\ud55c \ubc88 \ub354 \ub204\ub974\uba74 \ubc84\ub9bd\ub2c8\ub2e4'; return; } testClear(); location.reload(); });
+    b.appendChild(d);
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'complete') testBar(); else window.addEventListener('load', testBar);
+  window.PGB_TEST = { get: testGet, put: testPut, list: testList, clear: testClear, show: testBar, href: settingsHref, blocks: toBlocks, parse: parseSet, merge: merge, save: save, saved: saved, give: give, file: fileOf };
+})();
+
+;
+// \ub124 \uc571 \uacf5\uc6a9 \uc124\uc815 (BK 2026-12-24): \uc774 \ud654\uba74\uacfc \uac19\uc740 Settings \ud3f4\ub354\uc5d0 \uc815\ud574\uc9c4 \uc774\ub984\uc758 \ud30c\uc77c\uc744 \ub450\uba74 \ub124 \uc571\uc774 \uc77d\ub294\ub2e4.
+//   settings.json(\ubb38\uad6c \u00b7 \ub178\uc120 \u00b7 \uba54\ub274 \u00b7 MTS \u2026) \u00b7 Work_link.csv \u00b7 eqp_<\uacf5\uc815>.csv \u00b7 newcheck_<\uacf5\uc815>.csv \u00b7 SOP/Standard/Checklist.json
+// \uc571\uc774 \uc228\uc740 \ucc3d\uc73c\ub85c \uc5f4\uba74 \ud30c\uc77c\uc744 \uc77d\uc5b4 \uae00\uc790\ub97c \ub118\uaca8 \uc8fc\uace0, \uc0ac\ub78c\uc774 \uc9c1\uc811 \uc5f4\uba74 \ud30c\uc77c\ub9c8\ub2e4 \uc77d\ud78c \uc0c1\ud0dc\ub97c \ubcf4\uc5ec \uc900\ub2e4.
+// \uc6f9(http)\uc5d0\uc11c\ub294 \uc606 \ud30c\uc77c\uc744 \ubc14\ub85c \uc77d\ub294\ub2e4(connect-src 'self', \uac19\uc740 \uc0ac\uc774\ud2b8\ub9cc). PC \ud30c\uc77c(file://)\ub85c \uc5f4\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \ub9c9\uc73c\ubbc0\ub85c [Settings \ud3f4\ub354 \uc5f0\uacb0]\ub85c \uace0\ub978 \uc0ac\ubcf8\uc744 \uc4f4\ub2e4.
+(function () {
+  var LIST = window.SET_FILES, WEB = location.protocol !== 'file:', KEEP = 'pgb.settings.files', MAX = 3000000, T = window.PGB_TEST;
+  var SET_IDS = ['SETTINGS_JSON', 'APP_BRAND', 'APP_POUCH', 'GUIDE_DEFAULTS', 'TOOLKIT_DEFAULTS'];
+  var idOf = function (f) { return 'DATA_' + f.replace(/\.\w+$/, '').toUpperCase(); };
+
+  // ---- \ud30c\uc77c \ud558\ub098 \uc0b4\ud53c\uae30: \uae00\uc790 \u2192 { st: 'ok' | 'bad', text, note } ----
+  function decode(buf) { // UTF-8 \uc774 \uc544\ub2c8\uba74 \uc5d1\uc140 \uae30\ubcf8 \uc800\uc7a5(CP949)\uc73c\ub85c \uc77d\ub294\ub2e4
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { return new TextDecoder('euc-kr').decode(buf); }
+  }
+  function look(d, raw) {
+    var t = String(raw).replace(/^\uFEFF/, '').trim(), o, l, rows;
+    function bad(m) { return { st: 'bad', note: m }; }
+    if (!t) return bad('\ub0b4\uc6a9\uc774 \ube44\uc5b4 \uc788\uc2b5\ub2c8\ub2e4');
+    if (/^PK\x03\x04/.test(t)) return bad('\uc5d1\uc140 \ud30c\uc77c\uc785\ub2c8\ub2e4. \uc5d1\uc140\uc5d0\uc11c [\ub2e4\ub978 \uc774\ub984\uc73c\ub85c \uc800\uc7a5] \u203a CSV UTF-8 \ub85c \uc800\uc7a5\ud558\uc138\uc694');
+    if (/^<(!doctype|html)/i.test(t)) return bad('\ud30c\uc77c \ub300\uc2e0 \uc6f9 \ud654\uba74\uc774 \uc654\uc2b5\ub2c8\ub2e4. \ub85c\uadf8\uc778\uc774 \ud480\ub838\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694');
+    if (t.length > MAX) return bad('\ub108\ubb34 \ud07d\ub2c8\ub2e4. \uae00\uc5d0 \ub123\uc740 \uadf8\ub9bc\uc744 \uc904\uc774\uc138\uc694');
+    if (d.kind !== 'csv') {
+      try { o = JSON.parse(t); } catch (e) {
+        l = /position (\d+)/.exec(e.message);
+        return bad('\ud615\uc2dd \uc624\ub958' + (l ? ': ' + t.slice(0, +l[1]).split('\n').length + '\ubc88\uc9f8 \uc904 \uadfc\ucc98' : '') + '. \uc571\uc5d0\uc11c \ub2e4\uc2dc \uc800\uc7a5\ud55c \ud30c\uc77c\ub85c \ubc14\uafb8\uc138\uc694');
+      }
+      if (d.kind === 'set') {
+        if (!o || typeof o !== 'object' || Array.isArray(o) || !(o.type === 'pgb-settings' || o.brand || o.guide || o.toolkit || o.pouch)) return bad('\ub124 \uc571\uc758 \uc124\uc815 \ud30c\uc77c\uc774 \uc544\ub2d9\ub2c8\ub2e4. [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc73c\ub85c \ub9cc\ub4e0 \ud30c\uc77c\uc744 \uc4f0\uc138\uc694'
+);
+        return { st: 'ok', text: t, note: o.updated ? '\uc800\uc7a5 ' + o.updated : '' };
+      }
+      l = Array.isArray(o) ? o : o && o.docs;
+      return Array.isArray(l) ? { st: 'ok', text: t, note: l.length + '\uae00' } : bad('\uac8c\uc2dc\ud310 \ud30c\uc77c\uc774 \uc544\ub2d9\ub2c8\ub2e4. \uac8c\uc2dc\ud310\uc758 [\ucd94\ucd9c]\ub85c \ub9cc\ub4e0 \ud30c\uc77c\uc744 \uc4f0\uc138\uc694');
+    }
+    rows = t.split(/\r?\n/).filter(function (x) { return x.replace(/[,;\s]/g, ''); });
+    l = rows[0].split(rows[0].indexOf('\t') >= 0 ? '\t' : ',').map(function (x) { return x.replace(/"/g, '').trim(); });
+    o = d.head.filter(function (x, i) { return l[i] !== x; });
+    if (o.length && !(d.f === 'Work_link.csv' && /https?:|www\./i.test(rows[0]))) return { st: 'ok', warn: true, text: t, note: '\uccab \uc904\uc774 \uc591\uc2dd\uacfc \ub2e4\ub985\ub2c8\ub2e4. \uc55e \uce78\uc740 ' + d.head.join(' \u00b7 ') + ' \uc21c\uc11c' };
+    return { st: 'ok', text: t, note: Math.max(0, rows.length - (o.length ? 0 : 1)) + '\uc904' };
+  }
+
+  // ---- \ud3f4\ub354 \uc77d\uae30 \u2192 \ud30c\uc77c\ub9c8\ub2e4 \uacb0\uacfc ----
+  function get(f) { return fetch(encodeURIComponent(f), { cache: 'no-cache', credentials: 'same-origin' }); }
+  function readWeb(d) {
+    return get(d.f).then(function (r) {
+      if (r.status === 404) return { st: 'none' };
+      if (!r.ok) return { st: 'net', note: '\uc11c\ubc84\uac00 \uc5f4\uc5b4 \uc8fc\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4 (' + r.status + ')' };
+      return r.arrayBuffer().then(function (b) { return look(d, decode(b)); });
+    }).catch(function () { return { st: 'net', note: '\uc5f0\uacb0\uc774 \ub04a\uaca8 \uc77d\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4' }; });
+  }
+  function kept() { try { return JSON.parse(localStorage.getItem(KEEP) || '{}') || {}; } catch (e) { return {}; } }
+  function readAll() {
+    var k = WEB ? null : kept();
+    return Promise.all(LIST.map(function (d) { return WEB ? readWeb(d) : Promise.resolve(typeof k[d.f] === 'string' ? look(d, k[d.f]) : { st: 'none' }); })).then(function (rs) {
+      var sum = 0;
+      return rs.map(function (r, i) { // \uc774 PC \uc5d0 \ub2f4\uc744 \uc218 \uc788\ub294 \ud06c\uae30\uae4c\uc9c0\ub9cc (\ubaa9\ub85d \uc21c\uc11c\ub300\ub85c, \uac8c\uc2dc\ud310\uc774 \ub9e8 \ub4a4)
+        r.d = LIST[i];
+        if (r.st === 'ok' && (sum += r.text.length) > MAX) { sum -= r.text.length; r.st = 'bad'; r.text = ''; r.note = '\ubaa8\ub450 \ud569\uccd0 \ub108\ubb34 \ud07d\ub2c8\ub2e4. \uae00\uc5d0 \ub123\uc740 \uadf8\ub9bc\uc744 \uc904\uc774\uc138\uc694'; }
+        return r;
+      });
+    });
+  }
+  function pack(rs) {
+    var blocks = {}, keep = [], b, k;
+    rs.forEach(function (r) {
+      var set = r.d.kind === 'set';
+      if (r.st === 'net') keep = keep.concat(set ? SET_IDS : [idOf(r.d.f)]);
+      if (r.st !== 'ok') return;
+      if (!set) { blocks[idOf(r.d.f)] = r.text; return; }
+      blocks.SETTINGS_JSON = r.text; b = T.blocks(JSON.parse(r.text)); for (k in b) blocks[k] = b[k];
+    });
+    return { type: 'pgb-shared', blocks: blocks, keep: keep };
+  }
+
+  if (window.parent !== window) { // \uac19\uc740 \uc0ac\uc774\ud2b8\uc758 \uc571\uc5d0\ub9cc \ub118\uae34\ub2e4. \ud30c\uc77c\ub85c \uc5f0 \uacbd\uc6b0(file://)\ub294 \uc8fc\uc18c\uac00 'null' \uc774\ub77c '*' \ub85c \ubcf4\ub0b8\ub2e4
+    var to = WEB ? location.origin : '*';
+    window.parent.postMessage({ type: 'pgb-shared-wait' }, to);
+    readAll().then(function (rs) { window.parent.postMessage(pack(rs), to); });
+    window.__setReady = Date.now();
+    return;
+  }
+
+  // ================= \uc0ac\ub78c\uc774 \uc9c1\uc811 \uc5f0 \ud654\uba74 =================
+  var $ = function (id) { return document.getElementById(id); }, base = {}, dirty = false;
+  function el(t, s, c) { var e = document.createElement(t); if (s != null) e.textContent = s; if (c) e.className = c; return e; }
+  function say(m) { $('msg').textContent = m; }
+  function touch() { dirty = true; $('save').disabled = false; }
+
+  function drawFiles(rs) {
+    var box = $('data'), none = [];
+    box.textContent = '';
+    rs.forEach(function (r) {
+      if (r.st === 'none') { none.push(r); return; }
+      var tr = box.insertRow(), c;
+      tr.appendChild(el('th', r.d.f)); tr.insertCell().textContent = r.d.use;
+      c = tr.insertCell(); c.appendChild(el('b', r.st === 'ok' ? '\uc77d\uc74c' : r.st === 'net' ? '\ubabb \uc77d\uc74c' : r.st === 'name' ? '\uc774\ub984 \ub2e4\ub984' : '\uc624\ub958', r.st === 'ok' && !r.warn ? 'ok' : 'bad'));
+      if (r.note) c.appendChild(document.createTextNode(' ' + r.note));
+    });
+    if (none.length) {
+      var tr2 = box.insertRow(), c2;
+      tr2.appendChild(el('th', '\uc5c6\uc74c')); c2 = tr2.insertCell(); c2.colSpan = 2; c2.className = 'no'; c2.id = 'none';
+      c2.textContent = none.map(function (r) { return r.d.f; }).join(', ');
+    }
+  }
+  /** \uc5c6\uc74c\uc73c\ub85c \ub098\uc628 \ud30c\uc77c\uc774 \ube44\uc2b7\ud55c \uc774\ub984(\ub300\ubb38\uc790 \u00b7 (1))\uc73c\ub85c \uc62c\ub77c\uac00 \uc788\ub294\uc9c0 \uc0b4\ud3b4 \uc54c\ub824 \uc900\ub2e4. GitHub \ub294 \ub300\ubb38\uc790\uc640 \uc18c\ubb38\uc790\ub97c \ub2e4\ub978 \ud30c\uc77c\ub85c \ubcf8\ub2e4 */
+  function near(rs) {
+    if (!WEB) return Promise.resolve(rs);
+    return Promise.all(rs.map(function (r) {
+      if (r.st !== 'none') return r;
+      var m = /^(.*?)(\.\w+)$/.exec(r.d.f), n = m[1], x = m[2], p = n.split('_'), tries = [n.toLowerCase() + x, n.toUpperCase() + x, n.charAt(0).toUpperCase() + n.slice(1) + x, p[0] + '_' + (p[1] || '').toUpperCase() + x, n + ' (1)' + x, r.d.f + x];
+      tries = tries.filter(function (t, i) { return t !== r.d.f && t.indexOf('_.') < 0 && tries.indexOf(t) === i; });
+      return tries.reduce(function (q, t) { return q.then(function (hit) { return hit || get(t).then(function (z) { return z.ok ? t : ''; }).catch(function () { return ''; }); }); }, Promise.resolve('')).then(function (hit) {
+        return hit ? { d: r.d, st: 'name', note: hit + ' \ub85c \uc62c\ub77c\uac00 \uc788\uc2b5\ub2c8\ub2e4. \uc774\ub984\uc744 ' + r.d.f + ' \ub85c \ubc14\uafb8\uc138\uc694' } : r;
+      });
+    }));
+  }
+
+  // \ubb38\uad6c \u00b7 \ub178\uc120 \uce78: \uace0\uce5c \uae00\uc790\ub294 [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5] \ub54c settings.json \uc5d0 \ub4e4\uc5b4\uac04\ub2e4
+  function rows(key, names, box) {
+    var v = base[key] = base[key] && typeof base[key] === 'object' ? base[key] : {};
+    $(box).textContent = '';
+    names.forEach(function (x) {
+      var tr = $(box).insertRow(), n = el('input');
+      tr.appendChild(el('th', x[1])); n.value = v[x[0]] || ''; n.placeholder = x[2] || '\ube44\uc5b4 \uc788\uc74c'; n.name = x[0]; n.setAttribute('aria-label', x[1]);
+      n.addEventListener('input', function () { v[x[0]] = n.value.replace(/[\r\n<>]+/g, ' ').trim(); touch(); say('\uace0\ucce4\uc2b5\ub2c8\ub2e4. [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc744 \ub204\ub974\uba74 settings.json \uc744 \ubc1b\uc2b5\ub2c8\ub2e4.'); });
+      tr.insertCell().appendChild(n);
+    });
+  }
+  function drawSet() {
+    rows('brand', [['mark', '\ubcf4\uc548 \ubb38\uad6c (\ubd89\uc740 \uae00\uc528, \ub124 \uc571)'], ['org', '\uc18c\uc18d (\ub124 \uc571)'], ['credit', '\uc81c\uc791 (\ub124 \uc571 \uc124\uc815 \u203a \uc815\ubcf4)'], ['right', '\uc544\ub798 \ub760 \uc624\ub978\ucabd (Guide Book, \ube44\uc6b0\uba74 \uc18c\uc18d)'
+], ['logo', 'Test Marking \ub85c\uace0 \uae00\uc790 (Line Tour)']], 'brand');
+    rows('pouch', [1, 2, 3, 4].map(function (n) { return ['route' + n, '\ub178\uc120 ' + n, '\uc774\ub984 | \uc694\uc77c | \uadf8\ub9bc \ud30c\uc77c   \uc608) \ub178\uc120 1 | \ud3c9\uc77c | bus1.png']; }), 'pouch');
+    var g = base.guide || {}, up = function (o) { return Object.keys(o || {}).join(' \u00b7 ').toUpperCase(); }, box = $('defs');
+    box.textContent = '';
+    [['\uba54\ub274', g.registry ? '\ubc14\uafbc \uac12 \uc788\uc74c' : ''], ['MTS', up(g.mts)], ['Commonality', up(g.comm)], ['Tool Kit \ub3c4\uad6c \uc21c\uc11c', base.toolkit && base.toolkit.hub ? '\ubc14\uafbc \uac12 \uc788\uc74c' : '']].forEach(function (x) {
+      var tr = box.insertRow(), c; tr.appendChild(el('th', x[0])); c = tr.insertCell(); c.textContent = x[1] || '\uc571 \uae30\ubcf8\uac12'; if (!x[1]) c.className = 'no';
+    });
+  }
+  function show() {
+    return readAll().then(near).then(function (rs) {
+      drawFiles(rs);
+      var s = rs[0], took;
+      base = s.st === 'ok' ? T.parse(s.text) : {};
+      took = T.merge(base, T.list()).took;
+      drawSet();
+      if (took.length) { $('save').disabled = false; say('\uc774 PC\uc5d0\uc11c \uc2dc\ud5d8 \uc911\uc778 \uac12: ' + took.join(', ') + '\n[\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc744 \ub204\ub974\uba74 \ud30c\uc77c\ub85c \ubc1b\uc2b5\ub2c8\ub2e4.'); }
+    });
+  }
+  $('save').addEventListener('click', function () {
+    var n = new Date(), z = function (x) { return (x < 10 ? '0' : '') + x; };
+    base.updated = n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate()) + ' ' + z(n.getHours()) + ':' + z(n.getMinutes());
+    say(T.saved(T.save(base, true, old))); dirty = false;
+  });
+
+  // ---- \uc6f9: [\uc62c\ub9ac\uae30 \uc804 \ud655\uc778] = \uace0\ub978 \ud30c\uc77c\uc758 \ud615\uc2dd\uc744 \ubcf4\uace0 \uc774 PC \uc5d0\uc11c\ub9cc \uc2dc\ud5d8. \ud30c\uc77c\ub85c \uc5f0 \uacbd\uc6b0: [Settings \ud3f4\ub354 \uc5f0\uacb0] ----
+  function find(name) { var n = name.replace(/\s*\(\d+\)(?=\.)/, '').toLowerCase(); return LIST.filter(function (d) { return d.f.toLowerCase() === n; })[0]; }
+  /** 12-23 \ud310\uc758 settings.html(\uac12\uc774 \ud30c\uc77c \uc548\uc5d0 \ub4e0 \uac83)\uc744 \uace0\ub974\uba74 settings.json \u00b7 CSV \ub85c \uc62e\uaca8 \ub2f4\ub294\ub2e4 */
+  var old = [];
+  function fromOld(t) {
+    var doc = new DOMParser().parseFromString(t, 'text/html'), n = 0;
+    function block(id) { var e = doc.getElementById(id); return e ? e.textContent.trim() : ''; }
+    [['APP_BRAND', 'brand', ['mark', 'org', 'credit', 'right', 'logo']], ['APP_POUCH', 'pouch', ['route1', 'route2', 'route3', 'route4']]].forEach(function (x) {
+      var v = window.PGB_BRAND.parse(block(x[0]), x[2]); x[2].forEach(function (k) { if (v[k]) { (base[x[1]] = base[x[1]] || {})[k] = v[k]; n++; } });
+    });
+    var g = T.parse(block('GUIDE_DEFAULTS')), tk = T.parse(block('TOOLKIT_DEFAULTS')).toolkit;
+    if (Object.keys(g).length) { base.guide = g; n++; }
+    if (tk) { base.toolkit = tk; n++; }
+    old = [];
+    Array.prototype.forEach.call(doc.querySelectorAll('script[id^="DATA_"]'), function (e) { var x = e.textContent.trim(), f = T.file(e.id); if (x) { old.push({ name: f, text: (/json$/.test(f) ? '' : '\ufeff') + x }); n++; } });
+    if (n) { drawSet(); touch(); }
+    say(n ? '\uc608\uc804 settings.html \uc758 \uac12\uc744 \uc62e\uaca8 \ub2f4\uc558\uc2b5\ub2c8\ub2e4. [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5]\uc744 \ub204\ub974\uba74 \ud30c\uc77c\ub85c \ubc1b\uc2b5\ub2c8\ub2e4.' : '\uc608\uc804 settings.html \uc5d0 \uc62e\uae38 \uac12\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.'
+);
+  }
+  function readPicked(list, done) {
+    Promise.all(list.map(function (f) { return new Promise(function (ok) { var rd = new FileReader(); rd.onload = function () { ok(decode(rd.result)); }; rd.onerror = function () { ok(''); }; rd.readAsArrayBuffer(f); }); })).then(done);
+  }
+  $('pick').textContent = WEB ? '\uc62c\ub9ac\uae30 \uc804 \ud655\uc778' : 'Settings \ud3f4\ub354 \uc5f0\uacb0';
+  $('how').textContent = WEB ? '\ud30c\uc77c\uc744 \uace0\ub974\uba74 \ud615\uc2dd\uc744 \uc0b4\ud53c\uace0, \uc774 PC\uc758 \uc571\uc5d0\ub9cc \uc2dc\ud5d8\uc73c\ub85c \ubcf4\uc5ec \uc90d\ub2c8\ub2e4. \ub9de\uc73c\uba74 \uac19\uc740 \ud30c\uc77c\uc744 Settings \ud3f4\ub354\uc5d0 \uc62c\ub9ac\uc138\uc694.'
+    : ('PC\uc5d0\uc11c \ud30c\uc77c\ub85c \uc5f4\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \uc606 \ud30c\uc77c\uc744 \uc77d\uc9c0 \ubabb\ud569\ub2c8\ub2e4. Settings \ud3f4\ub354\ub97c \ud55c \ubc88 \uace0\ub974\uba74 \uc774 PC\uc758 \ub124 \uc571\uc5d0 ' +
+'\uc801\uc6a9\ub429\ub2c8\ub2e4. \ud30c\uc77c\uc744 \uace0\uce5c \ub4a4\uc5d0\ub294 \ub2e4\uc2dc \uace0\ub974\uc138\uc694. GitHub \uc8fc\uc18c\ub85c \uc5f4\uba74 \uace0\ub974\uc9c0 \uc54a\uc544\ub3c4 \ub429\ub2c8\ub2e4.');
+  $('files').webkitdirectory = !WEB;
+  $('pick').addEventListener('click', function () { $('files').click(); });
+  $('files').addEventListener('change', function () {
+    var all = Array.prototype.slice.call(this.files), list, no = [];
+    this.value = '';
+    if (!all.length) return;
+    if (WEB && all.length === 1 && /^settings.*\.html$/i.test(all[0].name)) { readPicked(all, function (t) { fromOld(t[0]); }); return; }
+    list = all.filter(function (f) {
+      var p = (f.webkitRelativePath || f.name).split('/');
+      if (p.length > 2 && p[p.length - 2] !== 'Settings') return false; // \uc544\ub798 \ud3f4\ub354\uc758 \uc608\uc2dc \ud30c\uc77c\uc740 \ube80\ub2e4
+      if (find(f.name)) return true;
+      if (/\.(csv|json|xlsx?)$/i.test(f.name)) no.push(f.name + ': \uc815\ud574\uc9c4 \uc774\ub984\uc774 \uc544\ub2d9\ub2c8\ub2e4');
+      return false;
+    });
+    readPicked(list, function (texts) {
+      var yes = [], keep = {};
+      list.forEach(function (f, i) {
+        var d = find(f.name), r = look(d, texts[i]);
+        if (r.st !== 'ok') { no.push(f.name + ': ' + r.note); if (WEB) return; }
+        else yes.push(d.f + (r.note ? ' (' + r.note + ')' : ''));
+        if (!WEB) keep[d.f] = texts[i];
+        else if (d.kind !== 'set') T.put(idOf(d.f), r.text);
+      });
+      if (!WEB) {
+        try { if (list.length) localStorage.setItem(KEEP, JSON.stringify(keep)); } catch (e) { yes = []; no.push('\uc774 PC\uc5d0 \ub2f4\uae30\uc5d0 \ub108\ubb34 \ud07d\ub2c8\ub2e4. \uae00\uc5d0 \ub123\uc740 \uadf8\ub9bc\uc744 \uc904\uc774\uc138\uc694'); }
+        show();
+      } else if (yes.length) $('save').disabled = false;
+      say((yes.length ? (WEB ? '\ud615\uc2dd\uc774 \ub9de\uc2b5\ub2c8\ub2e4: ' : '\uc5f0\uacb0\ud588\uc2b5\ub2c8\ub2e4: ') + yes.join(', ') + (WEB ? '\n\uc774 PC\uc758 \uc571\uc5d0\uc11c \ud655\uc778\ud55c \ub4a4 Settings \ud3f4\ub354\uc5d0 \uc62c\ub9ac\uc138\uc694.' : '\n\uc571\uc744 \ub2e4\uc2dc \uc5f4\uba74 \ubcf4\uc785\ub2c8\ub2e4.'
+) : '\uc77d\uc744 \ud30c\uc77c\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.') + (no.length ? '\n' + no.join('\n') : ''));
+    });
+  });
+  window.addEventListener('beforeunload', function (e) { if (dirty) e.preventDefault(); });
+  drawSet();
+  show().then(function () { window.__setReady = Date.now(); });
+})();
+
+</script>
+</body>
+</html>

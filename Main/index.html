@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>C.PKG Main</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%231f3750'/%3e%3cg fill='%23fff'%3e%3crect x='8' y='8' width='7' height='7' rx='1.6'/%3e%3crect x='17' y='8' width='7' height='7' rx='1.6' opacity='.65'/%3e%3crect x='8' y='17' width='7' height='7' rx='1.6' opacity='.65'/%3e%3crect x='17' y='17' width='7' height='7' rx='1.6'/%3e%3c/g%3e%3c/svg%3e">
+<meta name="color-scheme" content="light dark">
+<!-- ============================================================
+  APP_LINKS : 다른 앱으로 가는 주소 (Main 관리자만 고칩니다)
+  - 메모장으로 이 파일을 열고 Ctrl+F 로 APP_LINKS 를 찾습니다.
+  - 한 줄에 "이름 = 주소" 하나. = 오른쪽 주소만 바꾸고 저장합니다. 따옴표 · 쉼표는 없어도 됩니다.
+  - 예) guide = ../GuideBook/   (GitHub Pages 의 전체 주소도 됩니다. 앞의 https:// 는 빠져도 됨)
+  - 주소를 비우거나 줄을 지우면 기본 주소를 씁니다. 바꾼 주소는 [설정] › 정보 에서 확인합니다.
+============================================================= -->
+<script type="text/plain" id="APP_LINKS">
+guide   = ../GuideBook/index.html
+tour    = ../LineTour/index.html
+toolkit = ../ToolKit/index.html
+</script>
+<!-- APP_LINKS 끝 (guide = Process Guide Book · tour = Line Tour · toolkit = Tool Kit) -->
+<!-- ============================================================
+  APP_BRAND : 화면에 보이는 표시 문구 (Main 관리자가 GitHub 에 올리기 전에 고칩니다)
+  - 한 줄에 "이름 = 문구" 하나. = 오른쪽만 바꾸고 저장합니다. 비우면 화면에 안 나옵니다.
+  - 네 앱을 함께 쓰면 여기 대신 옆 폴더 Settings/settings.html 을 열어 [설정 파일 저장]으로 settings.json 을 만듭니다 (거기 적은 값이 우선).
+  - 회사 · 소속 · 보안 문구는 사내에서만 넣습니다 (공개 저장소에는 비워 둠).
+============================================================= -->
+<script type="text/plain" id="APP_BRAND">
+mark   =
+org    =
+credit =
+</script>
+<!-- APP_BRAND 끝 (mark = 보안 문구 (붉은 글씨) · org = 소속 (로고 옆) · credit = 제작 (설정 › 정보)) -->
+<style>
+/* Main (C.PKG 시작 화면) · 머리글 1단 · 2단은 세 앱 공통 규칙(spec/62 1장)과 같은 모양 */
+:root { --bg: #f5f6f8; --surface: #ffffff; --ink: #1d2430; --muted: #5d6676; --line: #dde1e7; --accent: #2563eb;
+  --accent-soft: #e8efff; --logo-ink: #ffffff; --logo-bg: #2563eb; --mark: #d32f2f; --shadow: 0 1px 2px rgba(16,24,40,.05);
+  --c1: #2563eb; --c2: #0f9d8a; --c3: #c2410c;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0e141b; --surface: #151d27; --ink: #e6edf3; --muted: #9aa6b4; --line: #283342; --accent: #3fd6ff;
+  --accent-soft: #10283a; --logo-ink: #04121c; --logo-bg: #3fd6ff; --mark: #ff7b72; --shadow: none;
+  --c1: #5b9bff; --c2: #34d1b6; --c3: #ff9b5e; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-size: 14px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* 1단 */
+.top1 { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top1 .wrap { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; margin-right: auto; }
+.logo { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .5px; line-height: 1.2;
+  color: var(--logo-ink); background: var(--logo-bg); border-radius: 7px; padding: 4px 8px; margin-right: 9px; }
+.app-name { font-size: 17px; font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+.tbtn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 11px; font-size: 13px; font-weight: 500; line-height: 1.2; background: var(--surface); color: var(--ink);
+  cursor: pointer; text-decoration: none; white-space: nowrap; }
+.tbtn:hover { border-color: var(--accent); }
+.tbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mark { color: var(--mark); font-weight: 700; font-size: 13px; white-space: nowrap; margin-left: 6px; }
+[hidden] { display: none !important; }
+
+/* 2단 없음 (BK 2026-12-22): Main 은 화면이 하나라 1단만. 소속은 1단 로고 옆 */
+.org { color: var(--muted); font-size: 12.5px; white-space: nowrap; margin: 0 auto 0 12px; padding-left: 12px; border-left: 1px solid var(--line); }
+.brand:has(+ .org:not([hidden])) { margin-right: 0; }
+
+/* 첫 화면: 제목 + 카드 3개를 화면 가운데에 (빈 공간 없이) */
+main { flex: 1; display: flex; }
+#vHome { margin: auto; padding-top: 32px; padding-bottom: 48px; }
+.hero { margin: 0 0 26px; font-size: 30px; letter-spacing: -.03em; line-height: 1.25; font-weight: 750; text-align: center; }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); transition: border-color .12s, transform .12s, box-shadow .12s; }
+.card:hover, .card:focus-visible { border-color: var(--cc); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16,24,40,.08); outline: none; }
+.card .ico { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; color: var(--cc);
+  background: color-mix(in srgb, var(--cc) 12%, transparent); }
+.card .ico svg { width: 30px; height: 30px; }
+.card .txt { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.card h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
+.card .desc { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips span { font-size: 11.5px; font-weight: 650; padding: 2px 9px; border-radius: 6px; color: var(--cc); background: color-mix(in srgb, var(--cc) 10%, transparent); border: 1px solid color-mix(in srgb, var(--cc) 28%, transparent); }
+.c1 { --cc: var(--c1); } .c2 { --cc: var(--c2); } .c3 { --cc: var(--c3); }
+.hint { color: var(--muted); font-size: 12.5px; margin: 18px 0 0; text-align: center; }
+@media (max-width: 900px) { .apps { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin: 0 auto; } .hero { font-size: 24px; } }
+
+/* 설정 */
+.set { padding-top: 26px; padding-bottom: 40px; }
+.set > * { max-width: 860px; }
+.tbtn svg { width: 15px; height: 15px; }
+.set h1 { font-size: 22px; margin: 0 0 4px; }
+.set h2 { font-size: 15px; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.set .small { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+.grid { display: grid; grid-template-columns: 170px 1fr; gap: 7px 12px; align-items: center; }
+.grid input { font: inherit; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); width: 100%; }
+.seg { display: inline-flex; gap: 6px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 0; }
+table.tbl { border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 4px 12px 4px 0; text-align: left; }
+.chg li { margin: 2px 0; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tbtn .tx { display: none; } .mark { font-size: 12px; } }
+/* v1.0.2 설정: 관리자 모드 안 작은 제목, 맨 아래 버전 · 제작 한 줄 */
+.set #admBox > * { max-width: 860px; }
+.set h3 { font-size: 13.5px; margin: 18px 0 6px; color: var(--ink); }
+.set .about p { margin: 4px 0; }
+.set input[type=password] { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--surface); color: var(--ink); font: inherit; }
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 42190, c: 1024, h: '3fa457c77ce923987b3b4535f1dffeb27c63b3ed8bc0724fe03f785899246c86797208650d05f564644a42ce4642f102c0c2a7290649602fdc76cecc0ebcb8b84cb428bf2b2e05cdf30604d12ad48a6ce06dda4c9503c9413a988bc1920072985995bb72ee5ba1c935ac285640db0498c9c1fe4bc343dbe06314b4b3a92aaced' +
+    '54d976913bf55e03f41b10a2987e46e0792c081ae88664d8182cce5ead6718f2dcee868788807db5' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__mainReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__mainReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<header class="top1"><div class="wrap">
+<a class="brand" href="#/" id="homeLink" title="Main 첫 화면"><span class="logo">C.PKG</span><span class="app-name">Main</span></a>
+<span class="org" id="org" hidden></span>
+<button type="button" class="tbtn" id="themeBtn" title="테마 바꾸기 (라이트 · 다크)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg><span class="tx" id="themeTx">테마</span></button>
+<a class="tbtn" href="#/" id="newTab" target="_blank" rel="noopener" title="이 화면을 새 탭으로"><span aria-hidden="true">&#10697;</span><span class="tx">새 탭</span></a>
+<a class="tbtn" href="#/settings" id="setBtn" title="설정"><span aria-hidden="true">&#9881;</span><span class="tx">설정</span></a>
+<span class="mark" id="mark" hidden></span>
+</div></header>
+<main>
+<section class="wrap" id="vHome">
+<h1 class="hero">Conventional Package Engineering</h1>
+<nav class="apps" id="apps" aria-label="앱"></nav>
+<p class="hint" id="hint" hidden></p>
+</section>
+<section class="wrap set" id="vSet" hidden>
+<div class="btns" style="margin:0 0 12px"><a class="tbtn" href="#/" id="backBtn">&#8592; 뒤로</a></div>
+<h1>Settings</h1>
+<h2>1. 테마</h2>
+<div class="seg" id="themeSeg"><button type="button" class="tbtn" data-th="light">라이트</button><button type="button" class="tbtn" data-th="dark">다크</button><button type="button" class="tbtn" data-th="auto">시스템 따라</button></div>
+<h2>2. 정보</h2>
+<div class="about" id="about"></div>
+<h2>3. 관리자 모드</h2>
+<div id="admLock"><div class="btns"><input id="admPin" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호" aria-label="관리자 비밀번호" style="max-width:160px"><button type="button" class="tbtn" id="admGo">켜기</button><span class="small" id="admErr"></span></div></div>
+<div id="admBox" hidden>
+<div class="btns"><button type="button" class="tbtn" id="admOff">관리자 모드 끄기</button></div>
+<h3>3-1. 사용 기록</h3>
+<table class="tbl" id="usage"></table>
+<div class="btns"><button type="button" class="tbtn" id="usageCsv">CSV 내려받기</button></div>
+<h3>3-2. 표시 문구 (공용 설정)</h3>
+<p class="small"><a class="link" id="setGo" href="../Settings/settings.html" target="_blank" rel="noopener">공용 설정 화면</a>에서 고치고 [설정 파일 저장]으로 받은 settings.json 을 Settings 폴더에 올립니다.</p>
+<table class="tbl" id="linksNow"></table>
+<table class="tbl" id="brandNow"></table>
+</div>
+</section>
+</main>
+<script data-main>
+window.MAIN = {"ver":"1.3.0","built":"2026-12-25 05:37 KST","apps":[{"id":"guide","en":"Process Guide Book","url":"../GuideBook/index.html","chips":["SMT","MK","SBA","SS"]},{"id":"tour","en":"Line Tour","url":"../LineTour/index.html","desc":"\uc124\ube44 \ub3d9\uc791\uc744 Step\ubcc4 2D \u00b7 3D\ub85c"
+},{"id":"toolkit","en":"Tool Kit","url":"../ToolKit/index.html","desc":"\ud1b5\uacc4 \u00b7 \ub370\uc774\ud130 \ucc98\ub9ac \u00b7 \uc774\ubbf8\uc9c0 \uacc4\uce21 \u00b7 \uacc4\uc0b0"}],"changes":[{"ver":"1.3.0","date":"2026-12-25","items":["\uacf5\uc6a9 \uc124\uc815: Settings \ud3f4\ub354\uc5d0 \uc815\ud574\uc9c4 \uc774\ub984\uc758 \ud30c\uc77c\uc744 \ub450\uba74 \ub124 \uc571\uc774 \uc800\uc808\ub85c \uc77d\uc74c"
+,"\uc571\uc740 \uac19\uc740 \ud0ed\uc5d0\uc11c \uc5f4\uace0 [\uc0c8 \ud0ed] \ub2e8\ucd94\ub97c \ub530\ub85c \ub460, \ube0c\ub77c\uc6b0\uc800 \ud0ed \uc544\uc774\ucf58"]},{"ver":"1.2.0","date":"2026-12-23","items":["\ub124 \uc571 \uacf5\uc6a9 \uc124\uc815: \uc606 \ud3f4\ub354 Settings/settings.html \ud55c \uacf3\uc5d0\uc11c \ubcf4\uc548 \ubb38\uad6c \u00b7 \uc18c\uc18d \u00b7 \uc81c\uc791\uc744 \uace0\uce68"
+]},{"ver":"1.1.0","date":"2026-12-23","items":["\ubcf4\uc548 \ubb38\uad6c \u00b7 \uc18c\uc18d \u00b7 \uc81c\uc791\uc744 \ud654\uba74 \uc124\uc815\uc5d0\uc11c \ube7c\uace0 index.html \uc704\ucabd APP_BRAND \uc5d0\uc11c \uace0\uce68 (\ud30c\uc77c \uac12\uc774 \ud56d\uc0c1 \uc6b0\uc120)","\uc81c\uc791 \u00b7 \ubc84\uc804\uc740 \uccab \ud654\uba74 \ub9e8 \uc544\ub798\uc5d0\uc11c \ube7c\uace0 \uc124\uc815 \u203a \uc815\ubcf4 \uc548\uc73c\ub85c"
+]},{"ver":"1.0.3","date":"2026-12-22","items":["\ub9e8 \uc544\ub798 \uae30\ubcf8 \uc81c\uc791 \ubb38\uad6c (\ubc30\ud3ec \ube4c\ub4dc \ub54c \ub123\uc74c, \uad00\ub9ac\uc790 \ubaa8\ub4dc \u203a \uc81c\uc791 \uce78\uc774 \uc6b0\uc120)"]},{"ver":"1.0.2","date":"2026-12-22","items":["APP_LINKS \ub97c \"\uc774\ub984 = \uc8fc\uc18c\" \ud55c \uc904\uc529\uc73c\ub85c: \ub530\uc634\ud45c \u00b7 \uc27c\ud45c\ub97c \ube7c\uba39\uc5b4\ub3c4 \uc77d\ud798"
+,"\uccab \ud654\uba74 \ub2e4\uc2dc \uc124\uacc4: \uba38\ub9ac\uae00 1\ub2e8\ub9cc, \uce74\ub4dc = \uc544\uc774\ucf58 \u00b7 \uc774\ub984 \u00b7 \ud55c \uc904 (Guide Book \uc740 \uacf5\uc815 \uce69)","\uc124\uc815 = 1. \ud14c\ub9c8 \u00b7 2. \uad00\ub9ac\uc790 \ubaa8\ub4dc(\ud45c\uc2dc \ubb38\uad6c \u00b7 \uc0ac\uc6a9 \uae30\ub85d \u00b7 \uc571 \uc8fc\uc18c), \uc544\ub798\uc5d0 \ubc84\uc804 \u00b7 \uc81c\uc791 \ud55c \uc904"
+]},{"ver":"1.0.1","date":"2026-12-21","items":["\uc571 \uc8fc\uc18c\ub97c \ud654\uba74 \uc124\uc815\uc5d0\uc11c \ube8c: \uc8fc\uc18c\ub294 index.html \uc704\ucabd APP_LINKS \ube14\ub85d(\uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce68)\uc5d0\ub9cc","\uc124\uc815 \ubc88\ud638 \ub2e4\uc2dc \ub9e4\uae40: 1. \ud14c\ub9c8 \u00b7 2. \ud45c\uc2dc \ubb38\uad6c \u00b7 3. \uc0ac\uc6a9 \uae30\ub85d \u00b7 4. \uc815\ubcf4"
+]},{"ver":"1.0.0","date":"2026-12-21","items":["\uccab \ud310: \uc138 \uc571(Guide Book \u00b7 Line Tour \u00b7 Tool Kit)\uc73c\ub85c \uac00\ub294 \ub2e8\ucd94 3\uac1c, \uc0c8 \ud0ed\uc73c\ub85c \uc5f4\uae30","\uba38\ub9ac\uae00 1\ub2e8(C.PKG \ub85c\uace0 \u00b7 \uc571 \uc774\ub984 \u00b7 \uc124\uc815 \u00b7 \ubd89\uc740 \ubcf4\uc548 \ud45c\uc2dc) \u00b7 2\ub2e8(\uc18c\uc18d)\uc744 \uc138 \uc571\uacfc \uac19\uc740 \ubaa8\uc591\uc73c\ub85c"
+,"\uc124\uc815: \ud14c\ub9c8(\ub77c\uc774\ud2b8 \u00b7 \ub2e4\ud06c \u00b7 \uc2dc\uc2a4\ud15c), \uc571 \uc8fc\uc18c, \ud45c\uc2dc \ubb38\uad6c, \uc0ac\uc6a9 \uae30\ub85d CSV, \ubc84\uc804 \uc815\ubcf4"]}]};
+(function () {
+// SHA-256 (\ubb38\uc790\uc5f4 \u2192 16\uc9c4\uc218). file:// \uc5d0\uc11c\ub3c4 \uac19\uac8c \ub3d9\uc791\ud558\ub3c4\ub85d \uc9c1\uc811 \uad6c\ud604 (crypto.subtle \uc5d0 \uae30\ub300\uc9c0 \uc54a\uc74c).
+const K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+
+function sha256(text) {
+  const msg = new TextEncoder().encode(String(text));
+  const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total);
+  buf.set(msg);
+  buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(len / 0x20000000));
+  dv.setUint32(total - 4, (len << 3) >>> 0);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const W = new Uint32Array(64);
+  const rot = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < total; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = W[i - 15], b = W[i - 2];
+      W[i] = (W[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + W[i - 7] + (rot(b, 17) ^ rot(b, 19) ^ (b >>> 10))) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+      const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, '0')).join('');
+}
+
+window.PGB_SHA256 = sha256;
+})();
+// \uc571 \uc8fc\uc18c \ube14\ub85d (BK 2026-12-22): \uc138 \uc571(Main \u00b7 Line Tour \u00b7 Tool Kit) \uacf5\ud1b5.
+// index.html \uc704\ucabd <script type="text/plain" id="APP_LINKS"> \uc548\uc5d0 "\uc774\ub984 = \uc8fc\uc18c" \ub97c \ud55c \uc904\uc529 \uc801\ub294\ub2e4.
+// \uba54\ubaa8\uc7a5\uc5d0\uc11c \uace0\uce58\ub2e4 \ub530\uc634\ud45c \u00b7 \uc27c\ud45c \u00b7 \ucf5c\ub860\uc744 \ube7c\uba39\uac70\ub098 \ub354 \ub123\uc5b4\ub3c4 \uc77d\ud788\uac8c \ub108\uadf8\ub7fd\uac8c \uc77d\ub294\ub2e4 (\uc608\uc804 JSON \ubaa8\uc591\ub3c4 \uc77d\uc74c).
+// \uccab \ud654\uba74(index.html)\uc774 \uc77d\uc740 \uc8fc\uc18c\ub294 \uc774 PC \uc5d0 \ub0a8\uaca8 \ub450\uace0, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+(function () {
+  // ---- \ub124 \uc571 \uacf5\uc6a9 \uc124\uc815 (BK 2026-12-23): \ub124 \ud3f4\ub354 \uc606 Settings/settings.html ----
+  // \uccab \ud654\uba74(APP_BRAND \ube14\ub85d\uc774 \uc788\ub294 \ud654\uba74)\uc774 \uadf8 \ud654\uba74\uc744 \uc228\uc740 \ucc3d(iframe)\uc73c\ub85c \uc5f0\ub2e4. \uadf8 \ud654\uba74\uc774 \uac19\uc740 \ud3f4\ub354\uc758 settings.json \u00b7 Work_link.csv \u00b7 eqp_*.csv \u2026 \ub97c \uc77d\uc5b4 \uae00\uc790\ub97c \ub118\uaca8 \uc8fc\uba74 \uc774 PC \uc5d0 \ub0a8\uae34\ub2e4.
+  // \ubc1b\uc740 \uae00\uc790\uac00 \uc9c0\ub09c\ubc88\uacfc \ub2e4\ub974\uba74 \ud55c \ubc88\ub9cc \ub2e4\uc2dc \uc5f4\uc5b4 \ubc14\ub85c \ubc18\uc601\ud55c\ub2e4. \uacf5\uc6a9 \uc124\uc815\uc5d0 \uc801\uc740 \uac12\uc774 index.html \uac12\ubcf4\ub2e4 \uc6b0\uc120\uc774\uace0, \ube44\uc6b4 \uce78\uc740 index.html \uac12\uc744 \uc4f4\ub2e4.
+  // \ud30c\uc77c\uc774 \uc5c6\uc73c\uba74 \uc544\ubb34 \uc77c\ub3c4 \uc5c6\ub2e4 (\uc571\ub9c8\ub2e4 index.html \uac12 \uadf8\ub300\ub85c).
+  var SK = 'pgb.shared', SHARED = {};
+  try { SHARED = JSON.parse(localStorage.getItem(SK) || '{}') || {}; } catch (e) { SHARED = {}; }
+  function sharedText(id) { return typeof SHARED[id] === 'string' ? SHARED[id] : ''; }
+  // \uacf5\uc6a9 \uc790\ub8cc \ud30c\uc77c(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u00b7 SOP \u2026)\uc740 DATA_<\ud30c\uc77c \uc774\ub984> \ube14\ub85d (BK 2026-12-23: \ud3f4\ub354\ub97c \uace0\ub974\uc9c0 \uc54a\uc544\ub3c4 \ubaa8\ub450\uc5d0\uac8c \ubcf4\uc774\uac8c)
+  function sharedData(name) { return sharedText('DATA_' + String(name).toUpperCase()); }
+  function sharedSync() {
+    if (window.PGB_NOSYNC || !document.getElementById('APP_BRAND') || window.parent !== window) return;
+    var f = document.createElement('iframe'), got = false, t0 = 0;
+    f.hidden = true; f.title = 'settings'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    function put(o) { // \ub2ec\ub77c\uc84c\uc744 \ub54c\ub9cc \uc800\uc7a5 \u2192 \ub2e4\uc2dc \uc5f4\uae30. \uc800\uc7a5\uc774 \uc548 \ub418\ub294 PC \uc5d0\uc11c\ub294 \ub2e4\uc2dc \uc5f4\uc9c0 \uc54a\ub294\ub2e4 (\ub418\ud480\uc774 \ubc29\uc9c0)
+      var t = JSON.stringify(o);
+      if (t === JSON.stringify(SHARED)) return;
+      try { localStorage.setItem(SK, t); if (localStorage.getItem(SK) === t) location.reload(); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    }
+    function end(o) { if (got) return; got = true; clearTimeout(t0); if (o) put(o); f.remove(); }
+    window.addEventListener('message', function (e) {
+      if (got || e.source !== f.contentWindow || !e.data) return;
+      if (e.data.type === 'pgb-shared-wait') { clearTimeout(t0); t0 = setTimeout(end, 30000); f.dataset.wait = '1'; return; } // \ud30c\uc77c\uc744 \uc77d\ub294 \uc911. \ub05d\ub0b4 \ub2f5\uc774 \uc5c6\uc73c\uba74 \uc9c0\ub09c\ubc88 \uac12 \uadf8\ub300\ub85c
+      if (e.data.type !== 'pgb-shared' || !e.data.blocks) return;
+      var o = {}, k;
+      for (k in e.data.blocks) if (/^[A-Z][A-Z0-9_-]{2,40}$/.test(k) && typeof e.data.blocks[k] === 'string' && e.data.blocks[k].length <= 3000000) o[k] = e.data.blocks[k];
+      (e.data.keep || []).forEach(function (x) { if (typeof SHARED[x] === 'string') o[x] = SHARED[x]; }); // \uc5f0\uacb0\uc774 \ub04a\uaca8 \ubabb \uc77d\uc740 \ud30c\uc77c\uc740 \uc9c0\ub09c\ubc88 \uac12
+      var q = {}; Object.keys(o).sort().forEach(function (x) { q[x] = o[x]; });
+      end(q);
+    });
+    f.addEventListener('load', function () { if (!got && !f.dataset.wait) t0 = setTimeout(function () { end({}); }, 1500); }); // \ud30c\uc77c\uc744 \uce58\uc6e0\uc73c\uba74 \uc608\uc804 \uac12\ub3c4 \ubc84\ub9b0\ub2e4
+    f.src = '../Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); // \uc6f9\uc5d0\uc11c\ub294 \ube0c\ub77c\uc6b0\uc800\uac00 \uc608\uc804 \uae00\uc790\ub97c \uae30\uc5b5\ud574 \ub450\uc9c0 \uc54a\uac8c
+    document.body.appendChild(f);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sharedSync); else sharedSync();
+  function clean(v) {
+    var s = String(v || '').trim();
+    s = s.replace(/[,;]+\s*$/, '').trim();          // \ub05d \uc27c\ud45c
+    s = s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim(); // \uc55e\ub4a4 \ub530\uc634\ud45c (\ud55c\ucabd\ub9cc \uc788\uc5b4\ub3c4)
+    s = s.replace(/\\/g, '/');                          // \uc5ed\uc2ac\ub798\uc2dc \u2192 /
+    if (/^www\.|^[a-z0-9-]+(\.[a-z0-9-]+)+\.[a-z]{2,}(\/|$)/i.test(s) && !/^[a-z]+:\/\//i.test(s)) s = 'https://' + s; // https:// \ube60\uc9d0
+    return s;
+  }
+  function parse(text) {
+    var out = {}, bad = [];
+    String(text || '').split(/\r?\n/).forEach(function (line, n) {
+      var t = line.trim();
+      if (!t || /^[{}\[\]]+,?$/.test(t) || /^(#|\/\/)/.test(t)) return;
+      var m = /^["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*(=|:(?!\/\/))\s*(.*)$/.exec(t);
+      if (!m) { bad.push(n + 1); return; }
+      var v = clean(m[3]);
+      if (v) out[m[1].toLowerCase()] = v; else bad.push(n + 1);
+    });
+    return { links: out, bad: bad };
+  }
+  /** \uc8fc\uc18c + \uadf8 \uc571 \uc548\uc758 \ud654\uba74(hash). \ud3f4\ub354 \uc8fc\uc18c\uba74 index.html \uc744 \ubd99\uc778\ub2e4 */
+  function join(base, hash) {
+    var u = String(base || '');
+    if (!/\.html?(\?|#|$)/i.test(u)) u = u.replace(/\/?$/, '/') + 'index.html';
+    return u + (hash || '');
+  }
+  /** key = \uc800\uc7a5 \ud0a4(\uc608: pgb.linetour.links). \ube14\ub85d\uc774 \uc788\uc73c\uba74 \uc77d\uc5b4\uc11c \uc800\uc7a5, \uc5c6\uc73c\uba74 \uc800\uc7a5\ub41c \uac12. defs = \ube4c\ub4dc \uae30\ubcf8\uac12 */
+  function read(key, defs) {
+    var el = document.getElementById('APP_LINKS'), got = null, res = { links: {}, bad: [], from: 'default' };
+    if (el) {
+      res = parse(el.textContent); res.from = 'file';
+      try { localStorage.setItem(key, JSON.stringify(res.links)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+    } else {
+      try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; }
+      if (got && typeof got === 'object') { res.links = got; res.from = 'saved'; }
+    }
+    var all = {};
+    Object.keys(defs || {}).forEach(function (k) { all[k] = defs[k]; });
+    Object.keys(res.links).forEach(function (k) { all[k] = res.links[k]; });
+    res.all = all;
+    return res;
+  }
+  window.PGB_LINKS = { parse: parse, clean: clean, join: join, read: read };
+
+  // ---- \ud45c\uc2dc \ubb38\uad6c \ube14\ub85d APP_BRAND (BK 2026-12-23) ----
+  // index.html \uc704\ucabd <script type="text/plain" id="APP_BRAND"> \uc548\uc5d0 "\uc774\ub984 = \ubb38\uad6c" \ud55c \uc904\uc529 (mark = \ubcf4\uc548 \ubb38\uad6c \u00b7 org = \uc18c\uc18d \u00b7 credit = \uc81c\uc791 \u2026).
+  // \uad00\ub9ac\uc790\uac00 GitHub \uc5d0 \uc62c\ub9ac\uae30 \uc804\uc5d0 \uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce5c\ub2e4. \ud654\uba74 \uc124\uc815\uc5d0\uc11c\ub294 \ubc14\uafb8\uc9c0 \uc54a\ub294\ub2e4.
+  // \uc774 \uac12\uc774 \ud56d\uc0c1 \uc774\uae34\ub2e4: \uc608\uc804\uc5d0 \uc774 PC \uc5d0 \uc800\uc7a5\ub41c \ubb38\uad6c(\uc124\uc815 \u00b7 \uad00\ub9ac\uc790 \uc785\ub825)\ub294 \uc77d\uc9c0 \uc54a\ub294\ub2e4. \ube44\uc6b4 \uce78\uc740 \ud654\uba74\uc5d0 \uc548 \ub098\uc628\ub2e4.
+  // key \ub97c \uc8fc\uba74 \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc744 \uadf8 \ud0a4\uc5d0 \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function text(v) {
+    var s = String(v || '').trim().replace(/[,;]+\s*$/, '').trim();
+    return s.replace(/^["'\u201c\u2018]+|["'\u201d\u2019]+$/g, '').trim();
+  }
+  function parseBrand(src, names) {
+    var out = {};
+    names.forEach(function (n) { out[n] = ''; });
+    String(src || '').split(/\r?\n/).forEach(function (line) {
+      var m = /^\s*["'\u201c\u2018]?([A-Za-z][\w-]*)["'\u201d\u2019]?\s*[=:]\s*(.*)$/.exec(line);
+      if (m && Object.prototype.hasOwnProperty.call(out, m[1].toLowerCase())) out[m[1].toLowerCase()] = text(m[2]);
+    });
+    return out;
+  }
+  // blockId: \uae30\ubcf8 APP_BRAND. \uac19\uc740 "\uc774\ub984 = \uac12" \uaf34\uc758 \ub2e4\ub978 \ube14\ub85d(\uc608: Tool Kit APP_POUCH)\ub3c4 \uac19\uc740 \uaddc\uce59\uc73c\ub85c \uc77d\ub294\ub2e4
+  function readBrand(key, names, blockId) {
+    var el = document.getElementById(blockId || 'APP_BRAND'), out = {}, got = null, i, sh = parseBrand(sharedText(blockId || 'APP_BRAND'), names);
+    function over(o) { names.forEach(function (n) { if (sh[n]) o[n] = sh[n]; }); return o; } // \uacf5\uc6a9 \uc124\uc815\uc774 \uc6b0\uc120
+    names.forEach(function (n) { out[n] = ''; });
+    if (el) {
+      out = over(parseBrand(el.textContent, names));
+      if (key) try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      out.from = 'file';
+      return out;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object') for (i = 0; i < names.length; i++) if (typeof got[names[i]] === 'string') out[names[i]] = got[names[i]];
+    over(out);
+    out.from = got ? 'saved' : 'none';
+    return out;
+  }
+  window.PGB_BRAND = { parse: parseBrand, read: readBrand };
+  // \uae30\ubcf8 \uc124\uc815\uac12 \ube14\ub85d (BK 2026-12-23): index.html \uc704\ucabd APP_DEFAULTS \ube14\ub85d (application/json).
+  // \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c [\uae30\ubcf8\uac12 \ub0b4\ubcf4\ub0b4\uae30] \ub85c \ub9cc\ub4e0 \uae00\uc744 \ubd99\uc5ec \ub123\uace0 GitHub \uc5d0 \uc62c\ub9ac\uba74 \ubaa8\ub4e0 \uc0ac\uc6a9\uc790\uc758 \uae30\ubcf8\uac12\uc774 \ub41c\ub2e4.
+  // stamp = \ube14\ub85d \uae00\uc790\uc758 \uc9c0\ubb38. \uc774 PC \uc5d0 \ub0a8\uc740 \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uac19\uc740 stamp \uc77c \ub54c\ub9cc \uc4f0\uace0, \uc0c8 \uae30\ubcf8\uac12\uc774 \uc62c\ub77c\uc624\uba74 \ubb34\uc2dc\ud55c\ub2e4.
+  // \uccab \ud654\uba74\uc774 \uc77d\uc740 \uac12\uc740 key \uc5d0 {stamp, data} \ub85c \ub0a8\uaca8, \ube14\ub85d\uc774 \uc5c6\ub294 \ub2e4\ub978 \ud654\uba74(MTS \ub4f1)\uc774 \uac19\uc774 \uc4f4\ub2e4.
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; }
+  function readDefaults(key) {
+    var el = document.getElementById('APP_DEFAULTS'), got = null, data = {}, txt;
+    if (el) {
+      txt = sharedText(/toolkit/.test(key || '') ? 'TOOLKIT_DEFAULTS' : 'GUIDE_DEFAULTS').trim() || el.textContent.trim(); var bad = false;
+      if (txt) { try { data = JSON.parse(txt); if (!data || typeof data !== 'object' || Array.isArray(data)) { data = {}; bad = true; } } catch (e) { data = {}; bad = true; } }
+      var o = { stamp: bad ? '' : stampOf(txt), data: data, from: 'file', bad: bad };
+      if (key) try { localStorage.setItem(key, JSON.stringify({ stamp: o.stamp, data: data })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ }
+      return o;
+    }
+    if (key) { try { got = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { got = null; } }
+    if (got && typeof got === 'object' && got.data && typeof got.data === 'object') return { stamp: String(got.stamp || ''), data: got.data, from: 'saved', bad: false };
+    return { stamp: '', data: {}, from: 'none', bad: false };
+  }
+  // \uc774 PC \uac12(local)\uc744 \uc4f8\uc9c0: \uad00\ub9ac\uc790 \uc124\uc815\uc740 \uc9c0\uae08 \uae30\ubcf8\uac12(stamp) \uc704\uc5d0\uc11c \uc800\uc7a5\ud55c \uac83\ub9cc \uc4f4\ub2e4
+  function fresh(local, stamp) { return !!(local && typeof local === 'object' && (local.__base || '') === (stamp || '')); }
+  // \ub0b4\ubcf4\ub0b4\uae30 \uae00: \uc0ac\ub78c\uc774 \uc77d\uae30 \uc26c\uc6b4 JSON (\ud55c \ub2e8\uacc4 \ub4e4\uc5ec\uc4f0\uae30)
+  function exportText(data) { return JSON.stringify(data, null, 1); }
+  window.PGB_SHARED = { on: Object.keys(SHARED).length > 0, text: sharedText, data: sharedData };
+  window.PGB_DEFAULTS = { read: readDefaults, fresh: fresh, stamp: stampOf, text: exportText };
+})();
+
+;
+// \uad00\ub9ac\uc790 \uc2dc\ud5d8 \uac12: \ud5c8\ube0c \u00b7 \uacf5\uc815 \ud654\uba74 \u00b7 \uc9dd \uc571 \u00b7 \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \uac19\uc774 \uc4f4\ub2e4 (spec/62 10\uc7a5)
+(function () {
+  // ---- \uc2dc\ud5d8 \uac12 (BK 2026-12-23): \uad00\ub9ac\uc790\uac00 \ud654\uba74\uc5d0\uc11c \ubc14\uafbc \uac12\uc740 \uc774 PC \uc5d0\uc11c\ub9cc \ubcf4\uc774\ub294 '\uc2dc\ud5d8 \uac12'\uc774\ub2e4 ----
+  // \uc9c0\uae08 \uacf5\uc6a9 \uac12(\uc9c0\ubb38) \uc704\uc5d0\uc11c \ub9cc\ub4e0 \uac83\ub9cc \uc4f0\uc778\ub2e4. \uc0c8 \uacf5\uc6a9 \ud30c\uc77c\uc744 \uc62c\ub9ac\uba74 \uc9c0\ubb38\uc774 \ub2ec\ub77c\uc838 \uc800\uc808\ub85c \ubc84\ub824\uc9c4\ub2e4 \u2192 \uc61b \uac12\uc774 \uc0c8 \uacf5\uc6a9 \uac12\uc744 \uc774\uae30\uc9c0 \uc54a\ub294\ub2e4.
+  //   pgb.test.<\uc774\ub984> = {base, v}   registry(\uba54\ub274) \u00b7 DATA_<\ud30c\uc77c>(\uc5c5\ubb34 \uc0ac\uc774\ud2b8 \u00b7 \uc124\ube44 \u2026)
+  //   pgb.mts.<\uacf5\uc815>.conf \u00b7 pgb.comm.<\uacf5\uc815> = {\u2026, __base, __src}   __src 'folder' = \ub370\uc774\ud130 \ud3f4\ub354\uc5d0\uc11c \uc77d\uc740 \uc0ac\ubcf8 (\uc2dc\ud5d8 \uac12 \uc544\ub2d8)
+  //   pgb.toolkit.hub = {order, enabled, __base, __test}
+  var TP = 'pgb.test.', SH = ls('pgb.shared') || {};
+  function stampOf(t) { var h = 5381, i; t = String(t || ''); for (i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return t.trim() ? 'd' + h.toString(36) + '.' + t.length : ''; } // applinks.js \uc640 \uac19\uc740 \uc9c0\ubb38
+  function sharedText(id) { return typeof SH[id] === 'string' ? SH[id] : ''; }
+  function ls(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function baseOf(id) { return id.indexOf('DATA_') === 0 ? stampOf(sharedText(id)) : (ls('pgb.guide.defaults') || {}).stamp || ''; }
+  function testGet(id) { var x = ls(TP + id); return x && x.v != null && (x.base || '') === baseOf(id) ? x.v : null; }
+  function testPut(id, v) { try { localStorage.setItem(TP + id, JSON.stringify({ base: baseOf(id), v: v })); } catch (e) { /* \uc800\uc7a5 \ubd88\uac00 */ } testBar(); }
+  function testList() {
+    var out = [], i, k, m, v, keys = [];
+    try { for (i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return out; }
+    keys.sort().forEach(function (k) {
+      if (k.indexOf(TP) === 0) { m = k.slice(TP.length); v = testGet(m); if (v != null) out.push({ key: k, kind: m === 'registry' ? 'registry' : 'data', id: m, name: m === 'registry' ? '\uba54\ub274' : m === 'DATA_WORK_LINK' ? '\uc5c5\ubb34 \uc0ac\uc774\ud2b8' : m.replace(/^DATA_EQP_/, '\uc124\ube44 '
+).replace(/^DATA_NEWCHECK_/, '\uc2e0\uc81c\ud488 \uc810\uac80\ud45c ').replace(/^DATA_/, '').replace('STANDARD', '\ud45c\uc900\uc815\ubcf4').replace('CHECKLIST', '\uccb4\ud06c\ub9ac\uc2a4\ud2b8'), v: v }); return; }
+      m = /^pgb\.mts\.([a-z0-9-]+)\.conf$/.exec(k);
+      if (m) { v = ls(k); if (v && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'mts', id: m[1], name: m[1].toUpperCase() + ' MTS', v: v }); return; }
+      m = /^pgb\.comm\.([a-z0-9-]+)$/.exec(k);
+      if (m) { v = ls(k); if (v && Array.isArray(v.rows) && !v.__src && (v.__base || '') === baseOf('')) out.push({ key: k, kind: 'comm', id: m[1], name: m[1].toUpperCase() + ' Commonality', v: v.rows }); return; }
+      if (k === 'pgb.toolkit.hub') { v = ls(k); if (v && v.__test && (v.__base || '') === ((ls('pgb.toolkit.defaults') || {}).stamp || '')) out.push({ key: k, kind: 'hub', id: '', name: 'Tool Kit \ub3c4\uad6c \uc21c\uc11c', v: v }); }
+    });
+    return out;
+  }
+  /** \uc774 \uc571\uc5d0\uc11c \ubcf4\uc774\ub294 \uc2dc\ud5d8 \uac12\ub9cc (Tool Kit = \ub3c4\uad6c \uc21c\uc11c, Guide Book = \ub098\uba38\uc9c0, \ub2e4\ub978 \uc571\uc740 \uc5c6\uc74c) */
+  function mine() { var tk = !!window.TK, gb = !!(window.PGB_APP || document.getElementById('pgb-registry')); return testList().filter(function (x) { return x.kind === 'hub' ? tk : gb && !tk; }); }
+  function testClear() { mine().forEach(function (x) { try { localStorage.removeItem(x.key); } catch (e) { /* \ubb34\uc2dc */ } }); }
+  /** \ub124 \uc571 \ud3f4\ub354 \uc606 \uacf5\uc6a9 \uc124\uc815 \ud30c\uc77c\uc758 \uc0c1\ub300 \uc8fc\uc18c (\uacf5\uc815 \ud654\uba74 \u00b7 \ub3c4\uad6c \ud654\uba74\uc740 \ub354 \uc548\ucabd \ud3f4\ub354\uc5d0 \uc788\ub2e4) */
+  function settingsHref() { var p = location.pathname; return (/\/apps\/[^/]+\/[^/]*$/.test(p) ? '../../../' : /\/modules\/[^/]*$/.test(p) ? '../../' : '../') + 'Settings/settings.html' + (location.protocol === 'file:' ? '' : '?t=' + Date.now()); } // \uc6f9\uc5d0\uc11c\ub294 \ub298 \uc0c8 \ud30c\uc77c\uc744 \uc5f0\ub2e4
+  // ---- [\uc124\uc815 \ud30c\uc77c \uc800\uc7a5] (BK 2026-12-24): \uc2dc\ud5d8 \uac12\uc744 \uc9c0\uae08 \uacf5\uc6a9 \uac12\uc5d0 \ud569\uccd0 settings.json \ud558\ub098\ub85c \ubc1b\ub294\ub2e4. \ud45c \u00b7 \uac8c\uc2dc\ud310\uc740 \uc6d0\ub798 \uc774\ub984\uc758 \ud30c\uc77c\ub85c \ub530\ub85c ----
+  /** settings.json \uc758 \uae00 \u2192 \uc571\uc774 \uc77d\ub294 \ube14\ub85d \uae00\uc790 */
+  function toBlocks(o) {
+    var out = {}, g = o.guide || {}, tk = o.toolkit || {}, k;
+    function lines(x) { return Object.keys(x || {}).map(function (n) { return n + ' = ' + String(x[n] == null ? '' : x[n]).replace(/[\r\n]+/g, ' ').trim(); }).join('\n'); }
+    if (o.brand) out.APP_BRAND = lines(o.brand);
+    if (o.pouch) out.APP_POUCH = lines(o.pouch);
+    for (k in g) { out.GUIDE_DEFAULTS = JSON.stringify(g); break; }
+    if (tk.hub) out.TOOLKIT_DEFAULTS = JSON.stringify({ toolkit: tk });
+    return out;
+  }
+  function parseSet(t) { try { var o = JSON.parse(String(t || '').replace(/^\uFEFF/, '') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function fileOf(id) { var n = id.replace(/^DATA_/, ''); return { WORK_LINK: 'Work_link.csv', SOP: 'SOP.json', STANDARD: 'Standard.json', CHECKLIST: 'Checklist.json' }[n] || n.toLowerCase() + '.csv'; }
+  /** \uc9c0\uae08 settings.json(\uae00) + \uc2dc\ud5d8 \uac12 \u2192 { json, took: [\uc774\ub984], files: [{name, text}] } */
+  function merge(base, list) {
+    var o = JSON.parse(JSON.stringify(base || {})), took = [], files = [], g = o.guide || {}, k;
+    list.forEach(function (x) {
+      var before = JSON.stringify([g, o.toolkit]), v;
+      if (x.kind === 'data') { files.push({ name: fileOf(x.id), text: (/json$/.test(fileOf(x.id)) ? '' : '\ufeff') + String(x.v).replace(/^\uFEFF/, '') }); took.push(x.name); return; }
+      if (x.kind === 'registry') { g.registry = JSON.parse(JSON.stringify(x.v)); delete g.registry.updated_by; }
+      else if (x.kind === 'mts') { v = {}; for (k in x.v) if (k.slice(0, 2) !== '__') v[k] = x.v[k]; (g.mts = g.mts || {})[x.id] = v; }
+      else if (x.kind === 'comm') (g.comm = g.comm || {})[x.id] = x.v;
+      else if (x.kind === 'hub') (o.toolkit = o.toolkit || {}).hub = { order: x.v.order, enabled: x.v.enabled };
+      if (JSON.stringify([g, o.toolkit]) !== before) took.push(x.name);
+    });
+    if (Object.keys(g).length) o.guide = g;
+    var top = { type: 'pgb-settings', schema: 1 };
+    for (k in o) if (!(k in top)) top[k] = o[k];
+    return { json: top, took: took, files: files, set: list.some(function (x) { return x.kind !== 'data'; }) };
+  }
+  function give(files) { // \uc5ec\ub7ec \uac1c\uba74 \uc870\uae08\uc529 \ub744\uc6cc \ub0b4\ub824\ubc1b\ub294\ub2e4 (\ud55c\uaebc\ubc88\uc5d0 \ub204\ub974\uba74 \ube0c\ub77c\uc6b0\uc800\uac00 \ub4a4\uc758 \uac83\uc744 \ubc84\ub9b0\ub2e4)
+    files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.text], { type: 'application/octet-stream' })); a.download = f.name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }, i * 400);
+    });
+  }
+  /** \uc2dc\ud5d8 \uac12 \uc804\ubd80(\ub124 \uc571)\ub97c \ud30c\uc77c\ub85c \ubc1b\ub294\ub2e4. base \u00b7 extra = \uacf5\uc6a9 \uc124\uc815 \ud654\uba74\uc774 \ub118\uae30\ub294 \uac12 */
+  function save(base, force, more) {
+    var m = merge(base || parseSet(sharedText('SETTINGS_JSON')), testList()), out = m.files.slice(), has = {};
+    out.forEach(function (f) { has[f.name] = 1; });
+    (more || []).forEach(function (f) { if (!has[f.name]) out.push(f); });
+    if (m.set || force) out.unshift({ name: 'settings.json', text: JSON.stringify(m.json, null, 2) + '\n' });
+    give(out);
+    return out.map(function (f) { return f.name; });
+  }
+  function saved(names) { return '\ubc1b\uc740 \ud30c\uc77c: ' + names.join(', ') + '\nGitHub\uc758 Settings \ud3f4\ub354\uc5d0 \uc774 \uc774\ub984 \uadf8\ub300\ub85c \uc62c\ub9ac\uba74 \ubaa8\ub450\uc5d0\uac8c \uc801\uc6a9\ub429\ub2c8\ub2e4. (\uc774\ub984\uc5d0 (1)\uc774 \ubd99\uc5c8\uc73c\uba74 \uc9c0\uc6b0\uc138\uc694)'
+; }
+  /** \uc2dc\ud5d8 \uac12\uc774 \uc788\ub294 \ub3d9\uc548 \ud654\uba74 \uc544\ub798 \uac00\uc6b4\ub370\uc5d0 \uc54c\ub824 \uc900\ub2e4 */
+  function testBar() {
+    if (window.PGB_NOSYNC || !document.body) return;
+    try { if (window.top !== window) return; } catch (e) { return; }
+    var old = document.getElementById('pgbTest'), l = mine(), b, a, d;
+    if (old) old.remove();
+    if (!l.length) return;
+    b = document.createElement('div'); b.id = 'pgbTest'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:60;max-width:calc(100vw - 24px);display:flex;gap:10px;align-items:center;padding:7px 12px;border-radius:8px;background:#7a4b00;color:#fff;white-space:pre-line;font:13px/1.4 "Malgun Gothic",system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.25)'
+;
+    var t = document.createElement('span'), names = l.map(function (x) { return x.name; });
+    t.textContent = '\uc2dc\ud5d8 \uc911, \uc774 PC\uc5d0\uc11c\ub9cc \ubcf4\uc784: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' \uc678 ' + (names.length - 3) + '\uac1c' : ''); b.appendChild(t);
+    var css = 'font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:3px 9px;cursor:pointer;text-decoration:none;white-space:nowrap';
+    a = document.createElement('button'); a.type = 'button'; a.id = 'pgbTestGo'; a.textContent = '\uc124\uc815 \ud30c\uc77c \uc800\uc7a5'; a.style.cssText = css;
+    a.addEventListener('click', function () { t.textContent = saved(save()); }); b.appendChild(a);
+    d = document.createElement('button'); d.type = 'button'; d.id = 'pgbTestDrop'; d.textContent = '\uc2dc\ud5d8 \uac12 \ubc84\ub9ac\uae30'; d.style.cssText = css;
+    d.addEventListener('click', function () { if (!d.dataset.sure) { d.dataset.sure = '1'; d.textContent = '\ud55c \ubc88 \ub354 \ub204\ub974\uba74 \ubc84\ub9bd\ub2c8\ub2e4'; return; } testClear(); location.reload(); });
+    b.appendChild(d);
+    document.body.appendChild(b);
+  }
+  if (document.readyState === 'complete') testBar(); else window.addEventListener('load', testBar);
+  window.PGB_TEST = { get: testGet, put: testPut, list: testList, clear: testClear, show: testBar, href: settingsHref, blocks: toBlocks, parse: parseSet, merge: merge, save: save, saved: saved, give: give, file: fileOf };
+})();
+
+;
+// Main (C.PKG \uc2dc\uc791 \ud654\uba74): \uc138 \uc571\uc73c\ub85c \uac00\ub294 \ub2e8\ucd94 3\uac1c + \uc124\uc815. \uc571 \ucf54\ub4dc\ub294 \uc11e\uc9c0 \uc54a\uace0 \ub9c1\ud06c\ub85c\ub9cc \uc787\ub294\ub2e4 (spec/62 2\uc7a5).
+(function () {
+  var C = window.MAIN || {}, LS = window.localStorage;
+  function get(k) { try { return JSON.parse(LS.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { /* \ubb34\uc2dc */ } }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var K = { theme: 'pgb.main.theme', brand: 'pgb.main.brand', usage: 'pgb.main.usage' };
+  var ICON = {
+    guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg>',
+    tour: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="5" height="5" rx="1.2"/><rect x="9.5" y="15" width="5" height="5" rx="1.2"/><rect x="16.5" y="4" width="5" height="5" rx="1.2"/><path d="M5 9v3.5a2.5 2.5 0 0 0 2.5 2.5h2M14.5 17.5h2a2.5 2.5 0 0 0 2.5-2.5V9"/></svg>'
+,
+    toolkit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'
+  };
+
+  // \ud45c\uc2dc \ubb38\uad6c (BK 2026-12-23): index.html \uc704\ucabd APP_BRAND \ube14\ub85d\ub9cc \uc77d\ub294\ub2e4 (\ud654\uba74 \uc124\uc815 \u00b7 \uc608\uc804\uc5d0 \uc800\uc7a5\ub41c \uac12\uc740 \uc4f0\uc9c0 \uc54a\uc74c)
+  var BR = window.PGB_BRAND ? window.PGB_BRAND.read(null, ['mark', 'org', 'credit']) : { mark: '', org: '', credit: '', from: 'none' };
+  function brand() { return BR; }
+  try { LS.removeItem(K.brand); } catch (e) { /* v1.0.3 \uae4c\uc9c0 \uad00\ub9ac\uc790 \uc785\ub825\uac12 \uc9c0\uc6c0 */ }
+  // \uc571 \uc8fc\uc18c: HTML \ud30c\uc77c \uc704\ucabd\uc758 APP_LINKS \ube14\ub85d("\uc774\ub984 = \uc8fc\uc18c" \ud55c \uc904\uc529, \uba54\ubaa8\uc7a5\uc73c\ub85c \uace0\uce68). \ud654\uba74\uc5d0\uc11c\ub294 \ubc14\uafc0 \uc218 \uc5c6\ub2e4.
+  // \ub530\uc634\ud45c \u00b7 \uc27c\ud45c\ub97c \ube7c\uba39\uc5b4\ub3c4 \uc77d\ub294\ub2e4 (BK 2026-12-22: \ub530\uc634\ud45c \ud558\ub098 \ube60\uc838 \uc138 \uc8fc\uc18c\uac00 \ub2e4 \uae30\ubcf8\uac12\uc73c\ub85c \ub3cc\uc544\uac04 \uc77c). \ubabb \uc77d\uc740 \uc904\ub9cc \uae30\ubcf8\uac12
+  var DEF = {}; C.apps.forEach(function (a) { DEF[a.id] = a.url; });
+  var LR = window.PGB_LINKS ? window.PGB_LINKS.read('pgb.main.links', DEF) : { all: DEF, bad: [], links: {} };
+  var LINKS = LR.all, linksBad = LR.bad.length > 0;
+  function urlOf(a) { var u = LINKS[a.id]; return typeof u === 'string' && u.trim() ? u.trim() : a.url; }
+  try { LS.removeItem('pgb.main.apps'); } catch (e) { /* v1.0.0 \ud654\uba74 \uc124\uc815\uac12 \uc9c0\uc6c0 */ }
+
+  // \ud14c\ub9c8: light \u00b7 dark \u00b7 auto(\uc2dc\uc2a4\ud15c)
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function themePref() { var t = get(K.theme); return t === 'dark' || t === 'light' || t === 'auto' ? t : 'light'; }
+  function applyTheme() {
+    var p = themePref(), t = p === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : p;
+    document.documentElement.setAttribute('data-theme', t);
+    $('themeTx').textContent = t === 'dark' ? '\ub2e4\ud06c' : '\ub77c\uc774\ud2b8';
+    Array.prototype.forEach.call(document.querySelectorAll('#themeSeg [data-th]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-th') === p)); });
+  }
+  if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
+
+  // \uc81c\uc791 \u00b7 \ubc84\uc804 (BK 2026-12-23): \uccab \ud654\uba74\uc5d0 \ub450\uc9c0 \uc54a\uace0 \uc124\uc815 \u203a \uc815\ubcf4 \uc548\uc5d0\ub9cc
+  function about() {
+    return '<p><b>C.PKG Main</b> v' + esc(C.ver) + ' <span class="small">\u00b7 \ube4c\ub4dc ' + esc(C.built || '') + '</span></p>' +
+      (BR.credit ? '<p>' + esc(BR.credit) + '</p>' : '');
+  }
+  // \uad00\ub9ac\uc790 \ubaa8\ub4dc (BK 2026-12-22): Guide Book \uacfc \uac19\uc740 \ube44\ubc00\ubc88\ud638. \uc800\uc7a5\uc18c\uc5d0\ub294 \ud574\uc2dc\ub9cc (sha256('pgb.admin:' + \ube44\ubc00\ubc88\ud638)). \uc2e4\uc218 \ubc29\uc9c0\uc6a9 \uc7a0\uae08
+  var PIN = 'a1fb4e703a9ef1fa4936801721ff285a97ac85330856674412e054892afe6972', K_ADM = 'pgb.main.admin';
+  function admOn() { try { return sessionStorage.getItem(K_ADM) === '1'; } catch (e) { return false; } }
+  function setAdm(on) { try { if (on) sessionStorage.setItem(K_ADM, '1'); else sessionStorage.removeItem(K_ADM); } catch (e) { /* \ubb34\uc2dc */ } renderSettings(); }
+  function renderBrand() {
+    var b = brand();
+    $('mark').textContent = b.mark; $('mark').hidden = !b.mark;
+    $('org').textContent = b.org; $('org').hidden = !b.org;
+  }
+
+  // \uce74\ub4dc = \uc544\uc774\ucf58 \u00b7 \uc774\ub984 \u00b7 \ud55c \uc904 (BK 2026-12-22: \ubc88\ud638 \u00b7 \ubd80\uc81c \u00b7 \u2197 \u00b7 \uc8fc\uc18c \uae00\uc790 \uc5c6\uc74c, Guide Book \ub9cc \uacf5\uc815 \uce69)
+  function renderApps() {
+    $('apps').innerHTML = C.apps.map(function (a, i) {
+      var line = a.chips ? '<span class="chips">' + a.chips.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span>' : '<span class="desc">' + esc(a.desc || '') + '</span>';
+      return '<a class="card c' + (i + 1) + '" id="app-' + a.id + '" data-app="' + a.id + '" href="' + esc(urlOf(a)) + '" title="' + esc(a.en) + ' \uc5f4\uae30">' +
+        '<span class="ico">' + ICON[a.id] + '</span><span class="txt"><h2 class="app-title">' + esc(a.en) + '</h2>' + line + '</span></a>';
+    }).join('');
+  }
+
+  // \uc0ac\uc6a9 \uae30\ub85d (spec/62 4\uc7a5): \uc571\ubcc4 \ub204\ub978 \ud69f\uc218 \u00b7 \ub9c8\uc9c0\ub9c9 \ub0a0\uc9dc\ub9cc
+  function count(id) { var u = get(K.usage) || {}, v = u[id] || [0, '']; u[id] = [v[0] + 1, today()]; put(K.usage, u); }
+  function nameOf(id) { var n = id === 'home' ? 'Main' : id; C.apps.forEach(function (a) { if (a.id === id) n = a.en; }); return n; }
+  function renderUsage() {
+    var u = get(K.usage) || {}, ks = Object.keys(u).sort(function (a, b) { return u[b][0] - u[a][0]; });
+    $('usage').innerHTML = '<tr><th>\ud654\uba74 \u00b7 \uc571</th><th>\ud69f\uc218</th><th>\ub9c8\uc9c0\ub9c9</th></tr>' + (ks.length ? ks.map(function (k) {
+      return '<tr><td>' + esc(nameOf(k)) + '</td><td>' + u[k][0] + '</td><td>' + esc(u[k][1]) + '</td></tr>';
+    }).join('') : '<tr><td colspan="3">\uc544\uc9c1 \uae30\ub85d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.</td></tr>');
+  }
+  function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function usageCsv() {
+    var u = get(K.usage) || {}, id = (get('pgb.user') || {}).id || '';
+    var rows = [['\uc885\ub958', '\uc571', '\ud654\uba74', '\ud69f\uc218', '\ub9c8\uc9c0\ub9c9 \ub0a0\uc9dc', '\uc81c\ubaa9', '\ub0b4\uc6a9', '\uc0ac\ub0b4 ID', '\uc571 \ubc84\uc804']];
+    Object.keys(u).forEach(function (k) { rows.push(['\uc0ac\uc6a9', 'Main', nameOf(k), u[k][0], u[k][1], '', '', id, C.ver]); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'usage_main_' + (id || 'me') + '_' + today().replace(/-/g, '') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+  }
+
+  function renderSettings() {
+    renderUsage();
+    $('linksNow').innerHTML = '<tr><th>\uc571</th><th>\uc9c0\uae08 \uc4f0\ub294 \uc8fc\uc18c</th><th>\uc77d\uc740 \uacf3</th></tr>' + C.apps.map(function (a) {
+      return '<tr><td>' + esc(a.id + ' \u00b7 ' + a.en) + '</td><td><code>' + esc(urlOf(a)) + '</code></td><td>' + (LR.links[a.id] ? 'APP_LINKS' : '\uae30\ubcf8 \uc8fc\uc18c') + '</td></tr>';
+    }).join('');
+    var on = admOn();
+    $('admLock').hidden = on; $('admBox').hidden = !on; $('admErr').textContent = ''; $('admPin').value = '';
+    $('about').innerHTML = about();
+    $('brandNow').innerHTML = '<tr><th>APP_BRAND</th><th>\uc9c0\uae08 \ubcf4\uc774\ub294 \ubb38\uad6c</th></tr>' + [['mark', '\ubcf4\uc548 \ubb38\uad6c (\ubd89\uc740 \uae00\uc528)'], ['org', '\uc18c\uc18d'], ['credit', '\uc81c\uc791 (\uc124\uc815 \u203a \uc815\ubcf4)']].map(function (x) {
+      return '<tr><td>' + esc(x[0] + ' \u00b7 ' + x[1]) + '</td><td>' + (BR[x[0]] ? esc(BR[x[0]]) : '<span class="small">(\ube44\uc5b4 \uc788\uc74c)</span>') + '</td></tr>';
+    }).join('');
+  }
+
+  // \ud654\uba74 \uc774\ub3d9\uc740 \uc8fc\uc18c \ud574\uc2dc\uc5d0 \ub0a8\uae34\ub2e4: #/ = \uccab \ud654\uba74, #/settings = \uc124\uc815
+  function route() {
+    var set = /^#\/settings/.test(location.hash);
+    $('vHome').hidden = set; $('vSet').hidden = !set;
+    $('setBtn').setAttribute('aria-pressed', String(set));
+    document.title = (set ? 'Settings - ' : '') + 'C.PKG Main';
+    if (set) renderSettings(); else renderApps();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  $('themeBtn').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    put(K.theme, cur === 'dark' ? 'light' : 'dark'); applyTheme();
+  });
+  $('themeSeg').addEventListener('click', function (e) { var t = e.target.closest('[data-th]'); if (t) { put(K.theme, t.getAttribute('data-th')); applyTheme(); } });
+  // [\u2190 \ub4a4\ub85c]: \ubc14\ub85c \uc804 \ud654\uba74 (Main \uc548\uc5d0\uc11c \uc654\uc73c\uba74 \ube0c\ub77c\uc6b0\uc800 \ub4a4\ub85c, \ubc14\ub85c \uc5f4\uc5c8\uc73c\uba74 \uccab \ud654\uba74)
+  var cameIn = false;
+  $('setBtn').addEventListener('click', function () { cameIn = !/^#\/settings/.test(location.hash); });
+  $('backBtn').addEventListener('click', function (e) { if (cameIn) { e.preventDefault(); cameIn = false; history.back(); } });
+  $('apps').addEventListener('click', function (e) { var a = e.target.closest('[data-app]'); if (a) count(a.getAttribute('data-app')); });
+  $('apps').addEventListener('auxclick', function (e) { var a = e.target.closest('[data-app]'); if (a && e.button === 1) count(a.getAttribute('data-app')); });
+  $('usageCsv').addEventListener('click', usageCsv);
+  function tryPin() {
+    var v = $('admPin').value.trim();
+    if (window.PGB_SHA256 && window.PGB_SHA256('pgb.admin:' + v) === PIN) setAdm(true);
+    else { $('admErr').textContent = '\ube44\ubc00\ubc88\ud638\uac00 \ub9de\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.'; $('admPin').select(); }
+  }
+  $('admGo').addEventListener('click', tryPin);
+  $('admPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryPin(); });
+  $('admOff').addEventListener('click', function () { setAdm(false); });
+
+  applyTheme(); renderBrand();
+  if (linksBad) $('hint').hidden = false;
+  if (linksBad) $('hint').textContent = 'APP_LINKS \ube14\ub85d\uc758 ' + LR.bad.join(' \u00b7 ') + '\ubc88\uc9f8 \uc904\uc744 \uc77d\uc9c0 \ubabb\ud574 \uadf8 \uc904\uc740 \uae30\ubcf8 \uc8fc\uc18c\ub97c \uc501\ub2c8\ub2e4. "\uc774\ub984 = \uc8fc\uc18c" \ubaa8\uc591\uc778\uc9c0 \ud655\uc778\ud574 \uc8fc\uc138\uc694.'
+;
+  var u = get(K.usage) || {}, h = u.home || [0, '']; u.home = [h[0] + 1, today()]; put(K.usage, u);
+  route();
+  window.__mainReady = Date.now();
+})();
+
+</script>
+</body>
+</html>

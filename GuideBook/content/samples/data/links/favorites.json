@@ -1,0 +1,24 @@
+{
+  "type": "favorites", "schema": 1, "id": "favorites", "title": "공용 즐겨찾기 (예시)",
+  "version": "1.0", "updated": "2026-12-09", "updated_by": "test01", "origin": "sample",
+  "categories": [
+    { "code": "sys", "name": "사내 시스템", "children": [ { "code": "sys-measure", "name": "계측" }, { "code": "sys-prod", "name": "생산" } ] },
+    { "code": "collab", "name": "협업", "children": [ { "code": "collab-issue", "name": "이슈 관리" }, { "code": "collab-doc", "name": "문서 공유" } ] },
+    { "code": "doc", "name": "문서·규격", "children": [ { "code": "doc-std", "name": "규격" } ] },
+    { "code": "vendor", "name": "설비·업체", "children": [ { "code": "vendor-eqp", "name": "설비 업체" }, { "code": "vendor-mat", "name": "자재 업체" } ] },
+    { "code": "ext", "name": "외부 참고", "children": [ { "code": "ext-std", "name": "표준·학회" } ] },
+    { "code": "app", "name": "앱 바로가기", "children": [ { "code": "app-go", "name": "가이드북 안" } ] }
+  ],
+  "items": [
+    { "title": "시스템 A", "url": "https://system-a.example/", "description": "계측값 조회 (예시)", "category": "sys-measure", "process": ["SBA", "SS"], "kind": "web", "order": 10, "pinned": true },
+    { "title": "시스템 B", "url": "https://system-b.example/issues", "description": "이슈 관리 (예시)", "category": "collab-issue", "process": [], "kind": "web", "order": 20, "pinned": true },
+    { "title": "시스템 C", "url": "https://system-c.example/lot", "description": "생산 이력 조회 (예시)", "category": "sys-prod", "process": [], "kind": "web", "order": 30, "pinned": false },
+    { "title": "규격 문서함", "url": "https://docs.example/std", "description": "사내 규격 문서 (예시)", "category": "doc-std", "process": [], "kind": "web", "order": 50, "pinned": true },
+    { "title": "설비 업체 E 지원", "url": "https://vendor-e.example/support", "description": "볼 어태치 설비 기술 지원 (예시)", "category": "vendor-eqp", "process": ["SBA"], "kind": "web", "order": 60, "pinned": false },
+    { "title": "자재 업체 F", "url": "https://vendor-f.example/", "description": "솔더 볼 자료 (예시)", "category": "vendor-mat", "process": ["SBA"], "kind": "web", "order": 70, "pinned": false },
+    { "title": "마킹 레이저 업체 G", "url": "https://vendor-g.example/", "description": "레이저 마커 매뉴얼 (예시)", "category": "vendor-eqp", "process": ["MK"], "kind": "web", "order": 80, "pinned": false },
+    { "title": "표준 단체 H", "url": "https://standards-h.example/", "description": "패키지 신뢰성 표준 (예시)", "category": "ext-std", "process": [], "kind": "web", "order": 90, "pinned": false },
+    { "title": "SBA 공정 지식", "url": "#/sba/atlas", "description": "가이드북 안 바로가기", "category": "app-go", "process": ["SBA"], "kind": "app", "order": 100, "pinned": false },
+    { "title": "SMT 설비 구조도", "url": "#/smt/concept", "description": "가이드북 안 바로가기", "category": "app-go", "process": ["SMT"], "kind": "app", "order": 110, "pinned": false }
+  ]
+}

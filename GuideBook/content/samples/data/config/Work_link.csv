@@ -1,0 +1,10 @@
+﻿묶음,이름,주소,설명
+예시 · 검색,Google,https://www.google.com,예시 줄 (공개 사이트)
+예시 · 검색,Naver,https://www.naver.com,예시 줄 (공개 사이트)
+예시 · 번역,Papago,https://papago.naver.com,예시 줄. 한영 번역
+예시 · 번역,Google 번역,https://translate.google.com,예시 줄. 여러 언어 번역
+예시 · 표준 문헌,JEDEC,https://www.jedec.org,예시 줄. 반도체 패키지 표준
+예시 · 표준 문헌,IPC,https://www.ipc.org,예시 줄. PCB · 실장 표준
+예시 · 사내 시스템,예시 사내 사이트1,https://site1.example/,가상 주소. 사내 주소로 바꿔 쓰세요
+예시 · 사내 시스템,예시 사내 사이트2,https://site2.example/,가상 주소
+예시 · 품질,예시 사내 사이트3,https://site3.example/,가상 주소

@@ -1,0 +1,17 @@
+﻿#,항목,단위,LSL,Target,USL,비고
+1,Package 짧은 변,mm,3.0,8.0,,작으면 진공 흡착 면적이 모자라 Unit 이 날아감
+2,Strip 두께 (Mold 포함),mm,0.30,0.80,1.50,Blade 노출 길이와 이송 속도를 정하는 값
+3,Scribe Lane 폭,µm,250,300,,Blade 폭과 위치 오차를 더한 값보다 커야 함
+4,Scribe Lane 폭에서 Blade 폭을 뺀 여유,µm,50,100,,작으면 Package 끝을 깎음 · Misalign 불량
+5,Blade 노출 / Blade 폭,-,,10,20,크면 Blade 가 휘어 비스듬히 잘림
+6,Blade 노출에서 절단 깊이를 뺀 여유,mm,0.20,0.40,,작으면 마모 뒤 Hub 가 제품에 닿음
+7,Scribe Lane 안 Cu 비율,%,,10,30,많으면 Burr · Blade 눈 메움
+8,EMC Filler 최대 지름,µm,,55,75,크면 Chipping · Blade 마모가 빨라짐
+9,Ball 과 Package 끝 거리,mm,0.20,0.30,,짧으면 Blade · Table 이 Ball 에 닿음
+10,Strip Warpage (상온),mm,,0.5,1.5,크면 Table 흡착이 새어 절단 중 흔들림
+11,Fiducial 과 Scribe Lane 위치 차이,µm,,20,40,크면 Strip 한쪽 끝에서 Misalign
+12,이송 속도,mm/s,,80,150,두께 · Cu 비율이 크면 낮춰서 시작
+13,냉각수 유량,L/min,1.2,1.5,,모자라면 Burr · 탄 자국
+14,Package Size 편차,µm,-50,0,50,첫 Strip 에서 X · Y 를 따로 잼
+15,Chipping 크기,µm,,20,50,Mold 면과 기판 면을 따로 확인
+16,Tray Pocket 여유,mm,0.10,0.20,0.40,작으면 걸림 · 크면 돌아가 Ball 이 긁힘
