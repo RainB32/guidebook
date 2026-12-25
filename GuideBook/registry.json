@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.9.1",
+  "version": "2.9.3",
   "updated": "2026-12-09",
   "processes": [
     {
@@ -608,7 +608,7 @@
       "kind": "app",
       "path": "apps/ss/tools.html#detail",
       "status": "active",
-      "label": "Saw 상세",
+      "label": "Cut Method",
       "desc": "블레이드 · 절단부 상세"
     },
     {

@@ -219,9 +219,9 @@ main.wrap{box-sizing:border-box;width:100%;max-width:1600px!important;margin:0 a
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 76966, c: 1024, h: 'a5359f0dd7d34c8505595f58bdfcfae40bcf3ec8aaa5a095076342faacdcc64e7b706ad4fe83c9ccb8e7aaf4694946e6787ae565f72e9dbcc7326fe54e26d8c92179f9603139fa07570ef372d771750c8efdea3ae1b04d33f32f955483c742824c3db94a278f3e2d0ed115fbcdc6319b9202c53b6aa0d0cce9f906f83c859d5c' +
-    '74771067581662606f8835f56da321bfb3988a333e97fce6075287710d93fa804379d4f28f903c47f9aeb6fb5a55a5f15e2a595b65ffef10dbd2b3912f36e61185878f766512e282be3fe087b00e6c9afda06d48bcf4d2d227d372bd802b5bee515151248a4ab28cd3b8247dce6144e53728fbfb53c8cbf4675d9760f25d3cf6' +
-    '84a0b706a1953d00aea0155534c0a318c505aa5f037f81a29165df441e2e297c9af4d2235721e8eb7a54eef01f6da73c' };
+  var shown = false, EXP = { n: 76981, c: 1024, h: 'e184c51cd7d34c8505595f58bdfcfae40bcf3ec8aaa5a095076342faacdcc64e7b706ad4fe83c9ccb8e7aaf4694946e6787ae565f72e9dbcc7326fe54e26d8c92179f9603139fa07570ef372d771750c8efdea3ae1b04d33f32f955483c742824c3db94a278f3e2d0ed115fbcdc6319b9202c53b6aa0d0cce9f906f83c859d5c' +
+    '14eb14537bac9f9d0c42815a6f8b84255e39bd0cd80f68a244fad2d95253bdcfc2c5688cd1c722d518aec79c3a80dd37d682f30dc01b29115e759da41b76cd528c7965c26fa109687f2087144d51e084b361aa580fdc41669235d929cfe2146cd98b4ed0b75a6c3ee080b3da974004d8b13e0352268a64dd9d929583f907df21' +
+    '9d0ee09e5402b16d976dbea61a7498a8f21c187fa6d4da7e45882f124fd22d84e0322807c9bdb9dab4690ec2dbd0f4d3' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -274,8 +274,8 @@ main.wrap{box-sizing:border-box;width:100%;max-width:1600px!important;margin:0 a
   <div class="workspace">
     <aside class="config-col">
       <section class="panel">
-        <div class="panel-head"><h2>참가자</h2><span class="counter" id="participantCount">0명</span><span class="muted">한 줄에 한 명 · 2~20명</span></div>
-        <textarea class="field textarea" id="participantInput" placeholder="민수&#10;지영&#10;수현&#10;도윤" spellcheck="false" aria-label="참가자 이름"></textarea>
+        <div class="panel-head"><h2>참가자</h2><span class="counter" id="participantCount">0명</span><span class="muted">엔터나 콤마로 구분 · 2~20명</span></div>
+        <textarea class="field textarea" id="participantInput" placeholder="민수, 지영, 수현, 도윤" spellcheck="false" aria-label="참가자 이름"></textarea>
         <div class="field-row" style="margin-top:5px"><button class="btn" type="button" id="sampleBtn">예시 4명</button><span class="counter" id="participantLimit">최대 20명</span><button class="btn" type="button" id="clearDraftBtn">입력 초기화</button></div>
         <div class="preset-grid"><div><label class="field-label" for="presetSelect">저장된 구성</label><select class="field" id="presetSelect"><option value="">저장된 구성 없음</option></select></div><button class="btn" type="button" id="loadPresetBtn">불러오기</button><button class="btn danger" type="button" id="deletePresetBtn">삭제</button></div>
         <div class="field-row" style="margin-top:5px"><input class="field" id="presetName" maxlength="40" placeholder="구성 이름" aria-label="구성 이름"><button class="btn primary" type="button" id="savePresetBtn">구성 저장</button></div>
@@ -319,7 +319,7 @@ main.wrap{box-sizing:border-box;width:100%;max-width:1600px!important;margin:0 a
   </div>
 </main>
 <script data-main>
-window.TK = {"ver":"1.28.0","built":"2026-12-25 15:06 KST","apps":{"main":"../Main/","guide":"../GuideBook/","tour":"../LineTour/"},"tools":[{"id":"ET-06","en":"Statistical Analysis","file":"et-06-statistical-analysis.html"},{"id":"ET-07","en":"Data Comparison","file":"et-07-data-comparison.html"},{"id"
+window.TK = {"ver":"1.29.0","built":"2026-12-25 16:52 KST","apps":{"main":"../Main/","guide":"../GuideBook/","tour":"../LineTour/"},"tools":[{"id":"ET-06","en":"Statistical Analysis","file":"et-06-statistical-analysis.html"},{"id":"ET-07","en":"Data Comparison","file":"et-07-data-comparison.html"},{"id"
 :"ET-11","en":"Dummy Data Generator","file":"et-11-dummy-data-generator.html"},{"id":"ET-05","en":"Excel Data Processor","file":"et-05-excel-data-processor.html"},{"id":"ET-09","en":"Image Metrology","file":"et-09-image-metrology.html"},{"id":"ET-01","en":"Engineering Calculator","file":"et-01-engineering-calculator.html"
 },{"id":"ET-02","en":"Unit Converter","file":"et-02-unit-converter.html"},{"id":"ET-03","en":"Physical Constants","file":"et-03-physical-constants.html"},{"id":"ET-14","en":"Pouch Time","file":"et-14-pouch-time.html"},{"id":"ET-12","en":"Ladder Game","file":"et-12-ladder-game.html"}],"page":"tool","id"
 :"ET-12"};
@@ -662,7 +662,7 @@ function readStore(key,fallback){try{var v=JSON.parse(localStorage.getItem(key)|
 function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function setStatus(id,msg,type){var el=$(id);el.textContent=msg;el.className='status'+(type?' '+type:'');}
-function parseNames(){return $('participantInput').value.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function parseNames(){return $('participantInput').value.split(/[\r\n,\uff0c\u3001]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function normalizedName(x){return x.replace(/\s+/g,' ').toLocaleLowerCase();}
 function participantCheck(){var names=parseNames(),seen=Object.create(null),dup=[];names.forEach(function(n){var k=normalizedName(n);if(seen[k])dup.push(n);seen[k]=true;});if(names.length<2)return {ok:false,msg:'\ucc38\uac00\uc790\ub294 \ucd5c\uc18c 2\uba85\uc774\uc5b4\uc57c \ud569\ub2c8\ub2e4.',names
 :names};if(names.length>20)return {ok:false,msg:'\ucc38\uac00\uc790\ub294 \ucd5c\ub300 20\uba85\uae4c\uc9c0 \uac00\ub2a5\ud569\ub2c8\ub2e4.',names:names};if(dup.length)return {ok:false,msg:'\uc911\ubcf5\ub41c \uc774\ub984\uc774 \uc788\uc2b5\ub2c8\ub2e4: '+Array.from(new Set(dup)).join(', '),names:names
