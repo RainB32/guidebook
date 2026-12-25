@@ -8,6 +8,6 @@
 | --- | --- | --- |
 | `Main/` | 첫 화면 | v1.3.0 |
 | `GuideBook/` | Process Guide Book | v2.9.4 |
-| `LineTour/` | Line Tour | v0.10.0 |
+| `LineTour/` | Line Tour | v0.10.1 |
 | `ToolKit/` | Tool Kit | v1.29.0 |
 | `Settings/` | 네 앱 공용 설정 | |
