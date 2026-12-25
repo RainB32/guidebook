@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>SMT 진단 도구 - Conventional Package Process Guide Book</title>
+<title>SMT 계산 앱 - Conventional Package Process Guide Book</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3crect width='32' height='32' rx='7' fill='%232563c9'/%3e%3cpath fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M16 11C13.5 9 10.5 8.6 7.5 9v13.5c3-.4 6 0 8.5 2 2.5-2 5.5-2.4 8.5-2V9c-3-.4-6 0-8.5 2v13.5'/%3e%3c/svg%3e">
 <script>
 (function(){var t='light';try{var l=JSON.parse(localStorage.getItem('pgb.look')||'null');
@@ -213,8 +213,8 @@ html.pgb-sfold .pgb-side .pgb-fold { margin: auto -6px 0; }
 @media (max-width: 700px) { .pgb-hdr .pgb-fcols { grid-template-columns: 1fr; } .pgb-hdr .pgb-fcol2 { border-left: 0; padding-left: 0; } }
 
 
-/* SMT 진단 도구 (BK 2026-12-21): 메커니즘 흐름도 · Tombstone 위험 계산 · Area Ratio · Stencil 판정.
-   흐름도 데이터 = 빌드가 넣는 #smt-know (content/knowledge/smt.json 에서 불량에 닿는 관계만).
+/* SMT 계산 앱 (BK 2026-12-21): Tombstone 위험 계산 · Area Ratio · Stencil 판정.
+   메커니즘 흐름도는 공통 화면(apps/common/mindmap.html?p=smt#mechanism)으로 옮김 (2026-12-25).
    계산은 방향을 잡는 단순 모델 · 기본값은 모두 가상 값. 색은 허브 테마 변수 (shell.js skin 'hub'). */
 :root { --bg: #f6f7f9; --card: #fff; --ink: #1d232b; --muted: #56606c; --line: #d9dee5; --accent: #2457a6; --accent-ink: #fff;
   --accent-bg: #e8effa; --off: #eceff3; --err: #b3261e; --ok: #1e7b3a; --warn: #b26a00;
@@ -245,49 +245,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .bar .lb { color: var(--muted); font-size: 12px; }
 .bar label { font-size: 13px; display: inline-flex; gap: 4px; align-items: center; }
 .bar input[type=search] { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); width: 180px; }
-
-/* ---------- 흐름도 ---------- */
-.fl-lay { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 10px; align-items: start; }
-@media (max-width: 1100px) { .fl-lay { grid-template-columns: minmax(0, 1fr); } }
-.fl-wrap { position: relative; overflow-x: auto; }
-.fl-cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 46px; min-width: 900px; padding: 4px 2px; }
-.fl-col h3 { margin: 0 0 2px; font-size: 13px; }
-.fl-col .sub { color: var(--muted); font-size: 11px; margin-bottom: 6px; }
-.fl-grp { color: var(--muted); font-size: 11px; margin: 8px 0 3px; border-bottom: 1px solid var(--line); }
-.nd { display: flex; align-items: center; gap: 5px; width: 100%; text-align: left; font: inherit; font-size: 12px; line-height: 1.3; padding: 3px 7px; margin: 3px 0;
-  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; }
-.nd i { flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--e-affect); }
-.nd.c1 i { background: var(--e-cause); } .nd.c2 i { background: var(--e-mech); } .nd.c3 i { background: var(--e-cause); } .nd.c4 i { background: var(--e-detect); } .nd.c5 i { background: var(--e-impact); }
-.nd.c3 { border-color: var(--e-cause); font-weight: 600; }
-.nd:hover { border-color: var(--accent); }
-.nd.sel { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.nd.dim { opacity: .25; }
-.nd.hit { box-shadow: inset 3px 0 0 var(--accent); }
-.nd .h { font-size: 10px; font-weight: 700; color: var(--warn); }
-svg.fl-svg { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
-svg.fl-svg path { fill: none; stroke-width: 1.4; opacity: .55; }
-svg.fl-svg path.weak { stroke-dasharray: 3 4; }
-svg.fl-svg path.k-detect { stroke-dasharray: 6 4; }
-svg.fl-svg path.k-mitig { stroke-dasharray: 1.5 3.5; stroke-width: 1.8; }
-svg.fl-svg path.on { opacity: 1; stroke-width: 2.4; }
-svg.fl-svg path.off { opacity: .07; }
-.k-cause { stroke: var(--e-cause); } .k-mech { stroke: var(--e-mech); } .k-affect { stroke: var(--e-affect); } .k-detect { stroke: var(--e-detect); }
-.k-impact { stroke: var(--e-impact); } .k-mitig { stroke: var(--e-mitig); } .k-trade { stroke: var(--e-trade); }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 0 0 8px; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.legend b { display: inline-block; width: 22px; border-top: 2px solid; }
-.pn h2 { font-size: 15px; margin: 0; }
-.pn .en { color: var(--muted); font-size: 12px; }
-.pn .sec { margin-top: 10px; }
-.pn .sec > b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-.pn ul { margin: 2px 0 0; padding-left: 18px; }
-.pn li { margin: 2px 0; font-size: 13px; }
-.pn p { margin: 2px 0; font-size: 13px; }
-.pn .rl { font-size: 12px; }
-.pn .rl em { font-style: normal; color: var(--muted); }
-.pn a.lk { color: var(--accent); }
-.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; }
-.hyp { border-left: 3px solid var(--warn); padding: 4px 8px; margin: 6px 0; background: var(--off); border-radius: 0 6px 6px 0; font-size: 13px; }
 
 /* ---------- 계산기 공통 ---------- */
 .row2 { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 10px; align-items: start; }
@@ -339,11 +296,10 @@ textarea.batch { width: 100%; min-height: 120px; font: 12px/1.5 ui-monospace, Co
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 147453, c: 1024, h: '093a4753a17405d0f0967f821e5ebeb33bff1cd3b3a17405f497ab8d398b9e152e3ae418abdd79b0ff14c3fb0096a6af2af6adc70081bc9a7d92721fcc7b10d03abea13d00423e5ef2b127eee744b9b3d7658d9c6b13a37030b338f0fc38d9063d41a8a9cec68c553ecd648dc7c500c71f99eccaf0c5c322e61d9074634cdff8' +
-    '05017b6aff704f8d72e6bb41ac7cd10008cb85d6a3405908972f48ec3fa28a06437d7a4cba25cefd55490480468965018d478647540730a6d5cabf48f42a1aa6d743054be842b5061999edd5ebd7ea299c142f7ccd5f8641b210a91e9fc28b8faa44b87edbb825b315e0c4735bdd331b96e15fe37a0d30cec6a7a86412a65436' +
-    'd959a795d24b20b7be3f387bf1420fc1cc7c9d90ecea749df9a0b1936ecf4189f8e1871dcdc2a86989de2244b77f32b3cf4dc0b0ab38478254a4cba37776913b806b53d0f5e6fe291162d0dfe7f8b077f264a24b3454e7991c087444100ea710da3ed996c89e611a1c3f86282393de0846cc0ed74bc3d80550506a790230ae2b' +
-    'c305c75607146c9d3756a6b83134a3b973f4ae6d3314d3ea5843563a1d4e7e41c4f4c59caa7f744baf70f1c18d9487f85a00eb2325abfc91d2b7a56789b4d2a743983c63dcea7f617087c4494b0836bc59ec6973275581a6f678d4d54c0e4566eff7c7a3423a21abe68cef6ff4f4dab58777131f3874ef2e9f981931bb60919a' +
-    '43cc3a55d6bb30b193193310568c4f54f39e1ae8f97bea08404dce033d50f59a29cb94bd978e82c903f043ec44fc5a49ae9f3465ea24b533a34d79b1b17c6f81' };
+  var shown = false, EXP = { n: 129794, c: 1024, h: 'feb036f14a0c2c8707818e5785327594f91102361dcd01bad04f624cc3adaa0ce27bdbc1cf2b8df7859a2fa73098db723f5eec5bd47047b8e88942ae5e799b89026ebaa4e3f075c90f85447fdaf7c0b54aea795b0d6562361471e285663a93aea8b20489f6e7dbbc76360283dacc7bf9403382928a7a1a2d03c70268246e3181' +
+    'b68b1115d1a4d0ba20616805efb50242ebd5e2d5475b22e2738ef11b7ac47a4aabde342b6748647855551b6b4fc468de524e7f9be204bd06dbb3b83e456f26a259cf128a800307918c3ee540ad90a08bef8982c7c63dfa9a6feabd972340f1087c3278cf1d17a2e8430439b0e2a86cb6ef138694db1637b8ee2e00da924d1df3' +
+    '472b37986b5458a8d48326335958c6b189ee40e0d2d25c74acf440e7354be300adc7caf301bc1400932c86523d7946ac39b6aef886aac9f32065834b94f388c72824cb8daac6ae83d79c6d314301cfc2c82d101c23f0a41a6a1db12c1065f8670f59183f3af28bb41417a9cbe3dc95ad30a7ce9530365b3d332e4c29b8b933cd' +
+    'b8aeadbc1e476c83339f8e903380d7ec014b3ea8414c2d602e21fcf912d1161aef59556beb67b77ce5dac094733cbb589dd685bce2821f467f6ed254955525ad3d748d608f52015f7a8785d2dc28a325e054015ea2ffc97d5d657818c0474bbc8c6d8598465ca23ae3b33df44c7d74ee64d57895b8ab9bddb05a07f4' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -384,54 +340,17 @@ textarea.batch { width: 100%; min-height: 120px; font: 12px/1.5 ui-monospace, Co
 <div class="dg" id="dg">
   <div class="dg-top">
     <div>
-      <h1 id="dgTitle">SMT 진단 도구</h1>
-      <p id="dgDesc">불량에서 원인까지 거꾸로 따라가고, 숫자로 위험을 어림합니다 (단순 모델 · 기본값은 가상 값).</p>
+      <h1 id="dgTitle">SMT 계산 앱</h1>
+      <p id="dgDesc">숫자로 위험을 어림합니다 (단순 모델 · 기본값은 가상 값).</p>
     </div>
     <div class="seg" id="tabs" role="tablist">
-      <button type="button" data-tab="flow" role="tab">메커니즘 흐름도</button>
       <button type="button" data-tab="tomb" role="tab">Tombstone 위험 계산</button>
       <button type="button" data-tab="ar" role="tab">Area Ratio · Stencil 판정</button>
     </div>
   </div>
 
-  <!-- ================= 메커니즘 흐름도 ================= -->
-  <section id="pFlow">
-    <div class="card">
-      <div class="bar">
-        <span class="lb">불량</span>
-        <select id="flDef" class="btn" aria-label="불량 고르기"></select>
-        <span class="lb">추적</span>
-        <span class="seg" id="flDir">
-          <button type="button" data-dir="both">양방향</button>
-          <button type="button" data-dir="up">원인 쪽</button>
-          <button type="button" data-dir="down">영향 쪽</button>
-        </span>
-        <label><input type="checkbox" id="flWeak"> 약한 연결 숨기기</label>
-        <input type="search" id="flQ" placeholder="용어 찾아 추적" aria-label="용어 찾기">
-      </div>
-      <div class="bar" id="flFam"></div>
-      <div class="legend" id="flLegend">
-        <span><b class="k-cause" style="border-color:var(--e-cause)"></b>원인</span>
-        <span><b style="border-color:var(--e-mech)"></b>메커니즘</span>
-        <span><b style="border-color:var(--e-affect)"></b>영향 요인</span>
-        <span><b style="border-color:var(--e-detect);border-top-style:dashed"></b>검출</span>
-        <span><b style="border-color:var(--e-impact)"></b>신뢰성 영향</span>
-        <span><b style="border-color:var(--e-mitig);border-top-style:dotted"></b>완화 · 대책</span>
-        <span><b style="border-color:var(--e-trade)"></b>트레이드오프</span>
-        <span class="small" id="flCount"></span>
-      </div>
-      <div class="fl-lay">
-        <div class="fl-wrap" id="flWrap">
-          <svg class="fl-svg" id="flSvg" aria-hidden="true"></svg>
-          <div class="fl-cols" id="flCols"></div>
-        </div>
-        <aside class="card pn" id="flPanel"></aside>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= Tombstone 위험 계산 ================= -->
-  <section id="pTomb" class="hide">
+  <section id="pTomb">
     <div class="row2">
       <div class="card">
         <h2>조건</h2>
@@ -507,752 +426,28 @@ textarea.batch { width: 100%; min-height: 120px; font: 12px/1.5 ui-monospace, Co
   </section>
 </div>
 
-<script type="application/json" id="smt-know" data-pgb-chunks>
-["{\"defects\":[\"d-insufficient\",\"d-offset\",\"d-bridge\",\"d-mcsb\",\"d-solderball\",\"d-sh",
-"ift\",\"d-missing\",\"d-tombstone\",\"d-nonwet\",\"d-void\",\"d-mlcc-crack\",\"d-graping\",\"d",
-"-residue\",\"d-handling\",\"d-wrong-part\"],\"defIds\":{\"d-insufficient\":\"SMT-DEF-001\",",
-"\"d-offset\":\"SMT-DEF-002\",\"d-bridge\":\"SMT-DEF-003\",\"d-mcsb\":\"SMT-DEF-004\",\"d-sold",
-"erball\":\"SMT-DEF-005\",\"d-shift\":\"SMT-DEF-006\",\"d-missing\":\"SMT-DEF-007\",\"d-tombs",
-"tone\":\"SMT-DEF-008\",\"d-nonwet\":\"SMT-DEF-009\",\"d-void\":\"SMT-DEF-010\",\"d-mlcc-crac",
-"k\":\"SMT-DEF-011\",\"d-graping\":\"SMT-DEF-012\",\"d-residue\":\"SMT-DEF-013\",\"d-handling",
-"\":\"SMT-DEF-014\",\"d-wrong-part\":\"SMT-DEF-015\"},\"fams\":{\"geo\":\"\uae30\ud558\",\"mech\":\"\uae30\uacc4\",\"ch",
-"em\":\"\ud654\ud559\",\"metal\":\"\uae08\uc18d\ud559\",\"board\":\"\uc2e4\uc7a5 \ubc1c\ud604\",\"opt\":\"\uad11\ud559\",\"ops\":\"\uc6b4\uc601\",\"therm\":\"\uc5f4\"},\"items",
-"\":{\"d-insufficient\":{\"ko\":\"Paste \ubd80\uc871\",\"en\":\"Insufficient Paste\",\"type\":\"defect\",\"",
-"def\":\"Pad \uc704 Paste \uc591\uc774 \uae30\uc900\ubcf4\ub2e4 \uc801\uc740 \uc0c1\ud0dc\ub2e4. \ub9ac\ud50c\ub85c \ud6c4 Fillet\uc774 \uc791\uac70\ub098 \uc811\ud569\uc774 \uc5f4\ub9b0\ub2e4(Open).\",\"fam\":\"geo\",",
-"\"fams\":[\"geo\",\"ops\"],\"fix\":[\"Area Ratio \ud655\uc778\u00b7Aperture \uc218\uc815\",\"\ud558\ubd80 \uc138\ucc99 \uc8fc\uae30 \uc870\uc815(#28)\",\"Past",
-"e \uc0ac\uc6a9 \uc2dc\uac04 \uad00\ub9ac\",\"\ud310 \ubd84\ub9ac \uc18d\ub3c4 \uc2dc\ud5d8\"],\"found\":\"P-AOI(SPI) \ubd80\ud53c \u00b7 S-AOI Fillet\",\"causeProc\":\"\uc778\uc1c4",
-"(Aperture \ub9c9\ud798\u00b7\ub35c \ube60\uc9d0\u00b7Squeegee) / \uc124\uacc4(Area Ratio) / Paste(\uc810\ub3c4\u00b7\uc0ac\uc6a9 \uc2dc\uac04)\",\"raise\":\"SPI \ubd80\ud53c\ub97c",
-" Pad \uc704\uce58\ubcc4\u00b7\uc778\uc1c4 \uc21c\ubc88\ubcc4(\uc138\ucc99 \uc9c1\ud6c4 \uba87 \ubc88\uc9f8)\ub85c \ub098\ub220 \uadf8\ub824 \ubcf8\ub2e4\",\"key\":[\"\uac19\uc740 Pad \ubc18\ubcf5 \u2192 \uc124\uacc4\u00b7\ub9c9\ud798\",\"\uc2dc\uac04 \ucd94\uc138 \u2192 Paste",
-"\u00b7\uc138\ucc99\",\"\ud55c\ucabd\ub9cc \ubd80\uc871 \u2192 Tombstone \uc704\ud5d8\"]},\"d-offset\":{\"ko\":\"Paste Offset \u00b7 \ubc88\uc9d0\",\"en\":\"Paste ",
-"Offset / Smear\",\"type\":\"defect\",\"def\":\"Paste\uac00 Pad\uc5d0\uc11c \ubc97\uc5b4\ub098 SR \uc704\uc5d0 \uac78\uce58\uac70\ub098 \uc606\uc73c\ub85c \ubc88\uc9c4 \uc0c1\ud0dc\ub2e4.\",",
-"\"fam\":\"geo\",\"fams\":[\"geo\"],\"fix\":[\"Fiducial \uc778\uc2dd \ud655\uc778\u00b7\ubcf4\uc815\",\"Support \ud3c9\ud0c4\ub3c4 \uc810\uac80\",\"\ud558\ubd80 \uc138\ucc99\"],",
-"\"found\":\"P-AOI(SPI)\",\"causeProc\":\"\uc778\uc1c4(\uc815\ub82c\u00b7Gasket\u00b7\uc138\ucc99) / Substrate(\uc2e0\ucd95\u00b7\ud728) / Support\",",
-"\"raise\":\"Offset \ubca1\ud130\ub97c Strip \uc9c0\ub3c4 \uc704\uc5d0 \ud654\uc0b4\ud45c\ub85c \uadf8\ub824 \ud328\ud134\uc744 \ubcf8\ub2e4\",\"key\":[\"\uc804\uccb4 \uac19\uc740 \ubc29\ud5a5 \u2192 \uc815\ub82c\",\"\uc704\uce58\ubcc4 \ub2e4\ub984 \u2192",
-" \uc2e0\ucd95\u00b7\ud728\",\"\ubc88\uc9d0 \u2192 Gasket\u00b7\uc138\ucc99\"]},\"d-bridge\":{\"ko\":\"Bridge (\ub2e8\ub77d)\",\"en\":\"Solder Bridge\",\"t",
-"ype\":\"defect\",\"def\":\"\uc774\uc6c3\ud55c Pad\ub098 \ub2e8\uc790 \uc0ac\uc774\uac00 \uc194\ub354\ub85c \uc774\uc5b4\uc9c4 \uc0c1\ud0dc\ub2e4.\",\"fam\":\"geo\",\"fams\":[\"geo\",\"th",
-"erm\"],\"fix\":[\"Aperture \ucd95\uc18c\",\"\ud558\ubd80 \uc138\ucc99\",\"Slump \ub0ae\uc740 Paste\",\"Preheat \uc2dc\uac04 \uc904\uc774\uae30\"],\"found\":\"S",
-"-AOI \u00b7 X-ray\",\"causeProc\":\"\uc778\uc1c4(\uacfc\ub2e4\u00b7\ubc88\uc9d0) / Paste(Slump) / \uc2e4\uc7a5(\uacfc\uc555\ucc29\u00b7Shift) / \ub9ac\ud50c\ub85c(\uc2b9\uc628 \ub290\ub9bc)",
-"\",\"raise\":\"SPI\uc5d0\uc11c Bridge\uac00 \ub09c Pad\uc758 \uc778\uc1c4 \uc9c1\ud6c4 \ubd80\ud53c\u00b7\ub192\uc774\ub97c \ucc3e\uc544 \uc778\uc1c4 \uc6d0\uc778\uc778\uc9c0 \uac00\ub978\ub2e4\",\"key\":[\"SPI \uc815\uc0c1\uc778\ub370 Br",
-"idge \u2192 Slump\u00b7\uc2e4\uc7a5\"]},\"d-mcsb\":{\"ko\":\"Mid-chip Solder Ball\",\"en\":\"Mid-chip Solder B",
-"all (Beading)\",\"type\":\"defect\",\"def\":\"MLCC \uc606\uba74 \uac00\uc6b4\ub370\ucbe4\uc5d0 \ube44\uad50\uc801 \ud070 \uc194\ub354 \uad6c\uc2ac\uc774 \ub0a8\uc740 \uc0c1\ud0dc\ub2e4.\",\"fam\":",
-"\"geo\",\"fams\":[\"geo\",\"chem\"],\"fix\":[\"\ud648\ud50c\ub808\uc774\ud2b8\u00b7U\uc790 Aperture(#3, #4)\",\"Aperture \uc548\ucabd \ucd95\uc18c\",",
-"\"Placement \uae4a\uc774 \uc904\uc774\uae30\",\"Hot Slump \ub0ae\uc740 Paste\"],\"found\":\"S-AOI (\ubcf4\uc774\ub294 \uac83\ub9cc) \u00b7 X-ray\",\"cause",
-"Proc\":\"\uc124\uacc4(Aperture) / \uc778\uc1c4(\uacfc\ub2e4) / \uc2e4\uc7a5(\uacfc\uc555\ucc29) / Paste(Hot Slump)\",\"raise\":\"\uac19\uc740 Strip\uc5d0\uc11c A",
-"perture \ubaa8\uc591\ub9cc \ubc14\uafbc \ub450 Stencil\ub85c \ube44\uad50\",\"key\":[\"\ud06c\uace0 \ubd80\ud488 \uc606\uba74 \uac00\uc6b4\ub370 \u2192 \uc124\uacc4 \uc6d0\uc778\",\"\uc791\uace0 \ud769\uc5b4\uc9d0 \u2192 Paste\u00b7Prof",
-"ile \uc6d0\uc778\"]},\"d-solderball\":{\"ko\":\"\ubb34\uc791\uc704 \uc194\ub354\ubcfc\",\"en\":\"Random Solder Balls\",\"type\":\"defe",
-"ct\",\"def\":\"\ubd80\ud488 \uc8fc\ubcc0\uc5d0 \uc791\uc740 \uc194\ub354 \uc54c\uac31\uc774\uac00 \ud769\uc5b4\uc838 \ub0a8\uc740 \uc0c1\ud0dc\ub2e4.\",\"fam\":\"chem\",\"fams\":[\"chem\",\"therm\"],\"",
-"fix\":[\"Paste \ud574\ub3d9 \uc9c0\uce68 \uc9c0\ud0a4\uae30(#27)\",\"\uc9c8\uc18c\u00b7\uc0b0\uc18c \uad00\ub9ac(#14)\",\"\uc2b9\uc628 \uc18d\ub3c4 \uc870\uc815(#10)\",\"\ud558\ubd80 \uc138\ucc99\"],\"found\":\"S",
-"-AOI \u00b7 \ud604\ubbf8\uacbd\",\"causeProc\":\"Paste(\uc0b0\ud654\u00b7\uc218\ubd84\u00b7\ubd84\ub9d0 \ud06c\uae30) / \ub9ac\ud50c\ub85c(\uc2b9\uc628\u00b7\uc0b0\uc18c) / \uc778\uc1c4(\ubc88\uc9d0)\",\"raise\":\"\uac19\uc740 P",
-"aste\ub85c \uacf5\uae30 vs \uc9c8\uc18c, \ud574\ub3d9 \uc2dc\uac04 \ucc28\uc774\ub97c \ub098\ub220 \ube44\uad50\",\"key\":[\"\ubd84\ub9d0 \uc791\uc744\uc218\ub85d \u00b7 \uc0b0\uc18c \ub9ce\uc744\uc218\ub85d \u2191\"]},\"d-shift\":{\"ko\":",
-"\"Shift \u00b7 Skew\",\"en\":\"Component Shift / Skew\",\"type\":\"defect\",\"def\":\"MLCC\uac00 Pad \uc911\uc2ec",
-"\uc5d0\uc11c \uc606\uc73c\ub85c \ubc00\ub9ac\uac70\ub098(Shift) \ub3cc\uc544\uac04(Skew) \uc0c1\ud0dc\ub2e4.\",\"fam\":\"geo\",\"fams\":[\"geo\",\"mech\"],\"fix\":[\"Mou",
-"nter \uc778\uc2dd \uc870\uba85\u00b7\ubcf4\uc815 \uc810\uac80\",\"Nozzle \uc810\uac80\",\"Tack \uad00\ub9ac(Q-time)\",\"\uc9c8\uc18c\"],\"found\":\"S-AOI\",\"causeProc",
-"\":\"\uc2e4\uc7a5(\uc778\uc2dd\u00b7\ubcf4\uc815\u00b7Nozzle) / Paste(Tack) / \uc774\uc1a1(\uc9c4\ub3d9) / \ub9ac\ud50c\ub85c(\ubc14\ub78c\u00b7\uc816\uc74c \ubd88\uade0\ud615)\",\"raise\":\"\ub9ac\ud50c\ub85c \uc804\ud6c4 \uac19\uc740 ",
-"\ubd80\ud488\uc758 x\u00b7y\u00b7\u03b8\ub97c \uc9dd\uc9c0\uc5b4 \ube44\uad50\",\"key\":[\"\uc2e4\uc7a5 \uc9c1\ud6c4 vs \ub9ac\ud50c\ub85c \ud6c4 \ube44\uad50\uac00 \uccab \ub2e8\uacc4\"]},\"d-missing\":{\"ko\":\"Missing",
-" (\ubd80\ud488 \uc5c6\uc74c)\",\"en\":\"Missing Component\",\"type\":\"defect\",\"def\":\"\ubd80\ud488\uc774 \uc788\uc5b4\uc57c \ud560 \uc790\ub9ac\uc5d0 \uc5c6\ub294 \uc0c1\ud0dc\ub2e4.\"",
-",\"fam\":\"mech\",\"fams\":[\"mech\",\"ops\"],\"fix\":[\"Nozzle \uc138\ucc99\u00b7\uad50\uccb4\",\"\uc9c4\uacf5\uc555 \uc810\uac80\",\"Feeder \uc810\uac80\"],",
-"\"found\":\"S-AOI\",\"causeProc\":\"\uc2e4\uc7a5(Pick \uc2e4\ud328\u00b7\ub5a8\uc5b4\ub728\ub9bc) / Feeder / \uc774\uc1a1 / Unloader\",\"raise\":",
-"\"Missing \uc704\uce58\ub97c Nozzle \ubc88\ud638\u00b7Feeder \ubc88\ud638\ub85c \ub098\ub220 \ubcf8\ub2e4\",\"key\":[\"\uc0ac\ub77c\uc9c4 \ubd80\ud488\uc758 \ud589\ubc29\ub3c4 \ucc3e\uae30\"]},\"d-tombstone\"",
-":{\"ko\":\"Tombstone \u00b7 \ub4e4\ub738\",\"en\":\"Tombstone / Lifted Component\",\"type\":\"defect\",\"def",
-"\":\"MLCC \ud55c\ucabd \ub2e8\uc790\uac00 Pad\uc5d0\uc11c \ub4e4\ub824 \ube44\uc11d\ucc98\ub7fc \uc11c\uac70\ub098 \ube44\uc2a4\ub4ec\ud788 \ub72c \uc0c1\ud0dc\ub2e4.\",\"fam\":\"therm\",\"fams\":[\"therm\",\"geo",
-"\",\"chem\"],\"fix\":[\"Soak\u00b7\uc561\uc0c1\uc120 \uadfc\ucc98 \uc2b9\uc628 \uc644\ud654(#10)\",\"Pad \ub300\uce6d\u00b7Thermal Relief(#1)\",\"Paste \uc591 \uc904",
-"\uc774\uae30\u00b7\uc591\ucabd \uade0\ud615(#2)\",\"\uc2e4\uc7a5 \uc704\uce58 \ubcf4\uc815\",\"\ub179\ub294 \ubc94\uc704\uac00 \uc788\ub294 \ud569\uae08 \uac80\ud1a0(#1)\"],\"found\":\"S-AOI\",\"causeProc\":\"\ub9ac\ud50c\ub85c",
-"(\uac00\uc5f4 \ubd88\uade0\ud615) / \uc124\uacc4(Pad\u00b7\uc5f4\uc6a9\ub7c9) / \uc778\uc1c4(\uc591\ucabd \uc591 \ucc28\uc774) / \uc2e4\uc7a5(\uce58\uc6b0\uce68) / \ubd80\ud488(\ub2e8\uc790 \uc0b0\ud654)\",\"raise\":\"Tombstone \uc704",
-"\uce58\ub97c \ubd80\ud488 \ubc29\ud5a5(\uc9c4\ud589 \ud3c9\ud589/\uc218\uc9c1)\u00b7\uc11c \uc788\ub294 \ucabd(\uc55e/\ub4a4 \ub2e8\uc790)\uc73c\ub85c \ub098\ub220 \uc13c\ub2e4\",\"key\":[\"\ud55c \ubb38\uc7a5: \uc591\ucabd \uc816\uc74c \ud798\uc758 \ucc28\uc774\",\"\uc791\uc744\uc218\ub85d \u00b7 Pa",
-"d \ud074\uc218\ub85d \u00b7 \uc9c8\uc18c\uc5d0\uc11c \u2191\"]},\"d-nonwet\":{\"ko\":\"Non-wet \u00b7 Dewet\",\"en\":\"Non-wetting / Dewetti",
-"ng\",\"type\":\"defect\",\"def\":\"\uc194\ub354\uac00 Pad\ub098 \ub2e8\uc790\uc5d0 \uc816\uc9c0 \uc54a\uac70\ub098(Non-wet), \uc816\uc5c8\ub2e4\uac00 \ubb3c\ub7ec\ub098 \uc587\uc740 \ub9c9\ub9cc \ub0a8\uc740(Dewet",
-") \uc0c1\ud0dc\ub2e4.\",\"fam\":\"chem\",\"fams\":[\"chem\",\"therm\"],\"fix\":[\"Peak\u00b7TAL \ud655\uc778(#9)\",\"Soak \uc904\uc774\uae30\"",
-",\"\ud45c\uba74\ucc98\ub9ac \ubcf4\uad00\u00b7Q-time\",\"\ubd80\ud488 \ub2e8\uc790 \ub0a9\ub55c\uc131 \ud655\uc778\"],\"found\":\"S-AOI(Fillet) \u00b7 \ub2e8\uba74\",\"causeProc\":\"\uc18c\uc7ac(\ud45c",
-"\uba74\ucc98\ub9ac\u00b7\ub2e8\uc790 \uc0b0\ud654\u00b7\uc624\uc5fc) / \ub9ac\ud50c\ub85c(Peak\u00b7TAL \ubd80\uc871, \ud65c\uc131 \uc18c\uc9c4) / Fume\",\"raise\":\"Non-wet \ucabd\uc774 Pad\uc778\uc9c0 \ub2e8\uc790\uc778\uc9c0 \ub2e8",
-"\uba74\u00b7SEM\uc73c\ub85c \ud655\uc778\",\"key\":[\"Pad \ucabd\uc778\uac00 \ub2e8\uc790 \ucabd\uc778\uac00 \uba3c\uc800 \uac00\ub974\uae30\"]},\"d-void\":{\"ko\":\"Void\",\"en\":\"Solder ",
-"Void\",\"type\":\"defect\",\"def\":\"\uc194\ub354 \uc811\ud569 \uc548\uc5d0 \uae30\uccb4\uac00 \ube60\uc838\ub098\uac00\uc9c0 \ubabb\ud558\uace0 \ub0a8\uc740 \ube48 \uacf3\uc774\ub2e4.\",\"fam\":\"chem\",\"fam",
-"s\":[\"chem\",\"therm\"],\"fix\":[\"Soak \ub298\ub9ac\uae30\u00b7TAL \uc870\uc815(#8)\",\"Paste \ubc14\uafb8\uae30\",\"\uc2b5\uae30 \uad00\ub9ac\"],\"found\":\"X",
-"-ray (AOI\ub294 \ubabb \ubd04)\",\"causeProc\":\"Paste(Flux \uae30\uccb4) / \ub9ac\ud50c\ub85c(Soak\u00b7TAL\u00b7Peak) / \uc18c\uc7ac(\uc2b5\uae30\u00b7\uc816\uc74c \ubd88\ub7c9)",
-"\",\"raise\":\"X-ray\ub85c Void\uc728\uc744 Profile \uc870\uac74\ubcc4\ub85c \ube44\uad50\",\"key\":[\"\uae30\uccb4 \uc0dd\uc131 \u2212 \ube60\uc838\ub098\uac10 = Void\",\"AOI\ub85c\ub294 \uc548 ",
-"\ubcf4\uc784\"]},\"d-mlcc-crack\":{\"ko\":\"MLCC \ud06c\ub799\",\"en\":\"MLCC Crack\",\"type\":\"defect\",\"def\":\"ML",
-"CC \uc138\ub77c\ubbf9 \ubcf8\uccb4\uc5d0 \uae08\uc774 \uac04 \uc0c1\ud0dc\ub2e4. \uac89\uc73c\ub85c \uc548 \ubcf4\uc774\ub294 \uacbd\uc6b0\uac00 \ub9ce\uc544 \uac00\uc7a5 \uc704\ud5d8\ud55c \ubd88\ub7c9 \uc911 \ud558\ub098\ub2e4.\",\"fam\":\"mech\",\"fams\":[\"me",
-"ch\",\"therm\"],\"fix\":[\"Nozzle \ucd5c\uc800\uc810\u00b7\ud558\uc911 \uc810\uac80(1~3 N \uad8c\uace0, #31)\",\"Nozzle\u00b7Centering \ubd80\ud488 \uc815\uae30 \uad50\uccb4",
-"(#31)\",\"\uc2b9\uc628\u00b7\ub0c9\uac01 \uc18d\ub3c4 \uc644\ud654(#13)\",\"Soft Termination \uac80\ud1a0(#11)\",\"Strip \ud728 \uad00\ub9ac\"],\"found\":\"\ud604\ubbf8\uacbd ",
-"\u00b7 \ub2e8\uba74 \u00b7 \uc804\uae30 \uc2dc\ud5d8 (AOI\ub85c\ub294 \ub300\ubd80\ubd84 \ubabb \ubd04)\",\"causeProc\":\"\uc2e4\uc7a5(Nozzle \ucda9\uaca9) / \ub9ac\ud50c\ub85c(\uc5f4\ucda9\uaca9) / \ud728(\ubd84\ub9ac\u00b7\ud578\ub4e4\ub9c1\u00b7S",
-"upport) / \ud578\ub4e4\ub9c1\",\"raise\":\"\ud06c\ub799 \ubd80\ud488\uc758 \ub2e8\uba74\uc744 \uc798\ub77c \ud06c\ub799 \uc704\uce58\u00b7\uac01\ub3c4\ub97c \uc138 \uc720\ud615\uc5d0 \ub300\uc5b4 \ubcf8\ub2e4\",\"key\":[\"\ud06c\ub799 \ubaa8\uc591\uc73c\ub85c \uc6d0\uc778 ",
-"\uac00\ub974\uae30\",\"\uc7a0\uc7ac \ubd88\ub7c9: \uac1c\ubc29 \u2192 \ub2e8\ub77d\"]},\"d-graping\":{\"ko\":\"Graping\",\"en\":\"Graping\",\"type\":\"defec",
-"t\",\"def\":\"Paste\uac00 \uc644\uc804\ud788 \ud558\ub098\ub85c \ub179\uc9c0 \ubabb\ud558\uace0 \ud3ec\ub3c4\uc1a1\uc774\ucc98\ub7fc \uc54c\uac31\uc774 \ubaa8\uc591\uc774 \ub0a8\uc740 \uc0c1\ud0dc\ub2e4.\",\"fam\":\"chem\",\"fams\":[\"ch",
-"em\",\"therm\"],\"fix\":[\"Soak \uc628\ub3c4\u00b7\uc2dc\uac04 \uc904\uc774\uae30(#19)\",\"\uc9c8\uc18c\",\"\ubd84\ub9d0\u00b7Flux \uac80\ud1a0(#6)\"],\"found\":\"S-AOI ",
-"\u00b7 \ud604\ubbf8\uacbd\",\"causeProc\":\"\ub9ac\ud50c\ub85c(Soak \uacfc\ub2e4\u00b7\uae34 Profile) / Paste(\uc791\uc740 \ubd84\ub9d0\u00b7\uc57d\ud55c \ud65c\uc131) / \uc778\uc1c4(\uc791\uc740 Paste \uc591)",
-"\",\"raise\":\"\uac19\uc740 Paste\ub85c Soak \uae38\uc774\ub9cc \ubc14\uafd4 \ube44\uad50\",\"key\":[\"\uc791\uc740 Paste + \uae34 Profile \u2192 Graping\"]},\"",
-"d-residue\":{\"ko\":\"Flux \uc794\uc0ac\u00b7\uc624\uc5fc\",\"en\":\"Flux Residue / Contamination\",\"type\":\"defect",
-"\",\"def\":\"\ub9ac\ud50c\ub85c \ub4a4 \ub0a8\uc740 Flux \uc794\uc0ac\ub098 Oven \uc751\ucd95\ubb3c, \uc774\ubb3c\uc774 Strip\uc5d0 \ubb3b\uc740 \uc0c1\ud0dc\ub2e4.\",\"fam\":\"chem\",\"fams\":[\"c",
-"hem\"],\"fix\":[\"Flux \uc591\u00b7\uc885\ub958 \uac80\ud1a0\",\"Oven \uc815\uae30 \uccad\uc18c\",\"\ubab0\ub529 \uc804 \uc138\uc815 \uc870\uac74 \ud655\uc778\"],\"found\":\"\uc678\uad00 \u00b7 SIR \uc2dc\ud5d8\",",
-"\"causeProc\":\"Paste(Flux \uc885\ub958\u00b7\uc591) / Oven(\uc751\ucd95\ubb3c \ub099\ud558) / \ud578\ub4e4\ub9c1\",\"raise\":\"\uc794\uc0ac \ubd80\uc704\uc640 \ubab0\ub529 \ubc15\ub9ac \uc704\uce58\ub97c \uacb9\uccd0",
-" \ubcf8\ub2e4\",\"key\":[\"\ubcf4\ub4dc SMT\ubcf4\ub2e4 \ub4a4 \uacf5\uc815(\ubab0\ub529) \uc601\ud5a5\uc774 \ud07c\"]},\"d-handling\":{\"ko\":\"\uae01\ud798\u00b7\ucc0d\ud798 (\uae30\ud310)\",\"en\":\"Su",
-"bstrate Scratch / Dent\",\"type\":\"defect\",\"def\":\"Strip \uc717\uba74\u00b7\uc544\ub7ab\uba74\u00b7\uce21\uba74\uc774 \uae01\ud788\uac70\ub098 \ucc0d\ud78c \uc0c1\ud0dc\ub2e4.\",\"f",
-"am\":\"mech\",\"fams\":[\"mech\",\"ops\"],\"fix\":[\"\uc811\ucd09 \ubd80\ud488(Rail\u00b7Block\u00b7Clamp) \uccad\uc18c\u00b7\uc810\uac80\",\"Loader ",
-"\uc774\ubb3c \uad00\ub9ac\",\"Slot \ub192\uc774 \ub9de\ucda4\"],\"found\":\"\uc678\uad00 \u00b7 \ub4a4 \uacf5\uc815(SBA)\",\"causeProc\":\"Loader(\ubb36\uc74c \ubbf8\ub044\ub7ec\uc9d0) / Rai",
-"l\u00b7Stopper\u00b7Clamp / Support / Unloader\",\"raise\":\"\uc790\uad6d\uc758 \uc704\uce58\u00b7\ubc29\ud5a5\uc744 \uc124\ube44 \uad6c\uc870\ub3c4 \uc811\ucd09 \uc9c0\ub3c4\uc640 \ub300\uc870\",\"key",
-"\":[\"\uc811\ucd09 \uc9c0\ub3c4\ub85c \uc6d0\uc778 \uc704\uce58 \ucc3e\uae30\",\"\uc544\ub7ab\uba74 \u2192 SBA\ub85c \uc804\ud30c\"]},\"d-wrong-part\":{\"ko\":\"\uc624\uc0bd (\ub2e4\ub978 \ubd80\ud488)\",\"en\":\"W",
-"rong Part / Wrong Value\",\"type\":\"defect\",\"def\":\"\uc788\uc5b4\uc57c \ud560 \ubd80\ud488 \ub300\uc2e0 \ub2e4\ub978 \ubd80\ud488(\uc6a9\ub7c9 \u00b7 \ud06c\uae30 \u00b7 \uc885\ub958\uac00 ",
-"\ub2e4\ub978 MLCC)\uc774 \uc2e4\uc7a5\ub41c \uc0c1\ud0dc\ub2e4.\",\"fam\":\"ops\",\"fams\":[\"ops\"],\"fix\":[\"Tool RFID \uac80\uc99d\",\"\ucd08\ub3c4 Lot \uac80\uc0ac\uc5d0",
-"\uc11c \uac12 \ud655\uc778\",\"Splice \ub54c Reel \ub300\uc870\",\"\ubcc0\uacbd \uc2b9\uc778\"],\"found\":\"Tool RFID \uac80\uc99d \u00b7 \ucd08\ub3c4 Lot \uac80\uc0ac \u00b7 \uc804\uae30 \uc2dc\ud5d8 (A",
-"OI\ub294 \ud06c\uae30\uac00 \ub2e4\ub97c \ub54c\ub9cc)\",\"causeProc\":\"\uc790\uc7ac \uc900\ube44(Reel \u00b7 Feeder Slot) / Program \u00b7 Feeder Map / ",
-"Splice\",\"raise\":\"\ubc14\ub010 \uc2dc\uc810\uacfc \uadf8 Feeder\uc758 \uacf5\uae09 \uc790\ub9ac\ub97c Lot \uc774\ub825\uc73c\ub85c \ubb36\uc5b4 \ubc94\uc704 \uc815\ud558\uae30\",\"key\":[\"\uc678\uad00\uc740 \uc815\uc0c1 \u2192 \uc900\ube44",
-" \ub2e8\uacc4 \ud655\uc778 \uc7a5\uce58\ub85c \ub9c9\uae30\",\"\ubc94\uc704 = \uadf8 Feeder\uc758 \uacf5\uae09 \uc790\ub9ac \u00d7 \ubc14\ub010 \uc2dc\uc810\ubd80\ud130\"]},\"surface-tension\":{\"ko\":\"\ud45c\uba74\uc7a5\ub825\"",
-",\"en\":\"Surface Tension\",\"type\":\"concept\",\"def\":\"\uc561\uccb4 \ud45c\uba74\uc774 \uba74\uc801\uc744 \uc904\uc774\ub824\ub294 \ud798\uc774\ub2e4. \ub179\uc740 \uc194\ub354\ub294 \ud45c\uba74\uc7a5\ub825",
-"\uc774 \ucee4\uc11c \uc791\uc740 \ubd80\ud488\uc744 \uc6c0\uc9c1\uc77c \ub9cc\ud07c \ud798\uc774 \uc138\ub2e4.\",\"key\":[\"\uc124\uba85\ud558\ub294 \ud604\uc0c1: \uc790\uae30\uc815\ub82c, Tombstone, Bridge\",\"\ubd80\ud488\uc774 \uc791\uc744\uc218\ub85d \uc601",
-"\ud5a5\uc774 \ucee4\uc9d0\"]},\"self-alignment\":{\"ko\":\"\uc790\uae30\uc815\ub82c\",\"en\":\"Self-alignment\",\"type\":\"concept\",\"d",
-"ef\":\"\uc194\ub354\uac00 \ub179\uc744 \ub54c \ud45c\uba74\uc7a5\ub825\uc774 \ubd80\ud488\uc744 Pad \uc911\uc2ec \ucabd\uc73c\ub85c \ub04c\uc5b4\ub2f9\uaca8 \uc2e4\uc7a5 \uc704\uce58 \uc5b4\uae0b\ub0a8\uc744 \uc904\uc774\ub294 \ud604\uc0c1\uc774\ub2e4.\",\"key\":[\"\uc790\uae30\uc815\ub82c \u2191: \uc9c8\uc18c",
-", \uc591\ucabd Paste \uc591 \uade0\ud615, \uc791\uc740 Pad \uac04\uaca9\",\"\uc591\ub0a0\uc758 \uce7c: \uac19\uc740 \ud798\uc774 Tombstone\ub3c4 \ub9cc\ub4e0\ub2e4\"]},\"wetting\":{\"ko\":\"\uc816\uc74c\"",
-",\"en\":\"Wetting\",\"type\":\"concept\",\"def\":\"\ub179\uc740 \uc194\ub354\uac00 \uace0\uccb4 \uae08\uc18d \ud45c\uba74\uc5d0 \ud37c\uc838 \ubd99\ub294 \ud604\uc0c1\uc774\ub2e4. \uc811\ucd09\uac01\uc774 \uc791\uc744\uc218\ub85d \uc798",
-" \uc816\uc740 \uac83\uc774\ub2e4.\",\"key\":[\"\uc2e4\ud328\ud558\uba74: Non-wet \u00b7 Dewet\",\"\uc591\ucabd \ub2e8\uc790\uc758 \uc816\uc74c \uc2dc\uc810 \ucc28\uc774 \u2192 Tombstone\"]},\"oxide-",
-"removal\":{\"ko\":\"\uc0b0\ud654\ub9c9 \uc81c\uac70\",\"en\":\"Oxide Removal\",\"type\":\"concept\",\"def\":\"Flux\uac00 \uc194\ub354 \ubd84\ub9d0",
-"\uacfc Pad\u00b7\ub2e8\uc790 \ud45c\uba74\uc758 \uc0b0\ud654\ub9c9\uc744 \ub179\uc5ec \uc5c6\uc560 \uae08\uc18d\ub07c\ub9ac \ub2ff\uac8c \ud558\ub294 \uacfc\uc815\uc774\ub2e4.\",\"key\":[\"\uc120\ud589 \uc870\uac74: \uc0b0\ud654\ub9c9 \uc81c\uac70 \u2192 \uc816\uc74c \uc2dc\uc791\",\"\ud65c\uc131\uc740 \uc18c\ubaa8",
-"\ud488: Soak\uac00 \uae38\uba74 \ubc14\ub2e5\ub0a8\"]},\"slump\":{\"ko\":\"Slump\",\"en\":\"Slump\",\"type\":\"concept\",\"def\":\"\uc778\uc1c4",
-"\ub41c Paste\uac00 \uc81c \ubaa8\uc591\uc744 \uc9c0\ud0a4\uc9c0 \ubabb\ud558\uace0 \uc606\uc73c\ub85c \uc8fc\uc800\uc549\uc544 \ud37c\uc9c0\ub294 \ud604\uc0c1\uc774\ub2e4. \uc0c1\uc628\uc758 Cold Slump\uc640 \uac00\uc5f4 \uc911\uc758 Hot Slump\uac00 \uc788\ub2e4.\",",
-"\"key\":[\"Hot Slump \u2192 Bridge \u00b7 Mid-chip Solder Ball\",\"\uc2dc\ud5d8: IPC-TM-650 2.4.35\"]},\"th",
-"ixotropy\":{\"ko\":\"\ud2f1\uc18c\uc131\",\"en\":\"Thixotropy\",\"type\":\"concept\",\"def\":\"\ud798\uc744 \ubc1b\uc73c\uba74 \uc810\ub3c4\uac00 \ub0b4\ub824\uac00\uace0,",
-" \uc26c\uba74 \uc11c\uc11c\ud788 \ud68c\ubcf5\ub418\ub294 \uc131\uc9c8\uc774\ub2e4.\",\"key\":[\"\ud68c\ubcf5 \ub290\ub9bc \u2192 Slump\"]},\"tack\":{\"ko\":\"\uc810\ucc29\ub825 (Tack)\",\"en\":\"Tac",
-"k\",\"type\":\"concept\",\"def\":\"Paste\uac00 \uc62c\ub824\uc9c4 \ubd80\ud488\uc744 \ubd99\uc7a1\uc544 \ub450\ub294 \ud798\uc774\ub2e4. \uc2e4\uc7a5 \ub4a4 \ub9ac\ud50c\ub85c\uae4c\uc9c0 \ubd80\ud488\uc774 \uc6c0\uc9c1\uc774\uc9c0 \uc54a\uac8c \ud55c\ub2e4.",
-"\",\"key\":[\"Tack \u2193 \u2192 \uc774\uc1a1 \uc911 Shift\"]},\"thermal-mass\":{\"ko\":\"\uc5f4\uc6a9\ub7c9 \ucc28\uc774\",\"en\":\"Thermal Mas",
-"s Imbalance\",\"type\":\"concept\",\"def\":\"\ud55c \ubd80\ud488\uc758 \ub450 Pad\uac00 \uc5f0\uacb0\ub41c Cu \uba74\uc801\u00b7\ub450\uaed8\uac00 \ub2ec\ub77c \ub370\uc6cc\uc9c0\ub294 \uc18d\ub3c4\uac00 \ub2e4\ub978 \uc0c1",
-"\ud0dc\ub2e4.\",\"key\":[\"Tombstone\uc758 \ub300\ud45c \uc124\uacc4 \uc6d0\uc778\"]},\"delta-t\":{\"ko\":\"Strip \uc704 \uc628\ub3c4 \ud3b8\ucc28 (\u0394T)\",\"en\":\"T",
-"emperature Delta Across Strip\",\"type\":\"concept\",\"def\":\"\uac19\uc740 \uc21c\uac04 Strip \uc704 \uc704\uce58\ub9c8\ub2e4 \uc628\ub3c4\uac00 \ub2e4\ub978",
-" \uc815\ub3c4\ub2e4.\",\"key\":[\"Soak\uc758 \ubaa9\uc801 = \u0394T \uc904\uc774\uae30\"]},\"cte-mismatch\":{\"ko\":\"\uc5f4\ud33d\ucc3d \ucc28\uc774 (CTE \ucc28)\",\"en\":\"",
-"CTE Mismatch\",\"type\":\"concept\",\"def\":\"\uc138\ub77c\ubbf9 MLCC, \uc194\ub354, \uc720\uae30 Substrate\uac00 \uc628\ub3c4\uc5d0 \ub530\ub77c \ub298\uace0 \uc8fc\ub294 \uc815",
-"\ub3c4\uac00 \uc11c\ub85c \ub2e4\ub978 \uac83\uc774\ub2e4.\",\"key\":[\"\ubc18\ubcf5 \u2192 \uc194\ub354 \ud06c\ub799\",\"\uae09\ubcc0 \u2192 \uc138\ub77c\ubbf9 \ud06c\ub799\"]},\"solder-fatigue\":{\"ko\":\"\uc194\ub354 \uc5f4\ud53c",
-"\ub85c\",\"en\":\"Solder Thermal Fatigue\",\"type\":\"reliability\",\"def\":\"\uc628\ub3c4\uac00 \ubc18\ubcf5\ud574 \uc624\ub974\ub0b4\ub9ac\uba70 MLCC\u00b7",
-"\uc194\ub354\u00b7Substrate\uc758 \uc5f4\ud33d\ucc3d \ucc28\uc774\ub85c \uc194\ub354\uc5d0 \ud06c\ub799\uc774 \uc790\ub77c\ub294 \ud604\uc0c1\uc774\ub2e4.\",\"key\":[\"\uc5f4\ud33d\ucc3d \ucc28 \u00d7 \ubc18\ubcf5 \ud69f\uc218\"]},\"ceramic-britt",
-"leness\":{\"ko\":\"\uc138\ub77c\ubbf9\uc758 \ucde8\uc131\",\"en\":\"Ceramic Brittleness\",\"type\":\"concept\",\"def\":\"\uc138\ub77c\ubbf9\uc740 ",
-"\ub204\ub974\ub294 \ud798\uc5d0\ub294 \uac15\ud558\uace0 \ub2f9\uae30\ub294 \ud798\uc5d0\ub294 \uc57d\ud574 \ud718\uba74 \uc27d\uac8c \uae68\uc9c4\ub2e4.\",\"key\":[\"\uc555\ucd95 \uac15\ud568 / \uc778\uc7a5 \uc57d\ud568\"]},\"flex-crack\":{\"ko\":\"",
-"\ud728 \ud06c\ub799\",\"en\":\"Flex Crack\",\"type\":\"reliability\",\"def\":\"\uae30\ud310\uc774 \ud720 \ub54c MLCC \ub2e8\uc790 \ub05d\uc5d0\uc11c \uc0dd\uae30\ub294 \uc138\ub77c\ubbf9 ",
-"\ud06c\ub799\uc774\ub2e4.\",\"key\":[\"\uc7a0\uc7ac \ubd88\ub7c9 \u2192 \ub2e8\ub77d \uc704\ud5d8\"]},\"warpage\":{\"ko\":\"Substrate \ud728\",\"en\":\"Warpage\",\"ty",
-"pe\":\"concept\",\"def\":\"Strip\uc774 \ud3c9\ud3c9\ud558\uc9c0 \uc54a\uace0 \ud718\uac70\ub098 \ub4a4\ud2c0\ub9b0 \uc815\ub3c4\ub2e4. \uc0c1\uc628 \ud728\uacfc \ub9ac\ud50c\ub85c \uc628\ub3c4\uc5d0\uc11c\uc758 \ud728\uc774 \ub2e4\ub974\ub2e4.\",\"key\":",
-"[\"\uc778\uc1c4: Gasket \ubd88\ub7c9\",\"\uc2e4\uc7a5: \ub192\uc774 \ud3b8\ucc28\",\"\ub9ac\ud50c\ub85c: \ub3d9\uc801 \ud728\"]},\"solidification\":{\"ko\":\"\uc751\uace0\",\"en\":\"Sol",
-"idification\",\"type\":\"concept\",\"def\":\"\ub179\uc740 \uc194\ub354\uac00 \uc2dd\uc73c\uba74\uc11c \uace0\uccb4 \uc870\uc9c1\uc774 \ub418\ub294 \uacfc\uc815\uc774\ub2e4. \ub0c9\uac01 \uc18d\ub3c4\uac00 \uc870\uc9c1\uacfc \uc794\ub958\uc751\ub825",
-"\uc744 \uc815\ud55c\ub2e4.\",\"key\":[\"\ube60\ub978 \ub0c9\uac01: \uc870\uc9c1 \ubbf8\uc138 / \uc751\ub825\u00b7\ud728 \u2191\"]},\"p-cooling\":{\"ko\":\"\ub0c9\uac01 \uc18d\ub3c4\",\"en\":\"Cooling",
-" Rate\",\"type\":\"param\",\"def\":\"\ube60\ub974\uba74 \uc870\uc9c1 \u2191 / \ud728\u00b7\ud06c\ub799 \uc704\ud5d8 \u2191(#9). MLCC\ub294 \uae09\ub7ad \uc5f4\ucda9\uaca9\uc5d0 \uc57d\ud568(#13).\"},",
-"\"imc\":{\"ko\":\"\uae08\uc18d\uac04\ud654\ud569\ubb3c (IMC)\",\"en\":\"Intermetallic Compound\",\"type\":\"concept\",\"def\":",
-"\"\uc194\ub354\uc640 Pad \uae08\uc18d\uc774 \ubc18\uc751\ud574 \uacc4\uba74\uc5d0 \uc0dd\uae30\ub294 \ud654\ud569\ubb3c \uce35\uc774\ub2e4. Cu \uc704\uc5d0\ub294 Cu6Sn5, Ni \uc704\uc5d0\ub294 Ni3Sn4 \uacc4\uc5f4\uc774 \uc0dd\uae34\ub2e4.\",\"key\":[",
-"\"\uc5c6\uc73c\uba74 \uc811\ud569 \uc548 \ub428, \ub108\ubb34 \ub450\uaebc\uc6b0\uba74 \ucde8\uc131\",\"\ub4a4 \uacf5\uc815 \ub9ac\ud50c\ub85c\uae4c\uc9c0 \ud569\uce5c \uc5f4 \uc774\ub825\"]},\"remelt\":{\"ko\":\"\ub4a4 \uacf5\uc815 \uc7ac\uc6a9\uc735\",\"en\":\"",
-"Remelt in Later Reflows\",\"type\":\"reliability\",\"def\":\"MLCC \uc194\ub354\uac00 SMT \ub4a4\uc5d0\ub3c4 SBA \ub9ac\ud50c\ub85c\ub098 \uace0",
-"\uac1d \ubcf4\ub4dc \uc2e4\uc7a5 \ub9ac\ud50c\ub85c\uc5d0\uc11c \ub2e4\uc2dc \ub179\ub294 \uac83\uc774\ub2e4.\",\"key\":[\"SMT \ud488\uc9c8\uc774 SBA\u00b7\uace0\uac1d \uc2e4\uc7a5\uc5d0\uc11c \ub4dc\ub7ec\ub0a8 [\ucd94\ub860]\"]},\"powder-type\":",
-"{\"ko\":\"\ubd84\ub9d0 \ud06c\uae30 (Type)\",\"en\":\"Powder Type (J-STD-005)\",\"type\":\"material\",\"def\":\"\uc194\ub354 ",
-"\ubd84\ub9d0 \ud06c\uae30 \ub4f1\uae09\uc774\ub2e4. Type \uc22b\uc790\uac00 \ud074\uc218\ub85d \uc54c\uac31\uc774\uac00 \uc791\ub2e4. Type 3\uc740 \uc8fc\ub85c 25~45 \u00b5m\ub2e4(#6).\",\"key\":[\"\uc791\uac8c: \ube60\uc9d0 \u2191 / ",
-"\uc0b0\ud654\u00b7Graping \u2191\"]},\"transfer-efficiency\":{\"ko\":\"\uc804\uc0ac\uc728\",\"en\":\"Transfer Efficiency\",\"ty",
-"pe\":\"concept\",\"def\":\"Aperture \ubd80\ud53c \ub300\ube44 \uc2e4\uc81c\ub85c Pad \uc704\uc5d0 \ub0a8\uc740 Paste \ubd80\ud53c\uc758 \ube44\uc728\uc774\ub2e4.\",\"key\":[\"Area ",
-"Ratio \u2193 \u2192 \uc804\uc0ac\uc728 \u2193 \u00b7 \uc0b0\ud3ec \u2191\",\"\ud310\ub2e8 \uc9c0\ud45c\ub294 \uc0b0\ud3ec\"]},\"flux\":{\"ko\":\"Flux\",\"en\":\"Flux\",\"type\":\"ma",
-"terial\",\"def\":\"Paste \uc18d\uc5d0\uc11c \uc0b0\ud654\ub9c9\uc744 \uc5c6\uc560\uace0, \ub2e4\uc2dc \uc0b0\ud654\ub418\uc9c0 \uc54a\uac8c \ub36e\uace0, \uc816\uc74c\uc744 \ub3d5\ub294 \ud654\ud559 \uc131\ubd84 \ubb36\uc74c\uc774\ub2e4. \uc1a1\uc9c4(Rosin)\u00b7\uc6a9",
-"\uc81c\u00b7\ud65c\uc131\uc81c\u00b7\ud2f1\uc18c\uc81c\ub85c \uc774\ub8e8\uc5b4\uc9c4\ub2e4.\",\"key\":[\"\uae30\ub2a5: \uc0b0\ud654\ub9c9 \uc81c\uac70 \u00b7 \uc7ac\uc0b0\ud654 \ubc29\uc9c0 \u00b7 \uc816\uc74c \ub3c4\uc6c0\",\"\ubd80\uc791\uc6a9: \uae30\uccb4(Void) \u00b7 \uc794\uc0ac\"]},\"",
-"solder-paste\":{\"ko\":\"Solder Paste\",\"en\":\"Solder Paste\",\"type\":\"material\",\"def\":\"",
-"\uc194\ub354 \ubd84\ub9d0\uacfc Flux\ub97c \uc11e\uc740 \ud06c\ub9bc\uc774\ub2e4. \ubb34\uac8c\ub85c\ub294 \ub300\ubd80\ubd84\uc774 \uae08\uc18d\uc774\uace0 \ubd80\ud53c\ub85c\ub294 \uc808\ubc18 \uc815\ub3c4\uac00 Flux\ub2e4(\uc608\uc2dc).\",\"key\":[\"\ubcf4\uad00\u00b7\ud574\ub3d9\u00b7\uc0ac\uc6a9 \uc2dc\uac04",
-" \uad00\ub9ac\",\"\uc4f0\ub358 Paste\ub97c \uc0c8 \ud1b5\uc5d0 \uc11e\uc9c0 \uc54a\uae30\"]},\"paste-handling\":{\"ko\":\"Paste \ucde8\uae09\",\"en\":\"Paste Hand",
-"ling\",\"type\":\"ops\",\"def\":\"Paste\uc758 \ub0c9\uc7a5 \ubcf4\uad00, \ud574\ub3d9, \uad50\ubc18, Stencil \uc704 \uc0ac\uc6a9 \uc2dc\uac04, \ubcf4\ucda9\uc744 \uad00\ub9ac\ud558\ub294 \uc77c\uc774\ub2e4.\",",
-"\"key\":[\"\ud574\ub3d9 \ubd80\uc871 \u2192 \uc218\ubd84 \u2192 \ud290 \u00b7 \uc194\ub354\ubcfc\"]},\"mlcc-termination\":{\"ko\":\"MLCC \ub2e8\uc790 \uad6c\uc870\",\"en\":\"MLCC",
-" Termination\",\"type\":\"material\",\"def\":\"MLCC \ub05d\uc758 \uc804\uadf9\uc740 \ubcf4\ud1b5 Cu \ubc14\ud0d5\uce35 \uc704\uc5d0 Ni \uc7a5\ubcbd \ub3c4\uae08, \uadf8 \uc704\uc5d0 S",
-"n \ub3c4\uae08\uc744 \uc62c\ub9b0 \uad6c\uc870\ub2e4(#23).\",\"key\":[\"Cu / Ni \uc7a5\ubcbd / Sn\",\"\ub2e8\uc790 \uc0b0\ud654 \u2192 \ud55c\ucabd \ub2a6\uc740 \uc816\uc74c\"]},\"soft-terminat",
-"ion\":{\"ko\":\"Soft Termination\",\"en\":\"Soft Termination (Resin Electrode)\",\"type\":\"",
-"material\",\"def\":\"\ub2e8\uc790 \uc548\uc5d0 \uc804\ub3c4\uc131 \uc218\uc9c0\uce35\uc744 \ub123\uc5b4 \ud728\uc774\ub098 \uc5f4\ucda9\uaca9 \uc751\ub825\uc744 \ud761\uc218\ud558\uac8c \ud55c MLCC\ub2e4(#11).\",\"key\":[\"\ub300\uac00: \ub2e8",
-"\uac00\u00b7\uc800\ud56d \uc99d\uac00 \uac00\ub2a5\"]},\"mlcc\":{\"ko\":\"MLCC\",\"en\":\"Multilayer Ceramic Capacitor\",\"type\":\"ma",
-"terial\",\"def\":\"\uc138\ub77c\ubbf9 \uc720\uc804\uccb4\uc640 \ub0b4\ubd80 \uc804\uadf9\uc744 \uc218\ubc31 \uce35 \uc313\uc544 \uad6c\uc6b4 \uce69 \ucee4\ud328\uc2dc\ud130\ub2e4. \uc591 \ub05d\uc5d0 \uc678\ubd80 \ub2e8\uc790\uac00 \uc788\ub2e4.\",\"key\":[\"\uc57d\uc810: ",
-"\uc778\uc7a5 \uc751\ub825 \u00b7 \uc5f4\ucda9\uaca9\",\"\uc791\uc744\uc218\ub85d Tombstone\u00b7Pick \uc2e4\ud328 \ubbfc\uac10\"]},\"surface-finish\":{\"ko\":\"Pad \ud45c\uba74\ucc98\ub9ac\",\"en",
-"\":\"Surface Finish\",\"type\":\"material\",\"def\":\"Pad Cu \uc704\uc5d0 \uc0b0\ud654\ub97c \ub9c9\uace0 \uc816\uc74c\uc744 \ub3d5\ub3c4\ub85d \uc785\ud78c \uce35\uc774\ub2e4. OSP",
-", ENIG, ENEPIG \ub4f1\uc774 \uc788\ub2e4.\",\"key\":[\"OSP: \uc2f8\uace0 \ud3c9\ud0c4 / \uc5f4 \uc774\ub825\u00b7\uad7d\uae30\uc5d0 \uc57d\ud568\",\"ENIG\u00b7ENEPIG: \uc816\uc74c\u00b7\uc800\uc7a5 \u2191\"]",
-"},\"nitrogen\":{\"ko\":\"\uc9c8\uc18c \ubd84\uc704\uae30\",\"en\":\"Nitrogen Atmosphere\",\"type\":\"material\",\"def\":\"",
-"Oven \uc548\uc758 \uc0b0\uc18c\ub97c \uc9c8\uc18c\ub85c \ubc14\uafd4 \ub9ac\ud50c\ub85c \uc911 \uc0b0\ud654\ub97c \uc904\uc774\ub294 \ubc29\ubc95\uc774\ub2e4. \ub0a8\uc740 \uc0b0\uc18c\ub97c ppm\uc73c\ub85c \uad00\ub9ac\ud55c\ub2e4.\",\"key\":[\"\uc0b0\uc18c \u2193: \uc816\uc74c \u2191 \u00b7 ",
-"\uc194\ub354\ubcfc \u2193 / Tombstone \u2191 \uac00\ub2a5\"]},\"solder-resist\":{\"ko\":\"Solder Resist (SR)\",\"en\":\"Solde",
-"r Resist\",\"type\":\"material\",\"def\":\"Pad \ubc16\uc744 \ub36e\uc5b4 \uc194\ub354\uac00 \ud750\ub974\uc9c0 \uc54a\uac8c \ub9c9\ub294 \uc808\uc5f0 \ub9c9\uc774\ub2e4.\",\"key\":[\"\uc778\uc1c4 G",
-"asket\uc758 \uc0c1\ub300\uba74\"]},\"gasketing\":{\"ko\":\"\ubc00\ucc29 (Gasket)\",\"en\":\"Gasketing\",\"type\":\"concept\",",
-"\"def\":\"Stencil \uc544\ub7ab\uba74\uacfc Strip \uc717\uba74(SR) \uc0ac\uc774\uac00 \ud2c8 \uc5c6\uc774 \ub9c9\ud78c \uc0c1\ud0dc\ub2e4. Aperture\uac00 \uc544\ub798\uac00 \ub9c9\ud78c \uc791\uc740 \ucef5\uc774 \ub41c\ub2e4.\",\"k",
-"ey\":[\"Support \ud3c9\ud0c4\ub3c4 \u00b7 \ud728 \u00b7 SR \ub192\uc774\",\"\uc138\ucc99 \uc8fc\uae30\uac00 \uc9e7\uc73c\uba74 \ubc00\ucc29 \uc758\uc2ec\"]},\"static\":{\"ko\":\"\uc815\uc804\uae30\u00b7\ubc00\ucc29\",\"en\"",
-":\"Static Cling\",\"type\":\"cause\",\"def\":\"\uc587\uace0 \ub9e4\ub048\ud55c Substrate\ub07c\ub9ac \uc815\uc804\uae30\uc640 \ubc00\ucc29\uc73c\ub85c \ub2ec\ub77c\ubd99\ub294 \ud604\uc0c1\uc774\ub2e4.\",\"",
-"key\":[\"\uac74\uc870 \u2192 \uc774\uc911 \uc774\uc1a1\"]},\"pad-design\":{\"ko\":\"Pad \uc124\uacc4\",\"en\":\"Land Pattern Design\",\"typ",
-"e\":\"design\",\"def\":\"MLCC\uac00 \ub193\uc77c \ub450 Pad\uc758 \ud06c\uae30\u00b7\uac04\uaca9\u00b7\ubaa8\uc591\uc774\ub2e4.\",\"key\":[\"\ud544\uc694\ud55c \ub9cc\ud07c\ub9cc \ud06c\uac8c\",\"\ub450 Pad \ub300\uce6d (\ubaa8",
-"\uc591\u00b7\uc5f4)\"]},\"aperture-design\":{\"ko\":\"Aperture \uc124\uacc4\",\"en\":\"Aperture Design\",\"type\":\"des",
-"ign\",\"def\":\"Stencil \uad6c\uba4d\uc758 \ud06c\uae30\u00b7\ubaa8\uc591\u00b7Pad \ub300\ube44 \ucd95\uc18c\uc728\uc774\ub2e4.\",\"key\":[\"\uc548\ucabd \uac00\uc6b4\ub370 \ub35c\uae30 \u2192 Mid-chip Solder",
-" Ball \u2193\",\"Area Ratio \u2265 0.66 (\uacbd\ud5d8\uce59)\"]},\"aperture-shape\":{\"ko\":\"Aperture \ubaa8\uc591 (\ud648\ud50c\ub808\uc774\ud2b8\u00b7",
-"U\uc790)\",\"en\":\"Home-plate / U-shape Aperture\",\"type\":\"design\",\"def\":\"Aperture \uc548\ucabd \uac00\uc6b4\ub370",
-"\ub97c \uc798\ub77c \ub0b4\uc5b4 \ubd80\ud488 \ubc11\uc5d0 Paste\uac00 \ub35c \ub4e4\uc5b4\uac00\uac8c \ud55c \ubaa8\uc591\uc774\ub2e4.\",\"key\":[\"Mid-chip Solder Ball 1\ucc28 \ub300\ucc45\"]},\"p-ar",
-"ea-ratio\":{\"ko\":\"Area Ratio\",\"en\":\"Area Ratio\",\"type\":\"param\",\"def\":\"Aperture \ubc14\ub2e5",
-" \uba74\uc801 \u00f7 \ubcbd \uba74\uc801. \uc791\uc744\uc218\ub85d Paste\uac00 \ubcbd\uc5d0 \ubd99\uc5b4 \ub35c \ube60\uc9c4\ub2e4. \uacbd\ud5d8\uce59 0.66 \uc774\uc0c1(#5). 0.60\uc5d0\uc11c \uc804\uc0ac\uc728 85~92% \ubcf4\uace0(#5).\"",
-"},\"p-stencil-thk\":{\"ko\":\"Stencil \ub450\uaed8\",\"en\":\"Stencil Thickness\",\"type\":\"param\",\"de",
-"f\":\"Paste \ub192\uc774\ub97c \uc815\ud55c\ub2e4. 5 mil\uc740 4 mil\ubcf4\ub2e4 \uc57d 25% \ub354 \ucc0d\ud798(#4). \uc791\uc740 MLCC\uc640 \ud070 \ubd80\ud488\uc774 \uc11e\uc774\uba74 Step Stenci",
-"l\uc744 \uc4f4\ub2e4.\"},\"paste-volume-calc\":{\"ko\":\"Paste \ubd80\ud53c \uacc4\uc0b0\",\"en\":\"Paste Volume Calculation\"",
-",\"type\":\"concept\",\"def\":\"Aperture \uba74\uc801 \u00d7 Stencil \ub450\uaed8 \u00d7 \uc804\uc0ac\uc728\ub85c Pad \uc704 Paste \ubd80\ud53c\ub97c \uc5b4\ub9bc\ud558\ub294 \uacc4\uc0b0",
-"\uc774\ub2e4.\",\"key\":[\"\ubd80\ud53c = \uba74\uc801 \u00d7 \ub450\uaed8 \u00d7 \uc804\uc0ac\uc728\"]},\"component-spacing\":{\"ko\":\"\ubd80\ud488 \uac04\uaca9\",\"en\":\"Compo",
-"nent Spacing\",\"type\":\"design\",\"def\":\"\uc774\uc6c3 MLCC \uc0ac\uc774\uc758 \uac70\ub9ac\ub2e4. SiP\uc5d0\uc11c\ub294 \ub9e4\uc6b0 \uc881\ub2e4.\",\"key\":[\"\uc881\uc744\uc218",
-"\ub85d Bridge \u00b7 \uac04\uc12d \u00b7 \uac80\uc0ac \uadf8\ub9bc\uc790\"]},\"fiducial\":{\"ko\":\"Fiducial Mark\",\"en\":\"Fiducial Mark\",",
-"\"type\":\"design\",\"def\":\"Strip\uacfc Stencil, Strip\uacfc Mounter\uc758 \uc704\uce58\ub97c \ub9de\ucd94\ub294 \uae30\uc900 \ud45c\uc2dc\ub2e4.\",\"key\":[\"",
-"Strip \uc804\uccb4 Offset\uc758 \ucd9c\ubc1c\uc810\"]},\"part-orientation\":{\"ko\":\"MLCC \ubc30\uce58 \ubc29\ud5a5\",\"en\":\"Part Orienta",
-"tion vs Conveyor\",\"type\":\"design\",\"def\":\"MLCC \uae34 \ubc29\ud5a5\uc774 Oven \uc9c4\ud589 \ubc29\ud5a5\uacfc \ud3c9\ud589\uc778\uc9c0 \uc218\uc9c1\uc778\uc9c0\ub2e4.\",\"ke",
-"y\":[\"\ud3c9\ud589 \ubc30\uce58: \ub2e8\uc790 \uac04 \uac00\uc5f4 \uc2dc\ucc28 \u2191\"]},\"p-gate-gap\":{\"ko\":\"Gate \ud2c8\",\"en\":\"Gate Gap\",\"type\":\"",
-"param\",\"def\":\"\ud55c \uc7a5 \ub450\uaed8\ub9cc\ud07c\uc758 \ud2c8. \ud06c\uba74 \ub450 \uc7a5\uc774 \ud568\uaed8 \ub098\uac00\uace0, \uc791\uc73c\uba74 \uac78\ub9b0\ub2e4. Substrate \ub450\uaed8 \uc0b0\ud3ec\uc640 \ud728\uc744 \ud568\uaed8 \ubcf8\ub2e4.\"}",
-",\"loader\":{\"ko\":\"Loader\",\"en\":\"Substrate Loader\",\"type\":\"equipment\",\"def\":\"\uc313\uc778 Ba",
-"re Substrate\uc5d0\uc11c \ub9e8 \uc704 \ud55c \uc7a5\uc744 \ub5bc\uc5b4 Rail\ub85c \ub0b4\ubcf4\ub0b4\ub294 \uc124\ube44\ub2e4.\",\"key\":[\"\uc774\uc911 \uc774\uc1a1 \u00b7 \uac78\ub9bc \u00b7 \uae01\ud798\uc758 \ucd9c\ubc1c\uc810\"]},\"las",
-"er-2d-marking\":{\"ko\":\"Strip ID \ub808\uc774\uc800 \uac01\uc778\",\"en\":\"Laser 2D Code Marking\",\"type\":\"proc",
-"ess\",\"def\":\"Strip \ub05d \uc5ec\ubc31\uc5d0 \ub808\uc774\uc800\ub85c Strip ID \uae00\uc790\uc640 2D Code\ub97c \uc0c8\uae30\ub294 \uacf5\uc815\uc774\ub2e4. \ub4a4\uc758 \ubaa8\ub4e0 \uac80\uc0ac \uacb0\uacfc\ub97c \uc774 ID\ub85c ",
-"\uc787\ub294\ub2e4.\",\"key\":[\"ID = Strip \ub2e8\uc704 \ucd94\uc801\uc758 \uc5f4\uc1e0\",\"Fume \u2192 Pad \uc624\uc5fc \uac00\ub2a5\"]},\"code-grade\":{\"ko\":\"2D ",
-"Code \ud488\uc9c8 \ub4f1\uae09\",\"en\":\"DPM Code Grade\",\"type\":\"quality\",\"def\":\"\uc0c8\uae34 2D Code\uac00 \uc5bc\ub9c8\ub098 \uc798 \uc77d\ud788\ub294\uc9c0",
-" \ub300\ube44\u00b7\uade0\uc77c\ub3c4\u00b7\uc190\uc0c1\uc73c\ub85c \ub9e4\uae34 \ub4f1\uae09\uc774\ub2e4.\",\"key\":[\"\uc870\uba85 \uc870\uac74\uc744 \ub4f1\uae09\uacfc \ud568\uaed8 \uae30\ub85d\"]},\"traceability\":{\"ko\":\"Strip \ub2e8",
-"\uc704 \ucd94\uc801\",\"en\":\"Strip-level Traceability\",\"type\":\"ops\",\"def\":\"Strip ID\ub85c \uc778\uc1c4\u00b7SPI\u00b7\uc2e4\uc7a5\u00b7\ub9ac\ud50c",
-"\ub85c\u00b7AOI \uae30\ub85d\uc744 \ud55c \uc904\ub85c \uc787\ub294 \uac83\uc774\ub2e4.\",\"key\":[\"\ubd88\ub7c9 \ubd84\uc11d\uc758 \ucd9c\ubc1c\uc810\"]},\"stencil-printing\":{\"ko\":\"Stencil ",
-"\uc778\uc1c4\",\"en\":\"Stencil Printing\",\"type\":\"process\",\"def\":\"Strip \uc704\uc5d0 Stencil\uc744 \ubc00\ucc29\uc2dc\ud0a4\uace0 Sque",
-"egee\ub85c Paste\ub97c Aperture\uc5d0 \ucc44\uc6b4 \ub4a4 \ub5bc\uc5b4 \ub0b4\uc5b4 Pad \uc704\uc5d0 Paste\ub97c \ub0a8\uae30\ub294 \uacf5\uc815\uc774\ub2e4.\",\"key\":[\"\uc815\ub82c \u2192 \ubc00\ucc29 \u2192 \ucc44\uc6c0 ",
-"\u2192 \ub5bc\uc5b4 \ub0c4\",\"\ud3c9\uade0\ubcf4\ub2e4 \uc0b0\ud3ec\"]},\"p-support\":{\"ko\":\"Support Block \ud3c9\ud0c4\ub3c4\",\"en\":\"Board Support Fl",
-"atness\",\"type\":\"param\",\"def\":\"\ubc11\uc5d0\uc11c Strip\uc744 \ubc1b\uce58\ub294 \uba74\uc758 \ud3c9\ud0c4\ub3c4. \ub098\uc058\uba74 Gasket \ubd88\ub7c9, \uc774\ubb3c\uc774 \ub07c\uba74 Ball ",
-"Land \ucc0d\ud798.\"},\"p-sq-pressure\":{\"ko\":\"Squeegee \uc555\ub825\",\"en\":\"Squeegee Pressure\",\"type\":\"",
-"param\",\"def\":\"\ub0ae\uc73c\uba74 Stencil \uc704\uc5d0 Paste\uac00 \ub0a8\uace0, \ub192\uc73c\uba74 \ud070 Aperture\ub97c \ud37c\ub0b4\uace0(Scooping) Stencil \ub9c8\ubaa8",
-"\uac00 \ucee4\uc9c4\ub2e4.\"},\"p-print-speed\":{\"ko\":\"\uc778\uc1c4 \uc18d\ub3c4\",\"en\":\"Print Speed\",\"type\":\"param\",\"def\":\"",
-"\ube60\ub974\uba74 \uc804\ub2e8\uc774 \ucee4\uc838 \uc810\ub3c4\uac00 \ub0b4\ub824\uac04\ub2e4(#15). \ucd5c\uc801\uac12\uc740 Paste \uc885\ub958\ub9c8\ub2e4 \ub2e4\ub974\ub2e4(#15).\"},\"p-viscosity\":{\"ko\":\"Paste",
-" \uc810\ub3c4\",\"en\":\"Paste Viscosity\",\"type\":\"param\",\"def\":\"Paste\uc758 \ub048\uae30. \uc628\ub3c4\uac00 \uc624\ub974\uba74 \ub0ae\uc544\uc9c0\uace0, \uc0ac\uc6a9 \uc2dc\uac04",
-"\uc774 \uae38\uba74 \uc6a9\uc81c\uac00 \ub0a0\uc544\uac00 \uc62c\ub77c\uac04\ub2e4. \uc778\uc1c4 \uc18d\ub3c4\u00b7\uc555\ub825\uacfc \ud568\uaed8 \ub9de\ucd98\ub2e4.\"},\"p-sq-angle\":{\"ko\":\"Squeegee \uac01\ub3c4\",\"en\":\"Sq",
-"ueegee Angle\",\"type\":\"param\",\"def\":\"\uc791\uc744\uc218\ub85d \uc544\ub798\ub85c \ubbf8\ub294 \ud798 \u2191. \uc881\uc740 Aperture\uc5d0\uc11c 45~50\u00b0\uac00 \ub354 \uace0\ub978 ",
-"\uacb0\uacfc(#16). \uc124\ube44 \uad6c\uc870\ub3c4 \uc608\uc2dc\uac12 60\u00b0(\uc608\uc2dc).\"},\"p-sep-speed\":{\"ko\":\"\ud310 \ubd84\ub9ac \uc18d\ub3c4\",\"en\":\"Separation Sp",
-"eed\",\"type\":\"param\",\"def\":\"Stencil\uc744 \ub5bc\ub294 \uc18d\ub3c4. \uc881\uc740 Aperture\uc5d0\uc11c \uc601\ud5a5\uc774 \ud06c\uace0, \ube60\ub978 \ubd84\ub9ac\uac00 \uc0b0\ud3ec\ub97c \uc904\uc600\ub2e4\ub294",
-" \ubcf4\uace0\ub3c4 \uc788\ub2e4(#16). Paste\u00b7Aperture\ub9c8\ub2e4 \uc2dc\ud5d8\ud55c\ub2e4.\"},\"under-stencil-wipe\":{\"ko\":\"Stencil \ud558\ubd80 \uc138\ucc99",
-"\",\"en\":\"Under-stencil Wipe\",\"type\":\"process\",\"def\":\"\uc778\uc1c4\ub97c \uba87 \ubc88 \ud560 \ub54c\ub9c8\ub2e4 Stencil \uc544\ub7ab\uba74\uc744 \uc885",
-"\uc774\u00b7\uc9c4\uacf5\u00b7\uc6a9\uc81c\ub85c \ub2e6\uc544 \ubd99\uc740 Paste\ub97c \uc5c6\uc560\ub294 \uac83\uc774\ub2e4.\",\"key\":[\"\uc138\ucc99 \uc8fc\uae30 = \ubc88\uc9d0 \uc2dc\uc791 \uc7a5 \uc218 \u2212 1~2\",\"\uac74\uc2dd \u00b7 \uc9c4\uacf5 \u00b7 \uc6a9\uc81c\"]",
-"},\"p-wipe-interval\":{\"ko\":\"\uc138\ucc99 \uc8fc\uae30\",\"en\":\"Wipe Interval\",\"type\":\"param\",\"def\":\"\uba87 \uc7a5",
-"\ub9c8\ub2e4 \ub2e6\uc744\uc9c0. \uc9e7\uc544\uc57c \ud55c\ub2e4\uba74 Gasket \ubd88\ub7c9 \uc758\uc2ec(#28).\"},\"spi\":{\"ko\":\"3D Paste \uac80\uc0ac\uae30 (SPI)\",\"en\":\"3D S",
-"older Paste Inspection\",\"type\":\"equipment\",\"def\":\"\uc778\uc1c4\ub41c Paste\uc758 \ub192\uc774\u00b7\uba74\uc801\u00b7\ubd80\ud53c\u00b7\uc704\uce58\ub97c 3\ucc28\uc6d0\uc73c\ub85c ",
-"\uc7ac\uc11c \ud310\uc815\ud558\ub294 \uc778\ub77c\uc778 \uac80\uc0ac\uae30\ub2e4.\",\"key\":[\"\ubcf4\ub294 \uac83: \ub192\uc774 \u00b7 \uba74\uc801 \u00b7 \ubd80\ud53c \u00b7 Offset\",\"\uae30\uc900\uba74 \uc815\uc758\uac00 \uac12\uc744 \ubc14\uafbc\ub2e4\"]},\"p-sp",
-"i-ref\":{\"ko\":\"\ub192\uc774 \uae30\uc900\uba74\",\"en\":\"Zero Reference\",\"type\":\"param\",\"def\":\"Pad \ub458\ub808 \ub610\ub294 SR \uba74",
-". \uae30\uc900\uba74\uc774 \ubc14\ub00c\uba74 \uac19\uc740 Paste\ub3c4 \ub192\uc774\uac00 \ub2ec\ub77c\uc9c4\ub2e4(#7).\"},\"spi-feedback\":{\"ko\":\"SPI \ub418\uba39\uc784\",\"en\":\"SPI Cl",
-"osed-loop Feedback\",\"type\":\"ops\",\"def\":\"SPI\uc758 Offset\u00b7\ubd80\ud53c \ucd94\uc138\ub97c \uc778\uc1c4\uae30 \uc815\ub82c \ubcf4\uc815\uacfc \uc138\ucc99 \uc2dc\uc810\uc5d0 \ub418\ub3cc\ub824",
-" \uc8fc\ub294 \uac83\uc774\ub2e4.\",\"key\":[\"\uccb4\uacc4\uc801 \ud3b8\ucc28\ub9cc \ubcf4\uc815 \uac00\ub2a5\"]},\"tape-feeder\":{\"ko\":\"Tape Feeder\",\"en\":\"Tape ",
-"& Reel Feeder\",\"type\":\"equipment\",\"def\":\"Carrier Tape \ud3ec\ucf13\uc5d0 \ub4e0 MLCC\ub97c \ud55c \uce78\uc529 \ubcf4\ub0b4\uace0 Cover",
-" Tape\ub97c \ubc97\uaca8 Nozzle \uc55e\uc5d0 \ub0b4\ub193\ub294 \uc7a5\uce58\ub2e4.\",\"key\":[\"\ud3ec\ucf13 \uc548 \uc790\uc138\uac00 Pick \uc131\uacf5\uc744 \uc815\ud568\"]},\"p-cover-peel\":{\"k",
-"o\":\"Cover Tape \ubc15\ub9ac\",\"en\":\"Cover Tape Peel\",\"type\":\"param\",\"def\":\"\ubc15\ub9ac \ud798\u00b7\uac01\ub3c4. \ud280\ub4ef \ubc97\uaca8\uc9c0\uba74",
-" \ubd80\ud488\uc774 \ud3ec\ucf13\uc5d0\uc11c \ud280\uc5b4 \ub098\uc624\uac70\ub098 \ub4a4\uc9d1\ud78c\ub2e4.\"},\"nozzle\":{\"ko\":\"Nozzle\",\"en\":\"Pick-up Nozzle\",\"type\":\"",
-"equipment\",\"def\":\"\uc9c4\uacf5\uc73c\ub85c MLCC \uc717\uba74\uc744 \uc7a1\ub294 \uc791\uc740 \ud761\ucc29 \ub05d\uc774\ub2e4.\",\"key\":[\"\ub9c9\ud798\u00b7\ub9c8\ubaa8 \u2192 Pick \uc2e4\ud328\",\"\ubed1\ubed1\ud568 \u2192 \uce69",
-" \ud06c\ub799\"]},\"p-vacuum\":{\"ko\":\"\uc9c4\uacf5\uc555\",\"en\":\"Nozzle Vacuum\",\"type\":\"param\",\"def\":\"\ud761\ucc29 \uc138\uae30. ",
-"\ub5a8\uc5b4\uc9c0\uba74 \uc774\uc1a1 \uc911 \ubd80\ud488\uc774 \ub3cc\uac70\ub098 \ub5a8\uc5b4\uc9c4\ub2e4. Nozzle \ub9c9\ud798\uc758 \uc2e0\ud638.\"},\"component-vision\":{\"ko\":\"\ubd80\ud488 \uc778\uc2dd\",\"en\":\"",
-"Component Vision Alignment\",\"type\":\"process\",\"def\":\"Nozzle\uc5d0 \uc7a1\ud78c MLCC\ub97c \uc544\ub798 \uce74\uba54\ub77c\ub85c \ucc0d\uc5b4 ",
-"\uc911\uc2ec\uacfc \uac01\ub3c4\ub97c \uc7ac\uace0 \ub193\uc744 \uc704\uce58\ub97c \ubcf4\uc815\ud558\ub294 \ub2e8\uacc4\ub2e4.\",\"key\":[\"\uc624\uc778\uc2dd \u2192 Skew\"]},\"p-place-force\":{\"ko\":\"Placem",
-"ent \ud558\uc911\u00b7\ub192\uc774\",\"en\":\"Placement Force / Z-height\",\"type\":\"param\",\"def\":\"\ub204\ub974\ub294 \ud798\uacfc \ub0b4\ub824\uac00\ub294 \uae4a",
-"\uc774. 1~3 N \uc815\uc801 \ud558\uc911 \uad8c\uace0(#31), 01005\ub294 2 N \uc774\ud558(#17).\"},\"placement\":{\"ko\":\"Placement\",\"en\"",
-":\"Placement\",\"type\":\"process\",\"def\":\"MLCC\ub97c Paste \uc704\uc5d0 \ub0b4\ub824\ub193\ub294 \ub2e8\uacc4\ub2e4. MLCC\ub294 Paste\uc5d0 \uc5b9\ud790 \ubfd0 ",
-"Pad\uc5d0 \uc9c1\uc811 \ub20c\ub9ac\uc9c0 \uc54a\ub294\ub2e4.\",\"key\":[\"\uae4a\uac8c: Paste \ubc00\ub9bc / \uc595\uac8c: Tack \u2193\",\"\ud558\uc911 \uc608: 1~3 N (\uc5c5\uccb4 \uad8c\uace0)\"]},\"p-",
-"place-offset\":{\"ko\":\"\uc2e4\uc7a5 \uc704\uce58 \ubcf4\uc815\uac12\",\"en\":\"Placement Offset\",\"type\":\"param\",\"def\":\"x\u00b7",
-"y\u00b7\u03b8 \ubcf4\uc815. Paste \uc704\uce58\ub97c \ub530\ub77c \ub193\uc744\uc9c0(Paste \uae30\uc900) Pad\ub97c \ub530\ub77c \ub193\uc744\uc9c0(Pad \uae30\uc900) \uc120\ud0dd\uc774 \uc788\ub2e4.\"},\"reflow-profile",
-"\":{\"ko\":\"Reflow Profile\",\"en\":\"Reflow Profile\",\"type\":\"concept\",\"def\":\"\ubd80\ud488\u00b7Pad \uc704\uce58",
-"\uc5d0\uc11c \uc7b0 \uc628\ub3c4\ub97c \uc2dc\uac04\uc5d0 \ub530\ub77c \uadf8\ub9b0 \uace1\uc120\uc774\ub2e4. \uc2b9\uc628 \u2192 Soak \u2192 Peak \u2192 \ub0c9\uac01 \ub124 \uad6c\uac04\uc73c\ub85c \ubcf8\ub2e4.\",\"key\":[\"RSS: \ud3b8\ucc28 \u2193 / R",
-"TS: \ud65c\uc131 \ubcf4\uc874\",\"\uad8c\uace0: Peak 235~245 \u00b0C, TAL 60~90 s\"]},\"p-ramp\":{\"ko\":\"\uc2b9\uc628 \uc18d\ub3c4\",\"en\":\"Ram",
-"p Rate\",\"type\":\"param\",\"def\":\"\u00b0C/s. 2~4 \u00b0C/s \uad8c\uace0(#9). \ub290\ub9ac\uba74 \uc0b0\ud654\u00b7Hot Slump, \ube60\ub974\uba74 \ud290\u00b7\uc5f4\ucda9\uaca9",
-". \uc561\uc0c1\uc120 \uadfc\ucc98\uc5d0\uc11c \ub2a6\ucd94\uba74 Tombstone \u2193(#10). \uc5b4\ub824\uc6b4 \uc81c\ud488 0.33 \u00b0C/s \uc608(#1).\"},\"p-soak\":{\"ko\":\"Soak ",
-"\uc628\ub3c4\u00b7\uc2dc\uac04\",\"en\":\"Soak\",\"type\":\"param\",\"def\":\"\uc628\ub3c4 \ud3b8\ucc28\ub97c \uc904\uc774\uace0 Flux\ub97c \ud65c\uc131\ud654. \uae38\uba74 Void \u2193(#8), \ub108\ubb34",
-" \uae38\uac70\ub098 \ub728\uac70\uc6b0\uba74 \ud65c\uc131 \uc18c\uc9c4\u00b7Graping(#19).\"},\"p-tal\":{\"ko\":\"TAL\",\"en\":\"Time Above Liquidus\",\"",
-"type\":\"param\",\"def\":\"\uc561\uc0c1\uc120 \uc774\uc0c1 \uc720\uc9c0 \uc2dc\uac04. 60~90\ucd08(#9). \uc9e7\uc73c\uba74 \ub35c \uc816\uace0, \uae38\uba74 IMC\u00b7\uc0b0\ud654\u00b7\ubd80\ud488 \uc5f4 \ubd80\ub2f4 \u2191. \uc791\uc740",
-" \uc811\ud569\uc740 \uc9e7\uc740 TAL\uc774 Void\uc5d0 \uc720\ub9ac(#8).\"},\"p-peak\":{\"ko\":\"Peak \uc628\ub3c4\",\"en\":\"Peak Temperature\",\"t",
-"ype\":\"param\",\"def\":\"235~245 \u00b0C, \ucd5c\uc18c 230 \u00b0C(#9). \ub0ae\uc73c\uba74 Non-wet\u00b7Void, \ub192\uc73c\uba74 Flux \ud0c4\ud654\u00b7Sub",
-"strate \uc190\uc0c1.\"},\"p-o2\":{\"ko\":\"\uc794\ub958 \uc0b0\uc18c\",\"en\":\"Residual O2 (ppm)\",\"type\":\"param\",\"def\":",
-"\"1000 ppm \ub118\uc73c\uba74 \ud37c\uc9d0 \u2193, 10,000 ppm \ub118\uc73c\uba74 \uc194\ub354\ubcfc \u2191 (\uc5c5\uccb4 \uc2dc\ud5d8, #14).\"},\"heat-transfer\":{\"ko\":\"",
-"\ub300\ub958 \uc5f4\uc804\ub2ec\",\"en\":\"Convection Heat Transfer\",\"type\":\"concept\",\"def\":\"Oven\uc758 \ub728\uac70\uc6b4 \ubc14\ub78c(\uc9c8\uc18c\u00b7",
-"\uacf5\uae30)\uc774 Strip\uacfc \ubd80\ud488 \ud45c\uba74\uc5d0 \uc5f4\uc744 \uc62e\uae30\ub294 \ubc29\uc2dd\uc774\ub2e4.\",\"key\":[\"\uc5f4\uc6a9\ub7c9 \ucc28 \u2192 \uc628\ub3c4 \ud3b8\ucc28\",\"\ud48d\uc18d \u2191: \uc5f4\uc804\ub2ec \u2191 / \ubd80\ud488 \ubc00\ub9bc \uc704\ud5d8\"",
-"]},\"preheat\":{\"ko\":\"Preheat (\uc2b9\uc628)\",\"en\":\"Preheat\",\"type\":\"process\",\"def\":\"\uc0c1\uc628\uc5d0\uc11c So",
-"ak \uc628\ub3c4\uae4c\uc9c0 \ub370\uc6b0\uba70 Paste \uc6a9\uc81c\ub97c \ub0a0\ub9ac\ub294 \uad6c\uac04\uc774\ub2e4.\",\"key\":[\"\ube60\ub974\uba74 \ud290 \u00b7 \uc5f4\ucda9\uaca9 / \ub290\ub9ac\uba74 \uc0b0\ud654 \u00b7 Slump\"]},\"soak\":",
-"{\"ko\":\"Soak (\uc628\ub3c4 \uace0\ub974\uae30)\",\"en\":\"Soak\",\"type\":\"process\",\"def\":\"\ub179\uae30 \uc9c1\uc804 \uc628\ub3c4\uc5d0 \uba38\ubb3c\uba70 Strip \uc704 ",
-"\uc628\ub3c4 \ucc28\ub97c \uc904\uc774\uace0 Flux\ub97c \ud65c\uc131\ud654\ud558\ub294 \uad6c\uac04\uc774\ub2e4.\",\"key\":[\"\ubaa9\uc801: \ub3d9\uc2dc\uc5d0 \ub179\uae30\",\"\uacfc\ud558\uba74 Graping\"]},\"peak-wetting\":",
-"{\"ko\":\"Peak \u00b7 \uc6a9\uc735 \u00b7 Fillet \ud615\uc131\",\"en\":\"Peak & Fillet Formation\",\"type\":\"process\",\"d",
-"ef\":\"Paste\uac00 \ub179\uc544 Pad\uc640 MLCC \ub2e8\uc790\ub97c \uc801\uc2dc\uace0 Fillet\uc744 \ub9cc\ub4dc\ub294 \uad6c\uac04\uc774\ub2e4.\",\"key\":[\"\uacb0\uc815\uc801 \uc21c\uac04: \uc591\ucabd\uc774 \ud568\uaed8 \ub179\ub294\uac00\"]",
-"},\"cooling\":{\"ko\":\"Cooling (\uc751\uace0)\",\"en\":\"Cooling\",\"type\":\"process\",\"def\":\"Peak \ub4a4 \uc194",
-"\ub354\uac00 \uad73\uace0 Strip\uc774 \uc2dd\ub294 \uad6c\uac04\uc774\ub2e4.\",\"key\":[\"\uae09\ub7ad: \ud06c\ub799 \u00b7 \ud728\"]},\"reflow-oven\":{\"ko\":\"Reflow Oven\",\"",
-"en\":\"Convection Reflow Oven\",\"type\":\"equipment\",\"def\":\"\uc5ec\ub7ec \uad6c\uc5ed(Zone)\uc758 \ub728\uac70\uc6b4 \ubc14\ub78c\uc73c\ub85c Str",
-"ip\uc744 \ub370\uc6cc Paste\ub97c \ub179\uc774\uace0 \uc2dd\ud788\ub294 \ucee8\ubca0\uc774\uc5b4 Oven\uc774\ub2e4.\",\"key\":[\"Profile = Zone \uc628\ub3c4 \u00d7 Belt \uc18d\ub3c4\"]},\"aoi\"",
-":{\"ko\":\"3D \uc678\uad00 \uac80\uc0ac\uae30 (S-AOI)\",\"en\":\"3D Automated Optical Inspection\",\"type\":\"equipm",
-"ent\",\"def\":\"\ub9ac\ud50c\ub85c \ud6c4 \ubd80\ud488\uc758 \uc704\uce58\u00b7\uac01\ub3c4\u00b7\ub192\uc774\u00b7Fillet\uc744 3\ucc28\uc6d0\uc73c\ub85c \uc7ac\uc11c \ud310\uc815\ud558\ub294 \uac80\uc0ac\uae30\ub2e4.\",\"key\":[\"\ubcf4\ub294 \uac83: x \u00b7 y ",
-"\u00b7 \u03b8 \u00b7 \ub192\uc774 \u00b7 \ub4e4\ub738 \u00b7 Fillet\",\"\ubabb \ubcf4\ub294 \uac83: Void \u00b7 \ub0b4\ubd80 \ud06c\ub799 \u00b7 \uc228\uc740 \uc194\ub354\ubcfc\"]},\"unloader\":{\"ko\":\"Unlo",
-"ader\",\"en\":\"Magazine Unloader\",\"type\":\"equipment\",\"def\":\"\uac80\uc0ac\ub97c \ub9c8\uce5c Strip\uc744 Magazine ",
-"\uce78(Slot)\uc5d0 \ub123\ub294 \uc124\ube44\ub2e4.\",\"key\":[\"Slot \ub192\uc774 \u00b7 \ucd9c\uad6c \uc628\ub3c4\"]},\"xray\":{\"ko\":\"X-ray \uac80\uc0ac\",\"en\":\"X-ray",
-" Inspection\",\"type\":\"analysis\",\"def\":\"\uc194\ub354\ucc98\ub7fc \ubb34\uac70\uc6b4 \uc6d0\uc18c\uac00 X\uc120\uc744 \ub9ce\uc774 \ud761\uc218\ud558\ub294 \uc810\uc744 \uc774\uc6a9\ud574 \uc811\ud569 \ub0b4\ubd80\ub97c \ud22c\uacfc\ub85c",
-" \ubcf4\ub294 \ube44\ud30c\uad34 \uac80\uc0ac\ub2e4.\"},\"cross-section\":{\"ko\":\"\ub2e8\uba74 \ubd84\uc11d\",\"en\":\"Cross-section\",\"type\":\"analys",
-"is\",\"def\":\"\uc811\ud569\uc744 \uc218\uc9c0\uc5d0 \ubb3b\uace0 \uc798\ub77c \uc5f0\ub9c8\ud574 \ub2e8\uba74\uc744 \ubcf4\ub294 \ud30c\uad34 \ubd84\uc11d\uc774\ub2e4.\"},\"sem-eds\":{\"ko\":\"SEM-EDS\",\"en\":\"S",
-"EM / EDS\",\"type\":\"analysis\",\"def\":\"\uc804\uc790\ud604\ubbf8\uacbd\uc73c\ub85c \ud655\ub300\ud574 \ubcf4\uace0, \uc6d0\uc18c \uc131\ubd84\uc744 \ubd84\uc11d\ud55c\ub2e4.\"},\"optical-micro",
-"scope\":{\"ko\":\"\uad11\ud559 \ud604\ubbf8\uacbd\",\"en\":\"Optical Microscope\",\"type\":\"analysis\",\"def\":\"\ud655\ub300\ud574 \uc678\uad00\uc744",
-" \ubcf4\ub294 \uac00\uc7a5 \uae30\ubcf8 \ub3c4\uad6c\ub2e4.\"},\"profiler\":{\"ko\":\"Profile \uce21\uc815\uae30\",\"en\":\"Thermal Profiler\",\"type\":\"",
-"analysis\",\"def\":\"\uc5f4\uc804\ub300\ub97c \ubd99\uc778 \uc2dc\ud5d8 Strip\uc744 Oven\uc5d0 \ud1b5\uacfc\uc2dc\ucf1c \uc704\uce58\ubcc4 \uc628\ub3c4 \uace1\uc120\uc744 \uc7ac\ub294 \uc7a5\ube44\ub2e4.\"},\"shadow-moire",
-"\":{\"ko\":\"Shadow Moir\u00e9\",\"en\":\"Shadow Moir\u00e9\",\"type\":\"analysis\",\"def\":\"\uaca9\uc790 \uadf8\ub9bc\uc790\uc758 \uac04\uc12d \ubb34",
-"\ub2ac\ub85c Strip \ud728\uc744 \uac00\uc5f4 \uc911\uc5d0 \uc7ac\ub294 \uc7a5\ube44\ub2e4(JEITA ED-7306, #24).\"},\"high-speed-camera\":{\"ko\":\"\uace0\uc18d \uce74\uba54",
-"\ub77c\",\"en\":\"High-speed Camera\",\"type\":\"analysis\",\"def\":\"\ub9ac\ud50c\ub85c \uc911 \ubd80\ud488\uc758 \uc6c0\uc9c1\uc784\uc744 \ucd08\ub2f9 \uc218\ubc31~\uc218\ucc9c \uc7a5\uc73c\ub85c",
-" \ucc0d\ub294 \ubc29\ubc95\uc774\ub2e4.\"},\"sir-test\":{\"ko\":\"SIR \uc2dc\ud5d8\",\"en\":\"Surface Insulation Resistance Test\",",
-"\"type\":\"analysis\",\"def\":\"\ube57\uc0b4 \uc804\uadf9\uc5d0 Paste\ub97c \ucc98\ub9ac\ud558\uace0 \uace0\uc628\uace0\uc2b5\u00b7\ubc14\uc774\uc5b4\uc2a4\uc5d0\uc11c \uc808\uc5f0 \uc800\ud56d\uc744 \uc7ac\ub294 \uc2dc\ud5d8\uc774\ub2e4(#18).\"},\"",
-"sir-ecm\":{\"ko\":\"\uc808\uc5f0 \uc800\ud56d\u00b7\uc804\uae30\ud654\ud559\uc801 \uc774\ub3d9\",\"en\":\"SIR / Electrochemical Migration\",\"type\":\"r",
-"eliability\",\"def\":\"\uace0\uc628\uace0\uc2b5\uc5d0\uc11c \uc804\uc555\uc744 \uac78 \ub54c \uc794\uc0ac\uc758 \uc774\uc628\uc73c\ub85c \uc808\uc5f0 \uc800\ud56d\uc774 \ub5a8\uc5b4\uc9c0\uace0 \uae08\uc18d\uc774 \uc790\ub77c\ub294 \ud604\uc0c1\uc774\ub2e4.\",\"key\":[\"\ubb34\uc138",
-"\uc815 Flux \ud310\ub2e8 \uc2dc\ud5d8\"]},\"slump-test\":{\"ko\":\"Slump \uc2dc\ud5d8\",\"en\":\"Slump Test (IPC-TM-650 2.4.3",
-"5)\",\"type\":\"analysis\",\"def\":\"\uac04\uaca9\uc774 \ub2e4\ub978 \ud328\ud134\uc744 \uc778\uc1c4\ud574 \uc0c1\uc628\uacfc 150 \u00b0C \uac00\uc5f4 \ub4a4 \ubd99\uc740 \uac04\uaca9\uc744 \uc138\ub294 \uc2dc\ud5d8\uc774\ub2e4(#21).",
-"\"},\"wetting-balance\":{\"ko\":\"\uc816\uc74c \ud3c9\ud615 \uc2dc\ud5d8\",\"en\":\"Wetting Balance\",\"type\":\"analysis\",\"",
-"def\":\"\uc2dc\ud3b8\uc744 \ub179\uc740 \uc194\ub354\uc5d0 \ub2f4\uac00 \ubc1b\ub294 \ud798\uc744 \uc2dc\uac04\uc5d0 \ub530\ub77c \uc7ac\uc11c \uc816\uc74c \uc18d\ub3c4\ub97c \ubcf4\ub294 \uc2dc\ud5d8\uc774\ub2e4.\"},\"sba-link\":{\"ko\":\"Solder B",
-"all Attach\",\"en\":\"Solder Ball Attach\",\"type\":\"linked\",\"def\":\"Substrate \uc544\ub7ab\uba74 Ball ",
-"Land\uc5d0 \uc194\ub354 \ubcfc\uc744 \ubd99\uc774\ub294 \ub4a4 \uacf5\uc815\uc774\ub2e4.\"},\"molding\":{\"ko\":\"\ubab0\ub529\",\"en\":\"Molding\",\"type\":\"linked\",\"d",
-"ef\":\"MLCC\uc640 \uce69\uc744 \ubab0\ub4dc \uc218\uc9c0\ub85c \ub36e\ub294 \uacf5\uc815\uc774\ub2e4.\"},\"moisture-bake\":{\"ko\":\"\uc2b5\uae30\u00b7\uad7d\uae30 \uad00\ub9ac\",\"en\":\"Moisture ",
-"Control & Baking\",\"type\":\"ops\",\"def\":\"Substrate\uac00 \uba38\uae08\uc740 \uc2b5\uae30\ub97c \uad00\ub9ac\ud558\uace0, \ud544\uc694\ud558\uba74 \uad6c\uc6cc\uc11c \ube7c\ub294 \uc77c\uc774\ub2e4.\"",
-",\"key\":[\"\uad7d\uae30 \uc804 \ud45c\uba74\ucc98\ub9ac \ud655\uc778 (OSP \uc8fc\uc758)\"]},\"q-time\":{\"ko\":\"Q-time\",\"en\":\"Queue Time\",\"typ",
-"e\":\"ops\",\"def\":\"\uacf5\uc815\uacfc \uacf5\uc815 \uc0ac\uc774\uc5d0 \uae30\ub2e4\ub9ac\ub294 \ud5c8\uc6a9 \uc2dc\uac04\uc774\ub2e4. \uc608: \uc778\uc1c4 \u2192 \uc2e4\uc7a5, \uc2e4\uc7a5 \u2192 \ub9ac\ud50c\ub85c.\",\"key\":[\"\uc778\uc1c4 \u2192 \ub9ac\ud50c\ub85c",
-" \ub300\uae30 \uc2dc\uac04\"]},\"plasma-clean\":{\"ko\":\"\ud50c\ub77c\uc988\ub9c8 \uc138\uc815\",\"en\":\"Plasma Cleaning\",\"type\":\"linked\",",
-"\"def\":\"SMT \ub4a4 \ubab0\ub529 \uc804\uc5d0 Flux \uc794\uc0ac\uc640 \uc720\uae30 \uc624\uc5fc\uc744 \uc5c6\uc560\ub294 \uacf5\uc815\uc774\ub2e4.\"},\"analog-sba\":{\"ko\":\"SBA \ubcfc \ub9ac\ud50c\ub85c\",\"e",
-"n\":\"SBA Ball Reflow\",\"type\":\"analog\",\"def\":\"Flux \uc704 \uc194\ub354 \ubcfc\uc744 \ub179\uc5ec \ubd99\uc774\ub294 \uacf5\uc815\uc774\ub2e4. \uc816\uc74c\u00b7\ud45c\uba74\uc7a5\ub825\u00b7Br",
-"idge \uc6d0\ub9ac\ub97c SMT\uc640 \uacf5\uc720\ud55c\ub2e4.\"},\"analog-flipchip\":{\"ko\":\"Flip Chip \ub9ac\ud50c\ub85c\",\"en\":\"Flip Chip Re",
-"flow\",\"type\":\"analog\",\"def\":\"\uce69 \ubc94\ud504\ub97c \ub179\uc5ec \uae30\ud310\uc5d0 \ubd99\uc774\ub294 \uacf5\uc815\uc774\ub2e4. \uc790\uae30\uc815\ub82c\uacfc Void \uc6d0\ub9ac\uac00 \uac19\ub2e4.\"},\"tombst",
-"one-torque\":{\"ko\":\"Tombstone \ud1a0\ud06c \ubaa8\ub378\",\"en\":\"Tombstone Torque Model\",\"type\":\"concep",
-"t\",\"def\":\"\uba3c\uc800 \ub179\uc740 \ucabd\uc758 \ud45c\uba74\uc7a5\ub825\uc774 \ub9cc\ub4dc\ub294 \ud68c\uc804 \ud798\uacfc, \ubd80\ud488 \ubb34\uac8c\u00b7\ubc18\ub300\ucabd Paste \uc810\ucc29\uc774 \ubc84\ud2f0\ub294 \ud798\uc744 \ube44\uad50\ud558\ub294 \uac04\ub2e8\ud55c \ubaa8\ub378\uc774\ub2e4.\",\"",
-"key\":[\"\ub3cc\ub9ac\ub294 \ud798 > \ubc84\ud2f0\ub294 \ud798 \u2192 \uc120\ub2e4\"]},\"area-ratio-calc\":{\"ko\":\"Area Ratio \uacc4\uc0b0\",\"en\":\"Area ",
-"Ratio Calculation\",\"type\":\"concept\",\"def\":\"\uc9c1\uc0ac\uac01 Aperture\uc758 Area Ratio = (L \u00d7 W) \u00f7 ",
-"(2 \u00d7 (L + W) \u00d7 T).\",\"key\":[\"\uacbd\ud5d8\uce59 \u2265 0.66\"]},\"trend-miniature\":{\"ko\":\"\ubd80\ud488 \uc18c\ud615\ud654\",\"en\":",
-"\"Miniaturization (0201 \u2192 01005 \u2192 008004)\",\"type\":\"trend\",\"def\":\"MLCC\uac00 \uacc4\uc18d \uc791\uc544\uc9c0\ub294 \ud750\ub984",
-"\uc774\ub2e4.\"},\"trend-tight-spacing\":{\"ko\":\"\ubd80\ud488 \uac04\uaca9 \ucd95\uc18c\",\"en\":\"Tight Component Spacing\",\"typ",
-"e\":\"trend\",\"def\":\"SiP\uc5d0\uc11c \ubd80\ud488 \uc0ac\uc774 \uac04\uaca9\uc774 \uacc4\uc18d \uc904\uc5b4\ub4dc\ub294 \ud750\ub984\uc774\ub2e4.\"},\"cause-feeder\":{\"ko\":\"Feeder \uc624",
-"\uc7a5\ucc29\",\"en\":\"Feeder Misload\",\"type\":\"cause\",\"def\":\"Reel\uc744 \ub2e4\ub978 Feeder Slot\uc5d0 \uaf42\uac70\ub098, \ub2e4\ub978 \ubd80\ud488",
-"\uc758 Reel\uc744 \uaf42\uac70\ub098, Splice \ub54c \ub2e4\ub978 Reel\uc744 \uc774\uc740 \uc0c1\ud0dc\ub2e4.\",\"key\":[\"\uacb0\uacfc: \uc624\uc0bd \u00b7 Missing\",\"\ub9c9\ub294 \uacf3: Tool RF",
-"ID \uac80\uc99d\"]},\"cause-recipe\":{\"ko\":\"Recipe\u00b7Program \uc624\uc785\ub825\",\"en\":\"Wrong Recipe / Program\"",
-",\"type\":\"cause\",\"def\":\"\uc124\ube44 \uc870\uac74\uc774\ub098 Program\uc774 \uc9c0\uae08 \uc81c\ud488\uacfc \ub2e4\ub974\uac8c \ub4e4\uc5b4\uac04 \uc0c1\ud0dc\ub2e4. \uc608: \ub2e4\ub978 \uae30\uc885 Profile \ubc88\ud638,",
-" \uc9c0\ub09c Revision Program, \uc2e4\uc81c \ubd80\ud488\uacfc \ub2e4\ub978 Component Library.\",\"key\":[\"\uac19\uc740 \ubd88\ub7c9\uc774 \ud55c\uaebc\ubc88\uc5d0 \u00b7 \ubcc0\uacbd \uc9c1\ud6c4\"",
-",\"Revision \ub300\uc870 \u00b7 \ucd08\ub3c4 Lot \uac80\uc0ac\"]},\"cause-stencil\":{\"ko\":\"Stencil \uc624\uc7a5\ucc29\",\"en\":\"Stencil M",
-"isload\",\"type\":\"cause\",\"def\":\"\ub2e4\ub978 \uae30\uc885 Stencil\uc744 \uac78\uac70\ub098, \ubc29\ud5a5\uc744 \ub3cc\ub824 \uac78\uac70\ub098, \ub450\uaed8\uac00 \ub2e4\ub978 Stencil\uc744 \uac74 ",
-"\uc0c1\ud0dc\ub2e4.\",\"key\":[\"\uc99d\uc0c1: Strip \uc804\uccb4 SPI \uc774\uc0c1\uc774 \ud55c\uaebc\ubc88\uc5d0\",\"Stencil ID \ub300\uc870 \u00b7 \uccab Strip SPI\"]},\"feeder",
-"-verify\":{\"ko\":\"Tool RFID \uac80\uc99d\",\"en\":\"Feeder Verification\",\"type\":\"ops\",\"def\":\"Fee",
-"der(Tool)\uc640 \uac70\uae30\uc5d0 \uc2e4\ub9b0 \ubd80\ud488, Slot \uc704\uce58\uac00 Program\uc758 Feeder Map\uacfc \ub9de\ub294\uc9c0 \ud655\uc778\ud558\ub294 \uc77c\uc774\ub2e4. Tool\uc5d0 \ubd99\uc740 RFID\ub97c",
-" \uc124\ube44\uac00 \uc77d\uc5b4 \uc790\ub3d9\uc73c\ub85c \ub300\uc870\ud55c\ub2e4.\",\"key\":[\"Reel \u00b7 Feeder \u00b7 Slot \u2194 Feeder Map\",\"\uae30\uc885 \ubcc0\uacbd \u00b7 Reel \uad50\uccb4 ",
-"\u00b7 Splice \ub54c\ub9c8\ub2e4\"]},\"first-article\":{\"ko\":\"\ucd08\ub3c4 Lot \uac80\uc0ac\",\"en\":\"First Article Inspection",
-"\",\"type\":\"ops\",\"def\":\"\uae30\uc885 \ubcc0\uacbd \u00b7 Program \ubcc0\uacbd \u00b7 Stencil \uad50\uccb4 \ub4a4 \ucd08\ub3c4 Lot\uc758 \uccab Strip\uc744 \uc138\uc6cc \ub193\uace0 \ubaa8",
-"\ub4e0 \uc790\ub9ac\uc758 \ubd80\ud488 \uc720\ubb34 \u00b7 \uc704\uce58 \u00b7 \uac12\uacfc \uc778\uc1c4 \uc0c1\ud0dc\ub97c \ud655\uc778\ud558\ub294 \uc77c\uc774\ub2e4.\",\"key\":[\"\ubcc0\uacbd \ub4a4 \uccab Strip\",\"\uc720\ubb34 \u00b7 \uc704\uce58 \u00b7 \uac12 + \uccab S",
-"PI\"]},\"profile-check\":{\"ko\":\"Profile \uc815\uae30 \uce21\uc815\",\"en\":\"Periodic Profiling\",\"type\":\"op",
-"s\",\"def\":\"Oven \uc124\uc815\uc774 \uac19\uc544\ub3c4 \uc2e4\uc81c \uc81c\ud488 \uc628\ub3c4\uac00 \uac19\uc740\uc9c0, \uc5f4\uc804\ub300(TC)\ub97c \ubd99\uc778 \uae30\uc900 Strip\uc73c\ub85c \uc815\ud574 \ub454 \uc8fc\uae30\ub9c8\ub2e4 \ub2e4\uc2dc \uc7ac\ub294 \uc77c\uc774\ub2e4",
-".\",\"key\":[\"\uc124\uc815 \uc628\ub3c4 \u2260 \uc81c\ud488 \uc628\ub3c4\",\"\uac19\uc740 \uc704\uce58 \u00b7 \uac19\uc740 \uc870\uac74\uc73c\ub85c \ucd94\uc138\"]},\"rework\":{\"ko\":\"Rework (\uc218\ub9ac)\",\"e",
-"n\":\"Rework\",\"type\":\"ops\",\"def\":\"\ubd88\ub7c9 \ubd80\ud488\uc744 \ub5bc\uace0 \uc0c8 \ubd80\ud488\uc73c\ub85c \ubc14\uafb8\uac70\ub098 \uc194\ub354\ub97c \uace0\uce58\ub294 \uc77c\uc774\ub2e4.\",\"key\":[\"\uc5f4\uc774\ub825 ",
-"\ucd94\uac00 \u2192 MLCC \ud06c\ub799 \uc704\ud5d8\",\"\uc77c\ucc0d \ucc3e\uc744\uc218\ub85d \uc26c\uc6b4 \uc870\uce58\"]},\"pm\":{\"ko\":\"\uc815\uae30 \uc810\uac80 (PM)\",\"en\":\"Preventive Main",
-"tenance\",\"type\":\"ops\",\"def\":\"\uace0\uc7a5 \ub098\uae30 \uc804\uc5d0 \uc815\ud574 \ub454 \uc8fc\uae30\ub85c \uc124\ube44\ub97c \uc810\uac80 \u00b7 \uccad\uc18c \u00b7 \uad50\uccb4\ud558\ub294 \uc77c\uc774\ub2e4.\",\"key\":[\"",
-"\uc8fc\uae30 \uc810\uac80 \u00b7 \uccad\uc18c \u00b7 \uad50\uccb4\",\"\uc810\uac80 \uc804\ud6c4 \ube44\uad50\"]},\"msa\":{\"ko\":\"\uce21\uc815 \uc2dc\uc2a4\ud15c \ubd84\uc11d (MSA)\",\"en\":\"Measurement Sy",
-"stem Analysis\",\"type\":\"ops\",\"def\":\"\uac80\uc0ac\uae30 \u00b7 \uce21\uc815\uae30 \uac12\uc744 \ubbff\uc744 \uc218 \uc788\ub294\uc9c0(\ubc18\ubcf5\uc131 \u00b7 \uc7ac\ud604\uc131 \u00b7 \uce58\uc6b0\uce68) \ud655\uc778\ud558\ub294 \uc77c",
-"\uc774\ub2e4. \ub300\ud45c\uac00 Gage R&R\uc774\ub2e4.\",\"key\":[\"\uc2e4\ud5d8 \uc804 Gage R&R\",\"\ubc14\uafb8\uba74 Golden \u00b7 Challenge Board\ub85c \uc7ac\ud655\uc778\"]",
-"},\"cause-measure\":{\"ko\":\"\uce21\uc815\u00b7\uac80\uc0ac (Measurement)\",\"en\":\"Measurement\",\"type\":\"cause\",",
-"\"def\":\"\uac80\uc0ac\uae30 \u00b7 \uce21\uc815\uae30\uac00 \uc798\ubabb \ud310\uc815\ud574, \uc815\uc0c1\uc744 \ubd88\ub7c9\uc73c\ub85c \ub610\ub294 \ubd88\ub7c9\uc744 \uc815\uc0c1\uc73c\ub85c \ub0b4\ub193\ub294 \uacbd\uc6b0\ub2e4.\",\"key\":[\"\uacf5\uc815 \uc6d0\uc778\ubcf4\ub2e4 \uac80\uc0ac \uc624\ud310\uc744 ",
-"\uba3c\uc800 \uc9c0\uc6b0\uae30\",\"False Call \u00b7 False Accept \u00b7 Escape\"]}},\"edges\":[[\"surface-tension\",\"mec",
-"h\",\"d-tombstone\",\"\uba3c\uc800 \ub179\uc740 \ucabd \ud45c\uba74\uc7a5\ub825\uc774 \ubd80\ud488\uc744 \ub04c\uc5b4 \uc138\uc6c0\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1,2]}],[\"surface-",
-"tension\",\"mech\",\"self-alignment\",\"\uc591\ucabd\uc774 \ud568\uaed8 \ub179\uc73c\uba74 Pad \uc911\uc2ec\uc73c\ub85c \ub04c\uc5b4\ub2f9\uae40\",{\"acc\":\"\ub192\uc74c\",\"refs\":[",
-"32]}],[\"surface-tension\",\"mech\",\"d-bridge\",\"\ub2ff\uc740 \uc774\uc6c3 \uc194\ub354\ub97c \ud558\ub098\ub85c \ud569\uce68\",{\"acc\":\"\ub192\uc74c\"}],[\"we",
-"tting\",\"mech\",\"d-tombstone\",\"\uc591\ucabd \ub2e8\uc790 \uc816\uc74c \uc2dc\uc810 \ucc28\uc774\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1,2]}],[\"wettin",
-"g\",\"mech\",\"d-nonwet\",\"\uc816\uc74c \uc2e4\ud328\",{\"acc\":\"\ub192\uc74c\"}],[\"oxide-removal\",\"cause\",\"wetting\",\"\uc0b0",
-"\ud654\ub9c9\uc774 \uc5c6\uc5b4\uc838\uc57c \uc816\uc74c\uc774 \uc2dc\uc791\",{\"acc\":\"\ub192\uc74c\"}],[\"oxide-removal\",\"mech\",\"d-graping\",\"\uc791\uc740 Paste \ubc14\uae65 ",
-"\uc54c\uac31\uc774 \uc0b0\ud654\ub9c9\uc774 \ub0a8\uc74c\",{\"acc\":\"\ub192\uc74c\",\"refs\":[19]}],[\"oxide-removal\",\"mech\",\"d-solderball\",\"\uc0b0",
-"\ud654\ub41c \ubd84\ub9d0\uc774 \ud569\uccd0\uc9c0\uc9c0 \ubabb\ud558\uace0 \ub5a8\uc5b4\uc9d0\",{\"acc\":\"\uc911\uac04\",\"refs\":[6]}],[\"slump\",\"mech\",\"d-bridge\",\"Hot Sl",
-"ump\ub85c \uc774\uc6c3\uacfc \ub2ff\uc74c\",{\"acc\":\"\ub192\uc74c\",\"refs\":[20]}],[\"slump\",\"mech\",\"d-mcsb\",\"\ubd80\ud488 \ubc11\uc73c\ub85c Paste\uac00 \ubc00",
-"\ub824 \ub4e4\uc5b4\uac10\",{\"acc\":\"\uc911\uac04\",\"refs\":[3]}],[\"thixotropy\",\"affect\",\"slump\",\"\u2193 \ud68c\ubcf5\uc774 \ub290\ub9ac\uba74 \uc8fc\uc800\uc549\uc74c\",",
-"{\"acc\":\"\uc911\uac04\",\"sign\":-1}],[\"tack\",\"affect\",\"d-shift\",\"\u2193 \uc57d\ud558\uba74 \uc774\uc1a1 \uc911 \ubd80\ud488\uc774 \ubc00\ub9bc\",{\"acc\":\"\uc911",
-"\uac04\",\"sign\":-1}],[\"tack\",\"affect\",\"d-missing\",\"\u2193 \uc57d\ud558\uba74 \ubd80\ud488\uc774 \ub5a8\uc5b4\uc838 \ub098\uac10\",{\"acc\":\"\uc911\uac04\",\"sign",
-"\":-1}],[\"thermal-mass\",\"cause\",\"d-tombstone\",\"\ud55c\ucabd Pad\uac00 \ub2a6\uac8c \ub179\uc544 \ubc18\ub300\ucabd\uc774 \ub04c\uc5b4 \uc138\uc6c0\",{\"acc\":\"",
-"\ub192\uc74c\",\"refs\":[1,2]}],[\"delta-t\",\"cause\",\"d-tombstone\",\"\uc704\uce58\ubcc4 \uc628\ub3c4 \ucc28 \u2192 \ub2e8\uc790\ubcc4 \ub179\ub294 \uc2dc\uac01 \ucc28\",{\"a",
-"cc\":\"\uc911\uac04\",\"refs\":[1]}],[\"cte-mismatch\",\"cause\",\"solder-fatigue\",\"\ubc18\ubcf5 \uc628\ub3c4 \ubcc0\ud654\ub85c \uc194\ub354 \uc751\ub825\"",
-",{\"acc\":\"\ub192\uc74c\",\"refs\":[12]}],[\"cte-mismatch\",\"cause\",\"d-mlcc-crack\",\"\uae09\ud55c \uc628\ub3c4 \ubcc0\ud654\ub85c \uc138\ub77c\ubbf9",
-" \uc751\ub825\",{\"acc\":\"\uc911\uac04\",\"refs\":[13]}],[\"ceramic-brittleness\",\"mech\",\"d-mlcc-crack\",\"\uc778\uc7a5 ",
-"\uc751\ub825\uc5d0 \uc57d\ud574 \uae68\uc9d0\",{\"acc\":\"\ub192\uc74c\",\"refs\":[11]}],[\"ceramic-brittleness\",\"mech\",\"flex-crack\",",
-"\"\ud728 \u2192 \ub2e8\uc790 \ub05d \uc778\uc7a5\",{\"acc\":\"\ub192\uc74c\",\"refs\":[11]}],[\"warpage\",\"cause\",\"d-offset\",\"\u2191 Mask\uc640 \ud2c8",
-" \u2192 \ubc88\uc9d0\",{\"acc\":\"\uc911\uac04\",\"sign\":1}],[\"warpage\",\"cause\",\"d-shift\",\"\u2191 \uc2e4\uc7a5 \ub192\uc774 \ud3b8\ucc28\",{\"acc\":\"",
-"\ub0ae\uc74c\",\"sign\":1}],[\"warpage\",\"cause\",\"d-mlcc-crack\",\"\u2191 \ud728\uc774 MLCC\uc5d0 \uc778\uc7a5 \uc751\ub825\",{\"acc\":\"\uc911\uac04\",",
-"\"refs\":[11],\"sign\":1}],[\"solidification\",\"assoc\",\"p-cooling\",\"\ub0c9\uac01 \uc18d\ub3c4\uac00 \uc870\uc9c1\u00b7\uc751\ub825\uc744 \uc815\ud568\",",
-"{\"acc\":\"\ub192\uc74c\",\"refs\":[9]}],[\"imc\",\"assoc\",\"remelt\",\"\ub4a4 \uacf5\uc815 \ub9ac\ud50c\ub85c\ub9c8\ub2e4 IMC \uc131\uc7a5 [\ucd94\ub860]\",{\"acc\"",
-":\"\ub0ae\uc74c\"}],[\"powder-type\",\"affect\",\"transfer-efficiency\",\"\u2191 \uc791\uc740 \ubd84\ub9d0\uc774 \uc881\uc740 Aperture\uc5d0\uc11c \uc798 ",
-"\ube60\uc9d0\",{\"acc\":\"\uc911\uac04\",\"sign\":1}],[\"powder-type\",\"cause\",\"d-graping\",\"\u2191 \uc791\uc744\uc218\ub85d \uc0b0\ud654 \uba74\uc801 \u2191\",{",
-"\"acc\":\"\ub192\uc74c\",\"refs\":[6],\"sign\":1}],[\"powder-type\",\"cause\",\"d-solderball\",\"\u2191 \uc791\uc744\uc218\ub85d \uc194",
-"\ub354\ubcfc \uc704\ud5d8\",{\"acc\":\"\uc911\uac04\",\"refs\":[6],\"sign\":1}],[\"flux\",\"cause\",\"d-void\",\"Flux \uae30\uccb4\uac00 \ube60\uc838\ub098\uac00",
-"\uc9c0 \ubabb\ud568\",{\"acc\":\"\ub192\uc74c\",\"refs\":[8]}],[\"flux\",\"cause\",\"d-residue\",\"\ubb34\uc138\uc815 \uc794\uc0ac\",{\"acc\":\"\ub192\uc74c\",",
-"\"refs\":[18]}],[\"flux\",\"mitig\",\"d-nonwet\",\"\uc0b0\ud654\ub9c9 \uc81c\uac70\u00b7\uc7ac\uc0b0\ud654 \ubc29\uc9c0\",{\"acc\":\"\ub192\uc74c\"}],[\"solder-",
-"paste\",\"assoc\",\"paste-handling\",\"\ubcf4\uad00\u00b7\ud574\ub3d9\u00b7\uc0ac\uc6a9 \uc2dc\uac04\",{\"acc\":\"\ub192\uc74c\",\"refs\":[27]}],[\"mlcc-t",
-"ermination\",\"cause\",\"d-tombstone\",\"\ud55c\ucabd \ub2e8\uc790 \uc0b0\ud654\u00b7\uc624\uc5fc \u2192 \ub2a6\uc740 \uc816\uc74c\",{\"acc\":\"\uc911\uac04\",\"refs\":[1]}]",
-",[\"mlcc-termination\",\"cause\",\"d-nonwet\",\"\ub2e8\uc790 \ub0a9\ub55c\uc131 \uc800\ud558\",{\"acc\":\"\uc911\uac04\"}],[\"soft-termina",
-"tion\",\"mitig\",\"d-mlcc-crack\",\"\uc218\uc9c0\uce35\uc774 \ud728\u00b7\uc5f4\ucda9\uaca9 \uc751\ub825 \ud761\uc218 [\uc5c5\uccb4 \uc8fc\uc7a5]\",{\"acc\":\"\uc911\uac04\",\"refs\":[11,1",
-"2]}],[\"soft-termination\",\"mitig\",\"flex-crack\",\"\ud728 \uc751\ub825 \ud761\uc218\",{\"acc\":\"\uc911\uac04\",\"refs\":[11]}",
-"],[\"mlcc\",\"assoc\",\"ceramic-brittleness\",\"\uc138\ub77c\ubbf9 \ubcf8\uccb4\",{\"acc\":\"\ub192\uc74c\",\"refs\":[11]}],[\"sur",
-"face-finish\",\"affect\",\"wetting\",\"\ud45c\uba74\ucc98\ub9ac\ubcc4 \ud37c\uc9d0 \ucc28\uc774 (ENIG > ENEPIG > OSP)\",{\"acc\":\"\uc911\uac04\",",
-"\"refs\":[22]}],[\"surface-finish\",\"cause\",\"d-nonwet\",\"OSP \uc5f4 \uc774\ub825\u00b7\uad7d\uae30 \uc5f4\ud654\",{\"acc\":\"\uc911\uac04\",",
-"\"refs\":[26]}],[\"nitrogen\",\"mitig\",\"d-solderball\",\"\uc0b0\uc18c \u2193 \u2192 \uc194\ub354\ubcfc \u2193\",{\"acc\":\"\uc911\uac04\",\"ref",
-"s\":[14]}],[\"nitrogen\",\"mitig\",\"d-nonwet\",\"\uc0b0\uc18c \u2193 \u2192 \ud37c\uc9d0 \u2191\",{\"acc\":\"\uc911\uac04\",\"refs\":[14]}]",
-",[\"nitrogen\",\"affect\",\"self-alignment\",\"\u2191 \uc704\uce58 \ud68c\ubcf5 \uc9c8\uc18c 100% vs \uacf5\uae30 50% (\uc5c5\uccb4 \uc2dc\ud5d8)\",{\"acc",
-"\":\"\uc911\uac04\",\"refs\":[14],\"sign\":1}],[\"nitrogen\",\"cause\",\"d-tombstone\",\"\uc816\uc74c\uc774 \ube68\ub77c\uc838 \ub2e8\uc790 \ucc28\uc774\ub97c ",
-"\ud0a4\uc6b8 \uc218 \uc788\uc74c\",{\"acc\":\"\ub0ae\uc74c\",\"refs\":[2]}],[\"nitrogen\",\"trade\",\"d-tombstone\",\"\uc194\ub354\ubcfc\u00b7\uc816\uc74c \u2191 \u2194 ",
-"Tombstone \u2191 \uac00\ub2a5\",{\"acc\":\"\ub0ae\uc74c\",\"refs\":[2,14]}],[\"solder-resist\",\"affect\",\"gasketing",
-"\",\"SR \ub192\uc774\u00b7\ud3c9\ud0c4\ub3c4\uac00 \ubc00\ucc29\uc744 \uc815\ud568\",{\"acc\":\"\uc911\uac04\",\"refs\":[16]}],[\"static\",\"cause\",\"d-handling\",\"",
-"\ub450 \uc7a5 \ubd99\uc74c \u2192 \uc774\uc911 \uc774\uc1a1\u00b7\uae01\ud798\",{\"acc\":\"\uc911\uac04\"}],[\"pad-design\",\"cause\",\"d-tombstone\",\"\u2191 \ud070 Pad = ",
-"\uae34 \uc9c0\ub81b\ub300\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1],\"sign\":1}],[\"pad-design\",\"affect\",\"self-alignment\"",
-",\"\u2193 Pad \uae38\uc774\u00b7\uac04\uaca9 \uc791\uc744\uc218\ub85d \uc815\ub82c \u2191\",{\"acc\":\"\uc911\uac04\",\"refs\":[32],\"sign\":-1}],[\"pad-design\",\"caus",
-"e\",\"thermal-mass\",\"Pad \uc5f0\uacb0 Cu \ucc28\uc774\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1]}],[\"aperture-design\",\"ca",
-"use\",\"d-mcsb\",\"\ubd80\ud488 \uc548\ucabd \uc544\ub798 Paste \uacfc\ub2e4\",{\"acc\":\"\ub192\uc74c\",\"refs\":[4]}],[\"aperture-design\",\"a",
-"ffect\",\"transfer-efficiency\",\"Area Ratio\ub85c \uc804\uc0ac\uc728 \uacb0\uc815\",{\"acc\":\"\ub192\uc74c\",\"refs\":[5]}],[\"ape",
-"rture-shape\",\"mitig\",\"d-mcsb\",\"\ud648\ud50c\ub808\uc774\ud2b8\u00b7U\uc790\ub85c \uc548\ucabd Paste \ub35c\uae30\",{\"acc\":\"\uc911\uac04\",\"refs\":[3,4]}]",
-",[\"p-area-ratio\",\"affect\",\"transfer-efficiency\",\"\u2191 \ud074\uc218\ub85d \uc798 \ube60\uc9d0 (\uacbd\ud5d8\uce59 \u2265 0.66)\",{\"acc\"",
-":\"\ub192\uc74c\",\"refs\":[5],\"sign\":1}],[\"p-area-ratio\",\"cause\",\"d-insufficient\",\"\u2193 \uc791\uc73c\uba74 \ub35c \ube60\uc9d0",
-"\",{\"acc\":\"\ub192\uc74c\",\"refs\":[5],\"sign\":-1}],[\"p-stencil-thk\",\"affect\",\"paste-volume-cal",
-"c\",\"\u2191 4 \u2192 5 mil\uc5d0 \ubd80\ud53c +25%\",{\"acc\":\"\ub192\uc74c\",\"refs\":[4],\"sign\":1}],[\"p-stencil-thk\",\"ca",
-"use\",\"d-mcsb\",\"\u2191 \ub450\uaebc\uc6b0\uba74 \uacfc\ub2e4\",{\"acc\":\"\uc911\uac04\",\"refs\":[4],\"sign\":1}],[\"p-stencil-thk\",\"ca",
-"use\",\"d-bridge\",\"\u2191 \ub450\uaebc\uc6b0\uba74 \uacfc\ub2e4\",{\"acc\":\"\uc911\uac04\",\"sign\":1}],[\"component-spacing\",\"cause\",",
-"\"d-bridge\",\"\u2193 \uc881\uc73c\uba74 \uc870\uae08\ub9cc \ubc88\uc838\ub3c4 \ub2ff\uc74c\",{\"acc\":\"\ub192\uc74c\",\"sign\":-1}],[\"fiducial\",\"cause\",\"d-off",
-"set\",\"\uc778\uc2dd \uc624\ub958 \u2192 \uc804\uccb4 Offset\",{\"acc\":\"\uc911\uac04\"}],[\"part-orientation\",\"cause\",\"d-tombstone\"",
-",\"\uc9c4\ud589 \ubc29\ud5a5 \ud3c9\ud589 \u2192 \ub2e8\uc790 \uac00\uc5f4 \uc2dc\ucc28 [\ucd94\ub860]\",{\"acc\":\"\ub0ae\uc74c\"}],[\"p-gate-gap\",\"cause\",\"d-handling\",\"\ud2c8 ",
-"\uacfc\ub2e4 \u2192 \uc774\uc911 \uc774\uc1a1, \ubd80\uc871 \u2192 \uac78\ub9bc\",{\"acc\":\"\uc911\uac04\"}],[\"loader\",\"cause\",\"d-handling\",\"\ubb36\uc74c \uc548 \ubbf8\ub044\ub7ec\uc9d0 \u2192 \uc591",
-"\uba74 \uae01\ud798\",{\"acc\":\"\uc911\uac04\"}],[\"laser-2d-marking\",\"cause\",\"d-nonwet\",\"Fume\uc774 Pad\uc5d0 \ub0b4\ub824\uc549\uc74c [\ucd94\ub860]",
-"\",{\"acc\":\"\ub0ae\uc74c\"}],[\"code-grade\",\"assoc\",\"traceability\",\"\uc77d\ud600\uc57c \ucd94\uc801\ub428\",{\"acc\":\"\ub192\uc74c\",\"refs",
-"\":[25]}],[\"stencil-printing\",\"cause\",\"d-insufficient\",\"\ucc44\uc6c0\u00b7\ub5bc\uc5b4 \ub0c4 \uc2e4\ud328\",{\"acc\":\"\ub192\uc74c\",\"",
-"refs\":[7]}],[\"stencil-printing\",\"cause\",\"d-offset\",\"\uc815\ub82c\u00b7\ubc00\ucc29 \uc2e4\ud328\",{\"acc\":\"\ub192\uc74c\"}],[\"ga",
-"sketing\",\"mitig\",\"d-offset\",\"\ubc00\ucc29\uc774 \uc88b\uc73c\uba74 \ubc88\uc9d0 \u2193\",{\"acc\":\"\ub192\uc74c\",\"refs\":[16]}],[\"gasketing",
-"\",\"mitig\",\"d-bridge\",\"\ubc00\ucc29\uc774 \uc88b\uc73c\uba74 \ubc88\uc9d0 \u2193\",{\"acc\":\"\uc911\uac04\",\"refs\":[16]}],[\"p-support\",\"affe",
-"ct\",\"gasketing\",\"\ud3c9\ud0c4\ud55c Support\uac00 \ubc00\ucc29\uc744 \ub9cc\ub4e6\",{\"acc\":\"\ub192\uc74c\",\"refs\":[16]}],[\"p-support\",\"ca",
-"use\",\"d-handling\",\"Block \uc774\ubb3c \u2192 Ball Land \ucc0d\ud798\",{\"acc\":\"\uc911\uac04\"}],[\"p-sq-pressure\",\"caus",
-"e\",\"d-insufficient\",\"\u2193 \ub0ae\uc73c\uba74 Stencil \uc704 \uc794\ub958, \u2191 \ub192\uc73c\uba74 \ud070 Aperture \ud37c\ub0c4\",{\"acc\":\"\uc911\uac04\"}],[\"p-",
-"print-speed\",\"affect\",\"p-viscosity\",\"\u2191 \ube60\ub974\uba74 \uc804\ub2e8 \u2191 \u2192 \uc810\ub3c4 \u2193\",{\"acc\":\"\ub192\uc74c\",\"refs\":[15],",
-"\"sign\":-1}],[\"p-print-speed\",\"cause\",\"d-insufficient\",\"Paste\ubcc4\ub85c \ucd5c\uc801\uc774 \ub2e4\ub984\",{\"acc\":\"\uc911",
-"\uac04\",\"refs\":[15]}],[\"p-sq-angle\",\"affect\",\"transfer-efficiency\",\"\u2193 45~50\u00b0\uac00 \uc881\uc740 Aper",
-"ture\uc5d0\uc11c \uace0\ub984\",{\"acc\":\"\uc911\uac04\",\"refs\":[16],\"sign\":-1}],[\"p-sep-speed\",\"affect\",\"transfer",
-"-efficiency\",\"\uc881\uc740 Aperture\uc5d0\uc11c \uc601\ud5a5 \ud07c\",{\"acc\":\"\uc911\uac04\",\"refs\":[16]}],[\"p-viscosity\",\"affe",
-"ct\",\"slump\",\"\u2193 \ub0ae\uc73c\uba74 Slump \u2191\",{\"acc\":\"\uc911\uac04\",\"refs\":[20],\"sign\":-1}],[\"p-viscosity\",\"",
-"cause\",\"d-insufficient\",\"\u2191 \ub192\uc73c\uba74 \ub35c \ucc44\uc6cc\uc9d0\",{\"acc\":\"\uc911\uac04\",\"sign\":1}],[\"transfer-efficien",
-"cy\",\"cause\",\"d-insufficient\",\"\u2193 \ub0ae\uc73c\uba74 \ubd80\uc871\",{\"acc\":\"\ub192\uc74c\",\"refs\":[5],\"sign\":-1}],[\"und",
-"er-stencil-wipe\",\"mitig\",\"d-offset\",\"\uc544\ub7ab\uba74 Paste \uc81c\uac70 \u2192 \ubc88\uc9d0 \u2193\",{\"acc\":\"\ub192\uc74c\",\"refs\":[28",
-"]}],[\"under-stencil-wipe\",\"mitig\",\"d-insufficient\",\"Aperture \ub9c9\ud798 \u2193\",{\"acc\":\"\ub192\uc74c\",\"",
-"refs\":[28]}],[\"under-stencil-wipe\",\"mitig\",\"d-solderball\",\"\uc544\ub7ab\uba74 Paste \ubb3b\uc74c \u2193\",{\"acc",
-"\":\"\uc911\uac04\",\"refs\":[28]}],[\"p-wipe-interval\",\"trade\",\"under-stencil-wipe\",\"\ub108\ubb34 \ub4dc\ubb3c\uba74 \ubc88\uc9d0,",
-" \ub108\ubb34 \uc7a6\uc73c\uba74 \uc724\ud65c Flux \uc81c\uac70\",{\"acc\":\"\uc911\uac04\",\"refs\":[28]}],[\"paste-handling\",\"cause\",\"d-solde",
-"rball\",\"\ud574\ub3d9 \ubd80\uc871 \u2192 \uc218\ubd84 \u2192 \ud290\",{\"acc\":\"\uc911\uac04\",\"refs\":[27]}],[\"paste-handling\",\"affect\",\"ta",
-"ck\",\"\uc624\ub798 \uc4f0\uba74 \uc6a9\uc81c \uc99d\ubc1c \u2192 Tack \u2193\",{\"acc\":\"\uc911\uac04\"}],[\"spi\",\"detect\",\"d-insufficient\",\"\ubd80\ud53c\u00b7\ub192\uc774",
-"\",{\"acc\":\"\ub192\uc74c\",\"refs\":[7]}],[\"spi\",\"detect\",\"d-offset\",\"\uc704\uce58 \ud3b8\ucc28\",{\"acc\":\"\ub192\uc74c\",\"refs\"",
-":[7]}],[\"spi\",\"detect\",\"d-bridge\",\"\uc778\uc1c4 \ub2e8\uacc4 Bridge (Slump \uc774\ud6c4\ub294 \ubabb \ubd04)\",{\"acc\":\"\uc911\uac04\"}],[",
-"\"p-spi-ref\",\"affect\",\"spi\",\"\uae30\uc900\uba74 \uc815\uc758\uac00 \ub192\uc774 \uac12\uc744 \ubc14\uafc8\",{\"acc\":\"\ub192\uc74c\",\"refs\":[7]}],[\"spi-fee",
-"dback\",\"mitig\",\"d-offset\",\"\uccb4\uacc4\uc801 Offset \ubcf4\uc815\",{\"acc\":\"\uc911\uac04\"}],[\"tape-feeder\",\"cause\",\"",
-"d-missing\",\"\ud3ec\ucf13 \uc548 \uc790\uc138 \ubd88\ub7c9 \u2192 Pick \uc2e4\ud328\",{\"acc\":\"\uc911\uac04\",\"refs\":[17]}],[\"p-cover-peel\",\"cau",
-"se\",\"d-missing\",\"\ud280\ub294 \ubc15\ub9ac \u2192 \ubd80\ud488 \ud280\uc5b4 \ub098\uac10\",{\"acc\":\"\uc911\uac04\"}],[\"nozzle\",\"cause\",\"d-missing\",\"",
-"\ub9c9\ud798\u00b7\ub9c8\ubaa8 \u2192 \uc9c4\uacf5 \u2193 \u2192 \ub5a8\uc5b4\ub728\ub9bc\",{\"acc\":\"\ub192\uc74c\"}],[\"nozzle\",\"cause\",\"d-mlcc-crack\",\"\ubed1\ubed1\ud55c Nozzle ",
-"\u2192 \ud070 \ud798\",{\"acc\":\"\ub192\uc74c\",\"refs\":[30,31]}],[\"nozzle\",\"cause\",\"d-shift\",\"\uce58\uc6b0\uce5c \ud761\ucc29 \u2192 \ub193\uc744 \ub54c \uc5b4",
-"\uae0b\ub0a8\",{\"acc\":\"\uc911\uac04\",\"refs\":[17]}],[\"p-vacuum\",\"cause\",\"d-missing\",\"\u2193 \uc57d\ud558\uba74 \ub5a8\uc5b4\ub728\ub9bc\",{\"acc",
-"\":\"\ub192\uc74c\",\"sign\":-1}],[\"component-vision\",\"cause\",\"d-shift\",\"\uc624\uc778\uc2dd \u2192 Skew\",{\"acc\":\"\uc911\uac04",
-"\",\"refs\":[17]}],[\"p-place-force\",\"cause\",\"d-mlcc-crack\",\"\u2191 \uacfc\ud558\uba74 \uce69 \ud06c\ub799 (1~3 N \uad8c\uace0)\",",
-"{\"acc\":\"\ub192\uc74c\",\"refs\":[31],\"sign\":1}],[\"p-place-force\",\"cause\",\"d-mcsb\",\"\u2191 \uae4a\uac8c \ub204\ub974\uba74 P",
-"aste\uac00 \ubd80\ud488 \ubc11\uc73c\ub85c\",{\"acc\":\"\uc911\uac04\",\"refs\":[3],\"sign\":1}],[\"p-place-force\",\"cause\",\"d-shif",
-"t\",\"\u2193 \uc595\uc73c\uba74 Tack \ubd80\uc871\",{\"acc\":\"\uc911\uac04\",\"sign\":-1}],[\"placement\",\"cause\",\"d-tombstone\",\"\uce58",
-"\uc6b0\uce5c\u00b7\uae30\uc6b4 \uc2e4\uc7a5 \u2192 \uc591\ucabd \uc811\ucd09 \ucc28\uc774\",{\"acc\":\"\uc911\uac04\",\"refs\":[2]}],[\"p-place-offset\",\"mitig\",\"d-shift",
-"\",\"\ubcf4\uc815\",{\"acc\":\"\uc911\uac04\"}],[\"reflow-profile\",\"affect\",\"d-tombstone\",\"\uc561\uc0c1\uc120 \uadfc\ucc98 \uc2b9\uc628\uc774 \ub3d9\uc2dc \uc6a9\uc735\uc744",
-" \uc815\ud568\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1,10]}],[\"p-ramp\",\"cause\",\"d-tombstone\",\"\u2191 \uc561\uc0c1\uc120 \uadfc\ucc98\uc5d0\uc11c \ube60\ub974\uba74",
-" \u2191\",{\"acc\":\"\ub192\uc74c\",\"refs\":[10,1],\"sign\":1}],[\"p-ramp\",\"cause\",\"d-solderball\",\"\u2193 \ub108\ubb34 ",
-"\ub290\ub9ac\uba74 \uc0b0\ud654 \u2192 \uc194\ub354\ubcfc\",{\"acc\":\"\uc911\uac04\",\"refs\":[10],\"sign\":-1}],[\"p-ramp\",\"cause\",\"d-mlcc-crac",
-"k\",\"\u2191 \uae09\uac00\uc5f4 \u2192 \uc5f4\ucda9\uaca9\",{\"acc\":\"\uc911\uac04\",\"refs\":[13],\"sign\":1}],[\"p-ramp\",\"cause\",\"slump\",\"\u2193",
-" \ub290\ub9ac\uace0 \uae38\uba74 Hot Slump \uc2dc\uac04 \u2191\",{\"acc\":\"\uc911\uac04\",\"refs\":[20],\"sign\":-1}],[\"p-soak\",\"mitig\",\"d",
-"-void\",\"\u2191 \uae38\uba74 \ud718\ubc1c\ubd84 \ubbf8\ub9ac \ube60\uc9d0\",{\"acc\":\"\uc911\uac04\",\"refs\":[8],\"sign\":1}],[\"p-soak\",\"cause\",\"d-g",
-"raping\",\"\u2191 \uacfc\ud558\uba74 \uc0b0\ud654 \uc9c4\ud589\",{\"acc\":\"\ub192\uc74c\",\"refs\":[19],\"sign\":1}],[\"p-soak\",\"mitig\",\"d-to",
-"mbstone\",\"\uc628\ub3c4 \uace0\ub974\uae30\",{\"acc\":\"\uc911\uac04\",\"refs\":[1,2]}],[\"p-soak\",\"cause\",\"d-nonwet\",\"\u2191 \uacfc\ud558\uba74",
-" \ud65c\uc131 \uc18c\uc9c4\",{\"acc\":\"\uc911\uac04\",\"refs\":[10],\"sign\":1}],[\"p-tal\",\"cause\",\"d-void\",\"\u2191 \uc791\uc740 \uc811\ud569\uc740 \uc9e7",
-"\uc740 TAL\uc774 \uc720\ub9ac\",{\"acc\":\"\uc911\uac04\",\"refs\":[8],\"sign\":1}],[\"p-tal\",\"cause\",\"d-nonwet\",\"\u2193 \uc9e7\uc73c\uba74 ",
-"\ub35c \uc816\uc74c\",{\"acc\":\"\uc911\uac04\",\"refs\":[9],\"sign\":-1}],[\"p-peak\",\"cause\",\"d-nonwet\",\"\u2193 230 \u00b0C ",
-"\ubbf8\ub9cc\uc774\uba74 \uc704\ud5d8\",{\"acc\":\"\ub192\uc74c\",\"refs\":[9],\"sign\":-1}],[\"p-peak\",\"cause\",\"d-void\",\"\u2193 \ubd80\uc871\ud558\uba74 V",
-"oid\",{\"acc\":\"\uc911\uac04\",\"refs\":[10],\"sign\":-1}],[\"p-cooling\",\"cause\",\"d-mlcc-crack\",\"\u2191 ",
-"\uae09\ub7ad \uc5f4\ucda9\uaca9\",{\"acc\":\"\uc911\uac04\",\"refs\":[13],\"sign\":1}],[\"p-cooling\",\"trade\",\"solidification\"",
-",\"\ube60\ub984: \uc870\uc9c1 \u2191 / \ud728\u00b7\uc751\ub825 \u2191\",{\"acc\":\"\uc911\uac04\",\"refs\":[9]}],[\"p-o2\",\"cause\",\"d-solderball\",\"\u2191 ",
-"10,000 ppm \ub118\uc73c\uba74 \uae09\uc99d\",{\"acc\":\"\uc911\uac04\",\"refs\":[14],\"sign\":1}],[\"p-o2\",\"cause\",\"d-nonwet\"",
-",\"\u2191 1000 ppm \ub118\uc73c\uba74 \ud37c\uc9d0 \u2193\",{\"acc\":\"\uc911\uac04\",\"refs\":[14],\"sign\":1}],[\"heat-transfer\",\"caus",
-"e\",\"delta-t\",\"\uc5f4\uc6a9\ub7c9 \ucc28 \u2192 \uc628\ub3c4 \ud3b8\ucc28\",{\"acc\":\"\ub192\uc74c\"}],[\"heat-transfer\",\"cause\",\"d-shift\",\"\uc13c",
-" \ubc14\ub78c\uc5d0 \uc791\uc740 \ubd80\ud488 \ubc00\ub9bc [\ucd94\ub860]\",{\"acc\":\"\ub0ae\uc74c\"}],[\"preheat\",\"assoc\",\"p-ramp\",\"\uc2b9\uc628 \uc18d\ub3c4\",{\"acc\":\"\ub192\uc74c",
-"\"}],[\"soak\",\"mitig\",\"delta-t\",\"\ud3b8\ucc28 \uc904\uc774\uae30\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1]}],[\"peak-wetting\",",
-"\"mech\",\"d-tombstone\",\"\ub179\ub294 \uc21c\uac04\uc758 \ud798 \ubd88\uade0\ud615\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1]}],[\"peak-wetting\",\"me",
-"ch\",\"d-void\",\"\uae30\uccb4\uac00 \ube60\uc838\ub098\uac00\uc9c0 \ubabb\ud568\",{\"acc\":\"\ub192\uc74c\",\"refs\":[8]}],[\"cooling\",\"cause\",\"d-mlcc-",
-"crack\",\"\uc218\ucd95 \ucc28\uc774 \uc751\ub825\",{\"acc\":\"\uc911\uac04\",\"refs\":[13]}],[\"reflow-oven\",\"cause\",\"d-residue\",\"",
-"Flux \uc751\ucd95\ubb3c \ub099\ud558\",{\"acc\":\"\uc911\uac04\"}],[\"aoi\",\"detect\",\"d-tombstone\",\"\ud55c\ucabd \ub192\uc774 \ucc28\",{\"acc\":\"\ub192\uc74c\",\"",
-"refs\":[29]}],[\"aoi\",\"detect\",\"d-shift\",\"x\u00b7y\u00b7\u03b8\",{\"acc\":\"\ub192\uc74c\"}],[\"aoi\",\"detect\",\"d-",
-"missing\",\"\ubd80\ud488 \uc720\ubb34\",{\"acc\":\"\ub192\uc74c\"}],[\"aoi\",\"detect\",\"d-bridge\",\"Fillet \uc0ac\uc774 \uc5f0\uacb0\",{\"acc\":",
-"\"\uc911\uac04\"}],[\"aoi\",\"detect\",\"d-mcsb\",\"\ubd80\ud488 \uc606\uc73c\ub85c \ubcf4\uc774\ub294 \uac83\ub9cc\",{\"acc\":\"\ub0ae\uc74c\"}],[\"unloader\",\"cause",
-"\",\"d-handling\",\"Slot \ub192\uc774 \uc5b4\uae0b\ub0a8 \u2192 \ucc0d\ud798\",{\"acc\":\"\uc911\uac04\"}],[\"unloader\",\"cause\",\"d-mlcc-crac",
-"k\",\"\ucda9\uaca9 \u2192 \uce69 \uae68\uc9d0 [\ucd94\ub860]\",{\"acc\":\"\ub0ae\uc74c\"}],[\"xray\",\"detect\",\"d-void\",\"Void\uc728\",{\"acc\":\"\ub192\uc74c\"}",
-"],[\"xray\",\"detect\",\"d-mcsb\",\"\ubd80\ud488 \ubc11 \uc228\uc740 \uc194\ub354\ubcfc\",{\"acc\":\"\ub192\uc74c\"}],[\"xray\",\"detect\",\"d-brid",
-"ge\",\"\ubd80\ud488 \ubc11 Bridge\",{\"acc\":\"\ub192\uc74c\"}],[\"cross-section\",\"detect\",\"d-mlcc-crack\",\"\ud06c\ub799 \uc704\uce58\u00b7",
-"\uac01\ub3c4\ub85c \uc6d0\uc778 \uad6c\ubd84\",{\"acc\":\"\ub192\uc74c\"}],[\"cross-section\",\"detect\",\"d-nonwet\",\"\uacc4\uba74 IMC \uc720\ubb34\",{\"acc\"",
-":\"\ub192\uc74c\"}],[\"sem-eds\",\"detect\",\"d-nonwet\",\"Non-wet \uba74 \uc624\uc5fc \uc131\ubd84\",{\"acc\":\"\uc911\uac04\"}],[\"optical",
-"-microscope\",\"detect\",\"d-graping\",\"\uc54c\uac31\uc774 \ubaa8\uc591\",{\"acc\":\"\ub192\uc74c\",\"refs\":[19]}],[\"optical-m",
-"icroscope\",\"detect\",\"d-solderball\",\"\ud769\uc5b4\uc9c4 \uc54c\uac31\uc774\",{\"acc\":\"\ub192\uc74c\"}],[\"optical-microscope\"",
-",\"detect\",\"d-residue\",\"\uc794\uc0ac\u00b7\uc624\uc5fc\",{\"acc\":\"\uc911\uac04\"}],[\"profiler\",\"detect\",\"delta-t\",\"\uc704\uce58\ubcc4 ",
-"\uc628\ub3c4 \ucc28\",{\"acc\":\"\ub192\uc74c\"}],[\"shadow-moire\",\"detect\",\"warpage\",\"\uc628\ub3c4\ubcc4 \ud728\",{\"acc\":\"\ub192\uc74c\",\"refs",
-"\":[24]}],[\"high-speed-camera\",\"detect\",\"d-tombstone\",\"\uba3c\uc800 \uc816\ub294 \ub2e8\uc790 \ud655\uc778\",{\"acc\":\"\uc911\uac04\"}]",
-",[\"sir-test\",\"detect\",\"sir-ecm\",\"\uc808\uc5f0 \uc800\ud56d\",{\"acc\":\"\ub192\uc74c\",\"refs\":[18]}],[\"slump-test\",",
-"\"detect\",\"slump\",\"Cold\u00b7Hot Slump\",{\"acc\":\"\ub192\uc74c\",\"refs\":[21]}],[\"wetting-balance\",\"",
-"detect\",\"d-nonwet\",\"\uc816\uc74c \uc2dc\uc791 \uc2dc\uac04\",{\"acc\":\"\uc911\uac04\"}],[\"d-residue\",\"impact\",\"sir-ecm\",\"\uc794\uc0ac ",
-"\uc774\uc628 \u2192 \uc808\uc5f0 \uc800\ud56d \u2193\",{\"acc\":\"\uc911\uac04\",\"refs\":[18]}],[\"d-mlcc-crack\",\"impact\",\"flex-crack\",\"\uac1c",
-"\ubc29 \u2192 \uc2b5\uae30 \u2192 \ub2e8\ub77d \uc9c4\ud589 \uac00\ub2a5\",{\"acc\":\"\uc911\uac04\",\"refs\":[11]}],[\"d-mcsb\",\"impact\",\"remelt\",\"\uac07\ud78c \uc194\ub354\ubcfc",
-"\uc774 \ub4a4 \ub9ac\ud50c\ub85c\uc5d0\uc11c \ub2e4\uc2dc \ub179\uc74c [\ucd94\ub860]\",{\"acc\":\"\ub0ae\uc74c\"}],[\"d-handling\",\"impact\",\"sba-link\",\"Ball Land",
-" \ucc0d\ud798 \u2192 SBA \ubcfc \uc811\ud569 \ubd88\ub7c9\",{\"acc\":\"\uc911\uac04\"}],[\"d-insufficient\",\"cause\",\"d-tombstone\",\"\ud55c\ucabd\ub9cc \ubd80\uc871",
-" \u2192 \uc816\uc74c \ud798 \ucc28\uc774\",{\"acc\":\"\ub192\uc74c\",\"refs\":[2]}],[\"d-offset\",\"cause\",\"d-bridge\",\"\ubc88\uc9c4 Paste\uac00 \uc774",
-"\uc6c3\uacfc \ub2ff\uc74c\",{\"acc\":\"\ub192\uc74c\"}],[\"d-offset\",\"cause\",\"d-solderball\",\"\ub5a8\uc5b4\uc9c4 Paste\uac00 \uc54c\uac31\uc774\ub85c\",{\"acc\"",
-":\"\uc911\uac04\"}],[\"d-offset\",\"cause\",\"d-tombstone\",\"\uc591\ucabd \uc811\ucd09 \ucc28\uc774\",{\"acc\":\"\uc911\uac04\"}],[\"remelt\",\"as",
-"soc\",\"molding\",\"\ubab0\ub4dc \ud2c8\uc774 \ubc00\ub824 \ub098\uac08 \uae38 [\ucd94\ub860]\",{\"acc\":\"\ub0ae\uc74c\"}],[\"moisture-bake\",\"mitig\",\"d-vo",
-"id\",\"\uc2b5\uae30 \uae30\uccb4 \u2193\",{\"acc\":\"\ub0ae\uc74c\",\"refs\":[26]}],[\"moisture-bake\",\"trade\",\"surface-finish",
-"\",\"\uad7d\uae30 \u2194 OSP \uc5f4\ud654\",{\"acc\":\"\uc911\uac04\",\"refs\":[26]}],[\"q-time\",\"affect\",\"tack\",\"\ub300\uae30 \uae38\uba74 Tack ",
-"\u2193\",{\"acc\":\"\uc911\uac04\"}],[\"plasma-clean\",\"mitig\",\"d-residue\",\"\ubab0\ub529 \uc804 \uc794\uc0ac \uc81c\uac70\",{\"acc\":\"\uc911\uac04\"}],",
-"[\"analog-sba\",\"analog\",\"surface-tension\",\"\uac19\uc740 \ud45c\uba74\uc7a5\ub825 \uc6d0\ub9ac\",{\"acc\":\"\ub192\uc74c\"}],[\"analog-fli",
-"pchip\",\"analog\",\"self-alignment\",\"\uac19\uc740 \uc790\uae30\uc815\ub82c \uc6d0\ub9ac\",{\"acc\":\"\ub192\uc74c\",\"refs\":[32]}],[\"tombst",
-"one-torque\",\"mech\",\"d-tombstone\",\"\ub3cc\ub9ac\ub294 \ud798 vs \ubc84\ud2f0\ub294 \ud798\",{\"acc\":\"\uc911\uac04\",\"refs\":[1]}],[\"are",
-"a-ratio-calc\",\"assoc\",\"p-area-ratio\",\"\uacc4\uc0b0\uc2dd\",{\"acc\":\"\ub192\uc74c\",\"refs\":[5]}],[\"trend-mini",
-"ature\",\"cause\",\"d-tombstone\",\"\uc791\uace0 \uac00\ubcbc\uc6b8\uc218\ub85d \u2191\",{\"acc\":\"\ub192\uc74c\",\"refs\":[1]}],[\"trend-minia",
-"ture\",\"cause\",\"d-graping\",\"\uc791\uc740 Paste\uc77c\uc218\ub85d \u2191\",{\"acc\":\"\ub192\uc74c\",\"refs\":[19]}],[\"trend-tigh",
-"t-spacing\",\"cause\",\"d-bridge\",\"\uac04\uaca9 \u2193\",{\"acc\":\"\ub192\uc74c\"}],[\"cause-feeder\",\"cause\",\"d-wr",
-"ong-part\",\"\ub2e4\ub978 Slot \u00b7 \ub2e4\ub978 Reel \u2192 \ub2e4\ub978 \uac12 MLCC\",{\"acc\":\"\ub192\uc74c\"}],[\"cause-feeder\",\"cause\",",
-"\"d-missing\",\"\ube48 Reel \u00b7 Counter \ubd88\uc77c\uce58 \u2192 Pick \uc2e4\ud328\",{\"acc\":\"\uc911\uac04\"}],[\"cause-recipe\",\"caus",
-"e\",\"d-wrong-part\",\"Feeder Map \u00b7 Program Revision \ubd88\uc77c\uce58\",{\"acc\":\"\ub192\uc74c\"}],[\"cause-reci",
-"pe\",\"cause\",\"d-missing\",\"Program Skip \u00b7 No Mount\",{\"acc\":\"\uc911\uac04\"}],[\"cause-recipe\",",
-"\"cause\",\"d-shift\",\"Component Library \ud06c\uae30 \ubd88\uc77c\uce58 \u2192 \uc778\uc2dd \uc624\ub958\",{\"acc\":\"\uc911\uac04\"}],[\"cause-stenc",
-"il\",\"cause\",\"d-offset\",\"\ub2e4\ub978 \uae30\uc885 \u00b7 \ubc29\ud5a5 \u2192 Strip \uc804\uccb4 \uc704\uce58 \uc5b4\uae0b\ub0a8\",{\"acc\":\"\ub192\uc74c\"}],[\"cause-sten",
-"cil\",\"cause\",\"d-insufficient\",\"\uc587\uc740 Stencil \u2192 \ubd80\ud53c \uc804\uccb4 \ubd80\uc871\",{\"acc\":\"\uc911\uac04\"}],[\"cause-sten",
-"cil\",\"cause\",\"d-bridge\",\"\ub450\uaebc\uc6b4 Stencil \u2192 \ubd80\ud53c \uacfc\ub2e4\",{\"acc\":\"\uc911\uac04\"}],[\"feeder-verify\",\"mi",
-"tig\",\"d-wrong-part\",\"\uc7a5\ucc29 \ub54c Reel \u00b7 Slot \ub300\uc870\",{\"acc\":\"\ub192\uc74c\"}],[\"first-article\",\"mitig\"",
-",\"d-wrong-part\",\"\ubcc0\uacbd \ub4a4 \uccab Strip\uc5d0\uc11c \uac12 \ud655\uc778\",{\"acc\":\"\ub192\uc74c\"}],[\"first-article\",\"mitig\",\"d-",
-"offset\",\"\uccab Strip SPI\ub85c Stencil \uc624\uc7a5\ucc29 \ud655\uc778\",{\"acc\":\"\uc911\uac04\"}],[\"aoi\",\"detect\",\"d-wrong-par",
-"t\",\"\ud06c\uae30 \u00b7 \ub192\uc774\uac00 \ub2e4\ub97c \ub54c\ub9cc\",{\"acc\":\"\ub0ae\uc74c\"}],[\"profile-check\",\"mitig\",\"d-tombstone\",\"Oven \uc5f4",
-"\ud654\ub97c \ucd94\uc138\ub85c \uc77c\ucc0d \ubc1c\uacac\",{\"acc\":\"\uc911\uac04\"}],[\"profile-check\",\"mitig\",\"d-nonwet\",\"Peak \u00b7 TAL \ubd80\uc871\uc744 ",
-"\uc77c\ucc0d \ubc1c\uacac\",{\"acc\":\"\uc911\uac04\"}],[\"rework\",\"cause\",\"d-mlcc-crack\",\"\uad6d\ubd80 \uac00\uc5f4 \u00b7 \ubc18\ubcf5 \uc5f4\uc774\ub825\",{\"acc\":\"\uc911",
-"\uac04\"}],[\"pm\",\"mitig\",\"d-missing\",\"Nozzle \uc138\ucc99 \u00b7 \uad50\uccb4\",{\"acc\":\"\uc911\uac04\"}],[\"msa\",\"mitig\",\"ca",
-"use-measure\",\"\ubc18\ubcf5\uc131 \u00b7 \uc7ac\ud604\uc131 \ud655\uc778\",{\"acc\":\"\ub192\uc74c\"}]],\"hyps\":{\"d-tombstone\":{\"q\":\"\uc0c8 \uae30\uc885\uc5d0\uc11c 02",
-"01 MLCC Tombstone\uc774 \ub2e4\ub978 \uae30\uc885\ubcf4\ub2e4 \uba87 \ubc30 \ub192\ub2e4. Paste\u00b7Oven\u00b7Profile\uc740 \uac19\ub2e4. \ubb34\uc5c7\uc774 \ub2e4\ub978\uac00?\",\"ctx\":\"\uac00\uc0c1 \uc0ac",
-"\ub840 \u00b7 \uac19\uc740 \ub77c\uc778 \u00b7 \uc0c8 \uae30\uc885\ub9cc \ub192\uc74c\",\"list\":[{\"id\":\"H1\",\"t\":\"\uc5f4 \ubd88\uade0\ud615: \ud55c\ucabd Pad\uac00 \ub113\uc740 Cu\uc5d0 \uc5f0\uacb0\",\"lv\":3,\"",
-"claim\":\"\uc0c8 \uae30\uc885 \uc124\uacc4\uc5d0\uc11c \ud55c\ucabd Pad\uac00 \ub113\uc740 \uc811\uc9c0\uba74\uc5d0 \ubd99\uc5b4 \ub2a6\uac8c \ub179\uace0, \ubc18\ub300\ucabd\uc774 \uba3c\uc800 \ub179\uc544 \ubd80\ud488\uc744 \uc138\uc6b4\ub2e4.\",\"path\":[\"pad-de",
-"sign\",\"thermal-mass\",\"d-tombstone\"],\"plus\":[\"\uac19\uc740 Profile\uc5d0\uc11c \uae30\uc885\ub9cc \ub2e4\ub978 \uc810\uacfc \ub9de\uc74c\",\"\uc5c5\uccb4 \uc790\ub8cc\uac00 ",
-"\ub300\ud45c \uc6d0\uc778\uc73c\ub85c \uaf3d\uc74c(#1)\"],\"minus\":[\"\ubaa8\ub4e0 0201\uc774 \uadf8\ub7f0 \ubc30\uce58\uac00 \uc544\ub2c8\ub77c\uba74 \uc77c\ubd80\ub9cc \uc124\uba85\"],\"sig\":\"Tombstone\uc774 \ud2b9\uc815 \ubd80\ud488",
-" \uc704\uce58\uc5d0 \ubab0\ub9ac\uace0, \uc11c\ub294 \ucabd\uc774 \ub298 \ub113\uc740 Cu \ubc18\ub300\ucabd\",\"tests\":[[\"profiler\",\"\ub450 \ub2e8\uc790 \uc790\ub9ac\uc5d0 \uc5f4\uc804\ub300\ub97c \ubd99\uc5ec \uc561\uc0c1\uc120 \ub3c4\ub2ec \uc2dc\uac01 \ucc28 ",
-"\uce21\uc815\"],[\"high-speed-camera\",\"\uc5b4\ub290 \ub2e8\uc790\uac00 \uba3c\uc800 \uc816\ub294\uc9c0 \ud655\uc778\"]],\"verify\":\"\uc124\uacc4 \ub3c4\uba74 \ud655\uc778, \ub450 \ub2e8\uc790 \uc628\ub3c4 \ucc28\"},{",
-"\"id\":\"H2\",\"t\":\"\ubc30\uce58 \ubc29\ud5a5: \uc9c4\ud589 \ubc29\ud5a5\uacfc \ud3c9\ud589\",\"lv\":2,\"claim\":\"\uc0c8 \uae30\uc885\uc740 0201\uc774 Oven \uc9c4\ud589 \ubc29\ud5a5\uacfc \ud3c9\ud589\ud558\uac8c \ub9ce\uc774",
-" \ub193\uc5ec \uc55e \ub2e8\uc790\uac00 \uba3c\uc800 \ub179\ub294\ub2e4.\",\"path\":[\"part-orientation\",\"d-tombstone\"],\"plus\":[\"\uc704\uce58 \uacf5\ud1b5 \uc6d0\uc778 \uc5c6",
-"\uc774\ub3c4 \uc124\uba85 \uac00\ub2a5\"],\"minus\":[\"\uacf5\uac1c \uadfc\uac70\uac00 \uacbd\ud5d8 \uc218\uc900 [\ucd94\ub860]\"],\"sig\":\"\ud3c9\ud589 \ubc30\uce58 \ubd80\ud488\uc758 Tombstone \ube44\uc728\uc774 \uc218\uc9c1 \ubc30\uce58\ubcf4\ub2e4 ",
-"\ub69c\ub837\uc774 \ub192\uace0, \uc11c\ub294 \ucabd\uc774 \ub298 \ub4a4 \ub2e8\uc790\",\"tests\":[[\"aoi\",\"\ubc29\ud5a5\ubcc4 Tombstone \uc9d1\uacc4\"],[\"profiler\",\"\uc9c4\ud589 \ubc29\ud5a5 \uc55e\ub4a4 ",
-"\ub2e8\uc790 \uc628\ub3c4 \ucc28\"]],\"verify\":\"\ubc29\ud5a5\ubcc4 \uc9d1\uacc4\"},{\"id\":\"H3\",\"t\":\"\uc591\ucabd Paste \uc591 \ucc28\uc774\",\"lv\":2,\"claim\":\"\uc0c8 S",
-"tencil\uc758 Aperture\uac00 \uc88c\uc6b0 \ub2e4\ub974\uac70\ub098 \ud55c\ucabd\uc774 \uc798 \ub9c9\ud600 \uc591\ucabd \uc591\uc774 \ub2e4\ub974\ub2e4.\",\"path\":[\"aperture-design\",\"d-insu",
-"fficient\",\"d-tombstone\"],\"plus\":[\"Paste \uc591 \ucc28\uc774\ub294 \ub300\ud45c \uc6d0\uc778(#2)\"],\"minus\":[\"SPI\uac00 \uc815\uc0c1\uc774\uba74 \ud574\ub2f9",
-" \uc5c6\uc74c\"],\"sig\":\"Tombstone \ubd80\ud488\uc758 SPI \uc88c\uc6b0 \ubd80\ud53c \ucc28\uac00 \uc815\uc0c1 \ubd80\ud488\ubcf4\ub2e4 \ud07c\",\"tests\":[[\"spi\",\"Tombstone \ubd80\ud488",
-"\uc758 \uc88c\uc6b0 \ubd80\ud53c \ucc28 \ube44\uad50\"]],\"verify\":\"SPI \ubd80\ud53c \uc9dd \ube44\uad50\"},{\"id\":\"H4\",\"t\":\"\uc2e4\uc7a5 \uce58\uc6b0\uce68\",\"lv\":1,\"claim\":\"",
-"\uc0c8 Program\uc758 \uc2e4\uc7a5 \ubcf4\uc815\uc774 \ud55c\ucabd\uc73c\ub85c \uce58\uc6b0\uccd0 \ud55c\ucabd \ub2e8\uc790\ub9cc Paste\uc5d0 \uae4a\uc774 \ub2ff\ub294\ub2e4.\",\"path\":[\"placement\",\"d-tombsto",
-"ne\"],\"plus\":[\"\uce58\uc6b0\uce68\uc740 Tombstone \uc6d0\uc778 \ubaa9\ub85d\uc5d0 \uc788\uc74c(#2)\"],\"minus\":[\"Shift\ub3c4 \ud568\uaed8 \ub298\uc5b4\uc57c \ud568\"],\"sig\":\"",
-"\ub9ac\ud50c\ub85c \uc804 Strip\uc5d0\uc11c 0201 \uc704\uce58\uac00 \ud55c \ubc29\ud5a5\uc73c\ub85c \uce58\uc6b0\uce68\",\"tests\":[[\"aoi\",\"\ub9ac\ud50c\ub85c \uc804 Strip \uc704\uce58 \uce21\uc815\"]],\"verify",
-"\":\"\ub9ac\ud50c\ub85c \uc804 \uc704\uce58\"}],\"design\":\"\uac00\uc7a5 \uc2fc \uac83\ubd80\ud130: SPI \uc88c\uc6b0 \ubd80\ud53c(H3) \u2192 \ubc29\ud5a5\u00b7\uc704\uce58\ubcc4 \uc9d1\uacc4(H1\u00b7H2 \uac00\ub974\uae30) \u2192 \ub450 \ub2e8\uc790 \uc5f4",
-"\uc804\ub300 Profile(H1) \u2192 \ub9ac\ud50c\ub85c \uc804 \uc704\uce58(H4)\"},\"d-mlcc-crack\":{\"q\":\"\ucd9c\ud558 \ub4a4 \uace0\uac1d \uc2dc\ud5d8\uc5d0\uc11c MLCC \ub2e8\ub77d \ubd88\ub7c9\uc774 \uba87 ",
-"\uac74 \ub098\uc654\ub2e4. \uc0ac\ub0b4 AOI\u00b7\uc804\uae30 \uc2dc\ud5d8\uc740 \ud1b5\uacfc\ud588\ub2e4. \uc5b4\ub514\uc11c \uae68\uc84c\ub098?\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc7a0\uc7ac \ud06c\ub799 \uc758\uc2ec\",\"list\":[{\"id\":\"H1\"",
-",\"t\":\"\uc2e4\uc7a5 \ucda9\uaca9\",\"lv\":2,\"claim\":\"Nozzle\uc774 \ubed1\ubed1\ud558\uac70\ub098 \ucd5c\uc800\uc810\uc774 \ub0ae\uc544 \uc2e4\uc7a5 \ub54c \uce69\uc5d0 \ubbf8\uc138 \ud06c\ub799\uc774 \uc0dd\uacbc\ub2e4.\",\"path\":[",
-"\"nozzle\",\"p-place-force\",\"d-mlcc-crack\"],\"plus\":[\"\uc5c5\uccb4\uac00 \ub300\ud45c \uc6d0\uc778\uc73c\ub85c \uacbd\uace0(#30, #31)\"],\"mi",
-"nus\":[\"\ud2b9\uc815 Nozzle\uc5d0 \ubab0\ub824\uc57c \ud568\"],\"sig\":\"\ud06c\ub799\uc774 \uc717\uba74 \uac00\uc6b4\ub370\uc5d0\uc11c \uc2dc\uc791, \ud2b9\uc815 Head\u00b7Nozzle \ubd80\ud488\uc5d0 \ubab0\ub9bc\",\"tests\"",
-":[[\"cross-section\",\"\ud06c\ub799 \uc2dc\uc791\uc810\u00b7\uac01\ub3c4\"],[\"optical-microscope\",\"\uac19\uc740 Nozzle \ubd80\ud488 \uc717\uba74 \uad00\ucc30\"]],\"ve",
-"rify\":\"Nozzle\ubcc4 \ucd94\uc801, \ud558\uc911 \uce21\uc815\"},{\"id\":\"H2\",\"t\":\"\ud728 \ud06c\ub799\",\"lv\":3,\"claim\":\"\ubd84\ub9ac\u00b7\ud14c\uc2a4\ud2b8\u00b7\uace0\uac1d \uc2e4\uc7a5 \uc911 ",
-"\uae30\ud310\uc774 \ud718\uc5b4 \ub2e8\uc790 \ub05d\uc5d0\uc11c \ud06c\ub799\uc774 \uc0dd\uacbc\ub2e4.\",\"path\":[\"warpage\",\"ceramic-brittleness\",\"flex-crack\"],\"p",
-"lus\":[\"\ub2e8\ub77d\uc73c\ub85c \uc9c4\ud589\ud558\ub294 \uacbd\ub85c\uc640 \ub9de\uc74c(#11)\"],\"minus\":[\"SMT \uacf5\uc815 \ubc16 \uc6d0\uc778\uc77c \uc218 \uc788\uc5b4 \ubc94\uc704\uac00 \ub113\uc74c\"],\"sig\":\"\ud06c\ub799\uc774 \ub2e8",
-"\uc790 \ub05d\uc5d0\uc11c \ube44\uc2a4\ub4ec\ud788, \uae30\ud310 \uac00\uc7a5\uc790\ub9ac\u00b7\ud728 \ud070 \uc704\uce58 \ubd80\ud488\uc5d0 \ubab0\ub9bc\",\"tests\":[[\"cross-section\",\"\ud06c\ub799 \uac01\ub3c4\"],[\"shadow-m",
-"oire\",\"\ud728 \ud070 \uc704\uce58 \ud655\uc778\"]],\"verify\":\"\uc704\uce58\u00b7\uac01\ub3c4\"},{\"id\":\"H3\",\"t\":\"\uc5f4\ucda9\uaca9\",\"lv\":1,\"claim\":\"\ub9ac\ud50c\ub85c \uae09",
-"\uac00\uc5f4\u00b7\uae09\ub7ad\uc73c\ub85c \ub2e8\uc790 \uadfc\ucc98 \ubbf8\uc138 \ud06c\ub799\uc774 \uc0dd\uacbc\ub2e4.\",\"path\":[\"p-ramp\",\"p-cooling\",\"d-mlcc-crack\"],\"plus\":[",
-"\"\ud070 \uce69\uc77c\uc218\ub85d \ubbfc\uac10(#13)\"],\"minus\":[\"\uc791\uc740 MLCC\uc5d0\uc11c\ub294 \ub4dc\ubb3e [\ucd94\ub860]\"],\"sig\":\"\uc5ec\ub7ec \uc704\uce58\uc5d0 \uace0\ub974\uac8c, \ud070 \uce69\uc5d0 \ub9ce\uc74c, \ud45c\uba74 ",
-"\uc5ec\ub7ec \uacf3 \ud06c\ub799\",\"tests\":[[\"profiler\",\"\uc2b9\uc628\u00b7\ub0c9\uac01 \uc18d\ub3c4 \ud655\uc778\"],[\"cross-section\",\"\ud06c\ub799 \uc704\uce58\"]],\"verify\"",
-":\"Profile\"}],\"design\":\"\ubd88\ub7c9 \ubd80\ud488 \ub2e8\uba74\uc73c\ub85c \ud06c\ub799 \ubaa8\uc591\ubd80\ud130 \uac00\ub978\ub2e4(H1 \uc717\uba74 / H2 \ub2e8\uc790 \ub05d \uc0ac\uc120 / H3 \uc5ec\ub7ec \uacf3). \uadf8\ub2e4\uc74c",
-" Strip ID\ub85c Nozzle\u00b7\uc704\uce58\u00b7Profile\uc744 \ucd94\uc801\ud55c\ub2e4.\"},\"d-insufficient\":{\"q\":\"SPI\uc5d0\uc11c \uc791\uc740 Pad\uc758 Paste",
-" \ubd80\ud53c\uac00 \uc778\uc1c4\ub97c \uac70\ub4ed\ud560\uc218\ub85d \uc904\uc5b4\ub4e0\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc138\ucc99 \uc9c1\ud6c4\uc5d0\ub294 \uc815\uc0c1, \uba87 \uc7a5 \ub4a4\ubd80\ud130 \ubd80\uc871\",\"list\":[{\"id\":\"H1\",",
-"\"t\":\"Aperture\uc5d0 Paste\uac00 \ub0a8\uc544 \ub9c9\ud798\",\"lv\":3,\"claim\":\"\ubcbd\uc5d0 \ub0a8\uc740 Paste\uac00 \uad73\uc73c\uba70 \uc791\uc740 Aperture\ubd80\ud130 \ub9c9\ud78c\ub2e4.",
-"\",\"path\":[\"p-wipe-interval\",\"under-stencil-wipe\",\"d-insufficient\"],\"plus\":[\"\uc138\ucc99 \uc9c1",
-"\ud6c4\uc5d0\ub294 \uc815\uc0c1\uc73c\ub85c \ub3cc\uc544\uc624\ub294 \uc810\uacfc \ub9de\ub294\ub2e4\",\"\uacf5\uc815 \uc9c0\uc2dd: \uc2dc\uac04\uc774 \uac08\uc218\ub85d \ub298\uba74 Paste \uc0c1\ud0dc\u00b7\uc138\ucc99 \uc8fc\uae30\ub97c \uc758\uc2ec\ud55c\ub2e4\"],\"minus\":[\"\uc138\ucc99\ud574\ub3c4 \ub3cc",
-"\uc544\uc624\uc9c0 \uc54a\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc138\ucc99 \ub4a4 \uc778\uc1c4 \uc21c\ubc88\uc5d0 \ub530\ub77c \ubd80\ud53c\uac00 \ud1b1\ub2c8 \ubaa8\uc591\uc73c\ub85c \uc624\ub974\ub0b4\ub9b0\ub2e4.\",\"tests\":[[\"spi\",\"\uc778\uc1c4 \uc21c\ubc88\ubcc4\u00b7",
-"Pad\ubcc4 \ubd80\ud53c \uadf8\ub798\ud504\"],[\"optical-microscope\",\"\uc904\uc5b4\ub4e0 \uc790\ub9ac\uc758 Aperture \ubcbd\"]],\"verify\":\"\uc138\ucc99 \uc8fc\uae30\ub97c \uc808\ubc18\uc73c\ub85c",
-" \uc904\uc5ec \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"Paste\uac00 \ub9c8\ub974\uba70 \ub418\uc9c1\ud574\uc9d0\",\"lv\":2,\"claim\":\"Stencil \uc704\uc5d0 \uc624\ub798 \ub454 Paste\uc758",
-" \uc810\ub3c4\uac00 \uc62c\ub77c \ub35c \ucc44\uc6cc\uc9c4\ub2e4.\",\"path\":[\"p-viscosity\",\"d-insufficient\"],\"plus\":[\"\uc624\ub798 \uc4f8\uc218\ub85d \uc804\uccb4\uac00 \ud568\uaed8 ",
-"\uc904\uba74 \ub9de\ub2e4\"],\"minus\":[\"\uc138\ucc99\ub9cc\uc73c\ub85c \uc815\uc0c1\uc774 \ub418\uba74 \uc57d\ud558\ub2e4\"],\"sig\":\"\uc138\ucc99\ud574\ub3c4 \ub2e4 \ub3cc\uc544\uc624\uc9c0 \uc54a\uace0, \uc0c8 Paste\ub97c \uc62c\ub9ac\uba74 \ub3cc\uc544\uc628\ub2e4.\",",
-"\"tests\":[[\"spi\",\"\uc0c8 Paste \ud22c\uc785 \uc804\ud6c4 \ubd80\ud53c\"]],\"verify\":\"\uc0c8 Paste\ub85c \ubc14\uafd4 \ube44\uad50, \uc62c\ub824 \ub454 \uc2dc\uac04 \uae30\ub85d\"},{\"id",
-"\":\"H3\",\"t\":\"Area Ratio \uc5ec\uc720\uac00 \uc801\uc740 \uc124\uacc4\",\"lv\":2,\"claim\":\"Aperture\uac00 \ub450\uaed8\uc5d0 \ube44\ud574 \uc791\uc544 \uc870\uae08\ub9cc \ud754\ub4e4\ub824\ub3c4 \ub35c",
-" \ube60\uc9c4\ub2e4.\",\"path\":[\"p-area-ratio\",\"transfer-efficiency\",\"d-insufficient\"],\"plus\":[\"A",
-"rea Ratio 0.66 \uc544\ub798\uc5d0\uc11c \uc804\uc0ac\uc728\uc774 \ub5a8\uc5b4\uc9c0\uace0 \ud754\ub4e4\ub9b0\ub2e4(#5)\",\"\uc791\uc740 Pad\uc5d0\uc11c\ub9cc \ub098\uc624\ub294 \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"\uac19\uc740 \uc124\uacc4\uc758",
-" \ud070 Pad\ub3c4 \uc904\uba74 \ud63c\uc790\uc11c\ub294 \ubd80\uc871\ud558\ub2e4\"],\"sig\":\"\ub298 \uac19\uc740 \uc791\uc740 Pad\uc5d0\uc11c \uba3c\uc800 \ub098\uc628\ub2e4.\",\"tests\":[[\"spi\",\"Area Ratio",
-"\ubcc4 \ubd80\ud53c \uc0b0\ud3ec\"]],\"verify\":\"\ubb38\uc81c Pad\uc758 Area Ratio \uacc4\uc0b0\"}],\"design\":\"\uc778\uc1c4 \uc21c\ubc88\ubcc4 \ubd80\ud53c \uadf8\ub798\ud504\ubd80\ud130(\ud1b1\ub2c8\uba74 H1, ",
-"\uacc4\uc18d \ub0b4\ub824\uac00\uba74 H2) \u2192 \uac19\uc740 Pad \ubc18\ubcf5\uc774\uba74 H3\uc744 \ud568\uaed8 \uace0\uce68\",\"fillh\":1},\"d-offset\":{\"q\":\"SPI\uc5d0\uc11c Paste\uac00 St",
-"rip \uc624\ub978\ucabd \ub05d\uc73c\ub85c \uac08\uc218\ub85d \ub354 \ubc97\uc5b4\ub09c\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc0c8 \uae30\ud310 Lot, Stencil\uc740 \uadf8\ub300\ub85c\",\"list\":[{\"id\":\"H",
-"1\",\"t\":\"\uae30\ud310\uc774 \ub298\uac70\ub098 \uc904\uc5b4\ub4e6\",\"lv\":3,\"claim\":\"\uae30\ud310 \uce58\uc218\uac00 Stencil\uacfc \ub2ec\ub77c \uba40\uc5b4\uc9c8\uc218\ub85d \uc5b4\uae0b\ub09c\ub2e4.\",\"path\":[\"su",
-"bstrate\",\"d-offset\"],\"plus\":[\"\uc0c8 \uae30\ud310 Lot, \ub05d\uc73c\ub85c \uac08\uc218\ub85d \ucee4\uc9c0\ub294 \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"\uc774\uc804 \uae30\ud310 Lot",
-"\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc5b4\uae0b\ub0a8\uc774 \uac70\ub9ac\uc5d0 \ube44\ub840\ud574 \ucee4\uc9c0\uace0 \uae30\ud310 Lot\uc744 \ub530\ub77c\uac04\ub2e4.\",\"tests\":[[\"spi\",\"Strip \uc704\uce58\ubcc4 \uc5b4\uae0b",
-"\ub0a8 \ud654\uc0b4\ud45c Map\"]],\"verify\":\"\uae30\ud310 Fiducial \uac04\uaca9 \uc2e4\uce21, \uc774\uc804 Lot\uacfc \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"\uae30\ud310 \ud728\u00b7\ubc1b\uce68 \ubd88",
-"\ub7c9\",\"lv\":2,\"claim\":\"\ud55c\ucabd\uc774 \ub5a0\uc11c \ubc00\ucc29\uc774 \ub098\uc058\uace0 Paste\uac00 \ubc88\uc838 \uc911\uc2ec\uc774 \uc62e\uaca8 \ubcf4\uc778\ub2e4.\",\"path\":[\"p-support\",\"wa",
-"rpage\",\"gasketing\",\"d-offset\"],\"plus\":[\"\ud55c\ucabd \ub05d\uc5d0\uc11c\ub9cc \ub098\uc05c \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"Paste \ubaa8\uc591\uc774 ",
-"\uae68\ub057\ud558\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc5b4\uae0b\ub09c \uc790\ub9ac\uc758 Paste \ud14c\ub450\ub9ac\uac00 \ubc88\uc838 \uc788\uace0 \uba74\uc801\ub3c4 \ucee4\uc9c4\ub2e4.\",\"tests\":[[\"spi\",\"\uba74\uc801\uacfc \uc5b4\uae0b\ub0a8\uc744 \ud568",
-"\uaed8 \ubcf4\uae30\"],[\"shadow-moire\",\"\uae30\ud310 \ud728\"]],\"verify\":\"\ubc1b\uce68 \ud3c9\ud0c4\ub3c4 \ud655\uc778, \ud558\ubd80 \uc138\ucc99 \ud6c4 \ube44\uad50\"},{\"id\":\"H3\",\"t\"",
-":\"Fiducial \uc778\uc2dd \uc624\ub958\",\"lv\":1,\"claim\":\"\uae30\uc900\uc810\uc744 \uc798\ubabb \uc7a1\uc544 \uc804\uccb4\uac00 \ubc00\ub9ac\uac70\ub098 \ub3cc\uc544\uac04\ub2e4.\",\"path\":[\"fiducial\",",
-"\"d-offset\"],\"plus\":[\"\ud654\uc0b4\ud45c\uac00 \ubaa8\ub450 \uac19\uc740 \ubc29\ud5a5\uc774\uac70\ub098 \ub3cc\uc544\uac04 \ubaa8\uc591\uc774\uba74 \ub9de\ub2e4\"],\"minus\":[\"\ub05d\uc73c\ub85c \uac08\uc218\ub85d \uace7\uac8c \ucee4\uc9c0\uba74 \uc57d\ud558\ub2e4",
-"\"],\"sig\":\"\ud654\uc0b4\ud45c\uac00 Strip \uc804\uccb4\uc5d0\uc11c \uac19\uc740 \ud06c\uae30\u00b7\ubc29\ud5a5\uc774\uac70\ub098 \ud55c \uc810\uc744 \uc911\uc2ec\uc73c\ub85c \ub3c8\ub2e4.\",\"tests\":[[\"spi\",\"\ud654\uc0b4\ud45c \ubaa8\uc591\"]],",
-"\"verify\":\"\uc778\uc2dd \ud654\uba74\uacfc \uc810\uc218 \uae30\ub85d \ud655\uc778\"}],\"design\":\"\uc5b4\uae0b\ub0a8\uc744 \ud654\uc0b4\ud45c\ub85c \uadf8\ub824 \uac00\ub984: \ub05d\uc73c\ub85c \ucee4\uc9d0 = H1, \ubc88\uc9d0 \ub3d9\ubc18 = H2,",
-" \ubaa8\ub450 \uac19\uc74c\u00b7\ud68c\uc804 = H3\",\"fillh\":1},\"d-bridge\":{\"q\":\"SPI\ub294 \uc815\uc0c1\uc778\ub370 Reflow \ub4a4 \uc774\uc6c3\ud55c MLCC \uc0ac\uc774\uc5d0 Brid",
-"ge\uac00 \ub09c\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \ubd80\ud488 \uac04\uaca9\uc774 \uc881\uc740 \uae30\uc885\",\"list\":[{\"id\":\"H1\",\"t\":\"Preheat \uc911 Paste\uac00 \uc8fc",
-"\uc800\uc549\uc74c\",\"lv\":3,\"claim\":\"\uac00\uc5f4 \uc911 Paste\uac00 \ubb34\ub974\uba74\uc11c \ud37c\uc838 \uc774\uc6c3\uacfc \ub2ff\uc740 \ub4a4 \ub179\uc73c\uba70 \ud558\ub098\uac00 \ub410\ub2e4.\",\"path\":[\"slump\",\"",
-"preheat\",\"d-bridge\"],\"plus\":[\"SPI\uac00 \uc815\uc0c1\uc778 \uc810\uacfc \ub9de\ub294\ub2e4\",\"\uacf5\uc815 \uc9c0\uc2dd: SPI \ub4a4\uc5d0 \uc0dd\uae30\ub294 Slump\ub294 SPI\uc5d0\uc11c \ubcf4",
-"\uc774\uc9c0 \uc54a\ub294\ub2e4\"],\"minus\":[\"Reflow \uc804 Strip\uc5d0\uc11c \uc774\ubbf8 \ub2ff\uc544 \uc788\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc2e4\uc7a5 \uc9c1\ud6c4\uc5d0\ub294 \ub5a8\uc5b4\uc838 \uc788\uace0 Prehea",
-"t\uc744 \uc9c0\ub09c \ub4a4 \ub2ff\ub294\ub2e4.\",\"tests\":[[\"slump-test\",\"\ub450 \uc628\ub3c4\uc5d0\uc11c \ud37c\uc9d0 \ube44\uad50\"],[\"high-speed-camera\",\"\uac00\uc5f4 \uc911 ",
-"\ud37c\uc9c0\ub294 \ubaa8\uc2b5\"]],\"verify\":\"Preheat \uc2dc\uac04\uc744 \uc904\uc778 \ube44\uad50, \ub2e4\ub978 Paste\uc640 Slump \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"\uc2e4\uc7a5 \ub54c",
-" Paste\uac00 \ub20c\ub824 \ud37c\uc9d0\",\"lv\":2,\"claim\":\"\ubd80\ud488\uc744 \uae4a\uc774 \ub20c\ub7ec Paste\uac00 \uc606\uc73c\ub85c \ubc00\ub824 \uc774\uc6c3\uacfc \uac00\uae4c\uc6cc\uc84c\ub2e4.\",\"path\":[\"p-pl",
-"ace-force\",\"placement\",\"d-bridge\"],\"plus\":[\"\uc870\uc0ac \uc815\ub9ac(Solder Bridging)\uac00 \uc2e4\uc7a5\uc758 \uacfc\ud55c \ub20c\ub9bc\uc744 \uacbd",
-"\ub85c\ub85c \uaf3d\ub294\ub2e4\"],\"minus\":[\"Reflow \uc804\uc5d0 \uac04\uaca9\uc774 \ucda9\ubd84\ud558\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reflow \uc804 Strip\uc5d0\uc11c \ubd80\ud488 \uc606\uc73c\ub85c \ub098\uc628 Pa",
-"ste\uac00 \uc774\uc6c3\uc5d0 \uac00\uae5d\ub2e4.\",\"tests\":[[\"optical-microscope\",\"Reflow \uc804 \ubd80\ud488 \uc606 Paste\"]],\"verify\":\"",
-"\uc2e4\uc7a5 \ub192\uc774\ub9cc \ubc14\uafbc \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"\ubd80\ud488\uc774 \uc606\uc73c\ub85c \ubc00\ub9bc\",\"lv\":2,\"claim\":\"\ubd80\ud488\uc774 \uc774\uc6c3 \ucabd\uc73c\ub85c \uc62e\uaca8 \uac00 \uac04\uaca9\uc774 \uc904",
-"\uc5c8\ub2e4.\",\"path\":[\"d-shift\",\"component-spacing\",\"d-bridge\"],\"plus\":[\"Bridge \uc790\ub9ac\uc758 \ubd80\ud488\uc774 \ud55c",
-"\ucabd\uc73c\ub85c \uce58\uc6b0\uccd0 \uc788\uc73c\uba74 \ub9de\ub2e4\"],\"minus\":[\"\ubd80\ud488 \uc704\uce58\uac00 \uc815\uc0c1\uc774\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Bridge\uac00 \ub09c \ucabd\uc73c\ub85c \ubd80\ud488\uc774 \uce58\uc6b0\uccd0 \uc788\ub2e4.\",\"",
-"tests\":[[\"aoi\",\"Bridge \ubd80\ud488\uc758 x\u00b7y \uac12\"]],\"verify\":\"Bridge \ubd80\ud488\uacfc \uc815\uc0c1 \ubd80\ud488\uc758 \uc704\uce58 \ube44\uad50\"}],\"design",
-"\":\"Reflow \uc804 Strip\uc744 \ud55c \uc7a5 \ube7c\uc11c \ud655\uc778: \uc774\ubbf8 \uac00\uae4c\uc6c0 = H2\u00b7H3(\ubd80\ud488 \uc704\uce58\ub85c \uac00\ub984), \ub5a8\uc5b4\uc838 \uc788\uc74c = H1\",\"fillh\":1}",
-",\"d-mcsb\":{\"q\":\"\ud2b9\uc815 \ud06c\uae30 MLCC \uc606 \uac00\uc6b4\ub370\uc5d0 \ud070 \uad6c\uc2ac\uc774 \ubd99\ub294\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 Stencil\uc744 \uc0c8\ub85c \ub9cc\ub4e0 \ub4a4\",\"",
-"list\":[{\"id\":\"H1\",\"t\":\"\ubd80\ud488 \uc548\ucabd \uc544\ub798\uc5d0 Paste\uac00 \ub9ce\uc74c\",\"lv\":3,\"claim\":\"\uc0c8 Aperture\uac00 \uc548\ucabd\uae4c\uc9c0 \ub113\uc5b4 ",
-"\ubd80\ud488 \ubc11\uc5d0 Paste\uac00 \ub9ce\uc774 \ub193\uc600\ub2e4.\",\"path\":[\"aperture-design\",\"d-mcsb\"],\"plus\":[\"\uc0c8 Stencil \ub4a4\ub77c\ub294",
-" \uc810\uacfc \ub9de\ub294\ub2e4\",\"\uc6d0\uc778\uc740 \ub300\uac1c \ubd80\ud488 \uc548\ucabd \uac00\uc6b4\ub370 \uc544\ub798\uc758 \uacfc\ub2e4\ud55c Paste\ub2e4(#4)\"],\"minus\":[\"\uc774\uc804 Stencil\uc5d0\uc11c\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"",
-"],\"sig\":\"\uadf8 \ud06c\uae30 \ubd80\ud488\uc5d0\uc11c\ub9cc \ub098\uc624\uace0, Aperture \uc548\ucabd \ub05d\uc774 \ubd80\ud488 \ubab8\uccb4 \uc544\ub798\uae4c\uc9c0 \ub4e4\uc5b4\uc640 \uc788\ub2e4.\",\"tests\":[[\"spi\",\"\ubd80\ud488 ",
-"\uc548\ucabd Paste \uc704\uce58\u00b7\ubd80\ud53c\"],[\"xray\",\"\ubd80\ud488 \ubc11 \uc228\uc740 \uc194\ub354\"]],\"verify\":\"\ud648\ud50c\ub808\uc774\ud2b8\u00b7U\uc790 Aperture\uc640 \ub098\ub780\ud788 \ube44\uad50(#3, ",
-"#4)\"},{\"id\":\"H2\",\"t\":\"\uc2e4\uc7a5\uc774 \ub108\ubb34 \uae4a\uc74c\",\"lv\":2,\"claim\":\"\ubd80\ud488\uc744 \uae4a\uc774 \ub20c\ub7ec Paste\uac00 \ubab8\uccb4 \uc544\ub798\ub85c \ubc00\ub824 \ub4e4\uc5b4\uac14\ub2e4",
-".\",\"path\":[\"p-place-force\",\"d-mcsb\"],\"plus\":[\"Stencil\uacfc \ud568\uaed8 \ubd80\ud488 \ub450\uaed8 \uc124\uc815\ub3c4 \ubc14\ub00c\uc5c8\ub2e4\uba74 \uace0\ub824\ud55c\ub2e4\"]",
-",\"minus\":[\"\uc2e4\uc7a5 \ub192\uc774\ub97c \uc62c\ub824\ub3c4 \uadf8\ub300\ub85c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc2e4\uc7a5 \ub192\uc774\ub97c \uc62c\ub9ac\uba74 \uc904\uc5b4\ub4e0\ub2e4.\",\"tests\":[[\"optical-mic",
-"roscope\",\"Reflow \uc804 \ubd80\ud488 \uc606\u00b7\ubc11 Paste\"]],\"verify\":\"\uc2e4\uc7a5 \ub192\uc774\ub9cc \ubc14\uafbc \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"\uac00\uc5f4 \uc911",
-" \uc8fc\uc800\uc549\uc74c\uc774 \ud07c\",\"lv\":1,\"claim\":\"Paste\uac00 \uac00\uc5f4\ub418\uba70 \ubab8\uccb4 \uc544\ub798\ub85c \ud758\ub7ec \ub4e4\uc5b4\uac14\ub2e4.\",\"path\":[\"slump\",\"d-mcsb\"]",
-",\"plus\":[\"Paste\ub3c4 \ud568\uaed8 \ubc14\ub00c\uc5c8\ub2e4\uba74 \uace0\ub824\ud55c\ub2e4\"],\"minus\":[\"Paste\uac00 \uadf8\ub300\ub85c\uba74 \uc57d\ud558\ub2e4\"],\"sig\":\"\uac19\uc740 Stencil\uc5d0\uc11c",
-" Paste\ub9cc \ubc14\uafb8\uba74 \uc904\uc5b4\ub4e0\ub2e4.\",\"tests\":[[\"slump-test\",\"\ub450 Paste \ube44\uad50\"]],\"verify\":\"Paste\ub9cc \ubc14\uafbc \ube44\uad50\"",
-"}],\"design\":\"\uba3c\uc800 \ubd80\ud488 \uc606 \ud070 \uad6c\uc2ac\uc778\uc9c0, \ud769\uc5b4\uc9c4 \uc791\uc740 \uc54c\uac31\uc774\uc778\uc9c0 \ub098\ub214(\uc791\uc73c\uba74 \ubb34\uc791\uc704 \uc194\ub354\ubcfc\ub85c) \u2192 \uc774\uc804 Stencil \ube44\uad50(H1) \u2192",
-" \uc2e4\uc7a5 \ub192\uc774(H2) \u2192 Paste(H3)\",\"fillh\":1},\"d-solderball\":{\"q\":\"\ubd80\ud488 \ub458\ub808\uc5d0 \uc791\uc740 \uc54c\uac31\uc774\uac00 \ud769\uc5b4\uc838 \uc788\ub2e4. \uc6d4",
-"\uc694\uc77c \uccab Lot\uc5d0 \ub9ce\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc8fc\ub9d0 \ub4a4 Paste\ub97c \ub0c9\uc7a5\uace0\uc5d0\uc11c \uaebc\ub0b4 \uc2dc\uc791\",\"list\":[{\"id\":\"H1\",\"t\":\"P",
-"aste \ud574\ub3d9 \ubd80\uc871\uc73c\ub85c \uc218\ubd84\uc774 \uc11e\uc784\",\"lv\":3,\"claim\":\"\ucc28\uac00\uc6b4 \uc6a9\uae30\ub97c \ubc14\ub85c \uc5f4\uc5b4 \ub9fa\ud78c \ubb3c\uc774 \uc11e\uc600\uace0, \ub179\uc744 \ub54c \ub053\uc5b4 \ud280\uc5c8\ub2e4.\",\"pat",
-"h\":[\"paste-handling\",\"d-solderball\"],\"plus\":[\"\uc6d4\uc694\uc77c \uccab Lot\uc5d0 \ub9ce\uc740 \uc810\uacfc \ub9de\ub294\ub2e4\",\"\ucc28\uac00\uc6b4 Paste\ub97c ",
-"\ubc14\ub85c \uc5f4\uc5b4 \uc0dd\uae34 \uc218\ubd84\uc774 \uc6d0\uc778\uc774 \ub41c\ub2e4(#27)\"],\"minus\":[\"\ud574\ub3d9 \uae30\ub85d\uc774 \uc9c0\ucf1c\uc84c\uc73c\uba74 \uc57d\ud558\ub2e4\"],\"sig\":\"\uccab \uc6a9\uae30\uc5d0\uc11c \ub9ce\uace0, \ud574\ub3d9\uc744 \uc9c0\ud0a8",
-" \uc6a9\uae30\uc5d0\uc11c\ub294 \uc904\uc5b4\ub4e0\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\uc54c\uac31\uc774 \ud06c\uae30\uc640 \ud37c\uc9c4 \ubaa8\uc591\"]],\"verify\":\"\ud574\ub3d9 \uc2dc\uac04\ub9cc ",
-"\ub2e4\ub978 \ub450 \uc6a9\uae30 \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"Oven \uc0b0\uc18c\uac00 \ub192\uc74c\",\"lv\":2,\"claim\":\"\uc8fc\ub9d0\uc5d0 \uba48\ucdc4\ub358 Oven\uc758 \uc0b0\uc18c\uac00 \ub35c \ube60\uc838",
-" \ubd84\ub9d0\uc774 \uc0b0\ud654\ub410\ub2e4.\",\"path\":[\"p-o2\",\"oxide-removal\",\"d-solderball\"],\"plus\":[\"\uc0b0\uc18c\uac00 10,000 p",
-"pm\uc744 \ub118\uc73c\uba74 \ud06c\uac8c \ub298\uc5c8\ub2e4\ub294 \uc5c5\uccb4 \uc2dc\ud5d8\uc774 \uc788\ub2e4(#14)\",\"\uac00\ub3d9 \uccab \uc2dc\uac04\uc5d0 \ubab0\ub9ac\uba74 \ub9de\ub2e4\"],\"minus\":[\"\uc0b0\uc18c \uae30\ub85d\uc774 \ud3c9\uc18c\uc640 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"",
-"],\"sig\":\"\uc0b0\uc18c\uac00 \uc548\uc815\ub41c \ub4a4\uc5d0\ub294 \uac19\uc740 Paste\ub77c\ub3c4 \uc904\uc5b4\ub4e0\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\uc2dc\uac04\ub300\ubcc4 \uc54c\uac31\uc774 ",
-"\uc218\"]],\"verify\":\"\uc0b0\uc18c\uac00 \uc548\uc815\ub420 \ub54c\uae4c\uc9c0 \uae30\ub2e4\ub9b0 \ub4a4 \ud22c\uc785\ud574 \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"Stencil \uc544\ub7ab\uba74\uc5d0 Paste\uac00 \ubb3b\uc74c",
-"\",\"lv\":2,\"claim\":\"\uc544\ub7ab\uba74\uc5d0 \ubb3b\uc740 Paste\uac00 SR \uc704\uc5d0 \ucc0d\ud600 \ub5a8\uc5b4\uc9c4 \uc54c\uac31\uc774\uac00 \ub410\ub2e4.\",\"path\":[\"under-stencil-w",
-"ipe\",\"d-offset\",\"d-solderball\"],\"plus\":[\"\uccab \uc778\uc1c4 \uc804 \uc138\ucc99\uc744 \ube7c\uba39\uc5c8\ub2e4\uba74 \ub9de\ub2e4\"],\"minus\":[\"SPI\uc5d0\uc11c P",
-"ad \ubc16 Paste\uac00 \uc5c6\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reflow \uc804\uc5d0 \uc774\ubbf8 SR \uc704\uc5d0 \uc791\uc740 Paste \uc810\uc774 \uc788\ub2e4.\",\"tests\":[[\"spi\"",
-",\"Pad \ubc16 Paste\"],[\"optical-microscope\",\"Reflow \uc804 SR \uc704\"]],\"verify\":\"\uc778\uc1c4 \uc804 \ud558\ubd80 \uc138\ucc99 \ud6c4 \ube44",
-"\uad50\"}],\"design\":\"Reflow \uc804\uc5d0 SR \uc704\uc5d0 Paste\uac00 \uc788\ub294\uc9c0(H3) \u2192 \ud574\ub3d9 \uae30\ub85d\uacfc \uc6a9\uae30 \ube44\uad50(H1) \u2192 \uc0b0\uc18c \uae30\ub85d(H2)\",\"f",
-"illh\":1},\"d-shift\":{\"q\":\"Reflow \ub4a4 AOI\uc5d0\uc11c \ud55c \uc885\ub958 MLCC\ub9cc \uc606\uc73c\ub85c \ubc00\ub824 \uc788\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc2e4\uc7a5",
-" \uc9c1\ud6c4 \uac80\uc0ac \uc790\ub8cc \uc5c6\uc74c\",\"list\":[{\"id\":\"H1\",\"t\":\"\uc2e4\uc7a5 \ub54c\ubd80\ud130 \uc5b4\uae0b\ub0a8\",\"lv\":3,\"claim\":\"\uadf8 \ubd80\ud488\uc758 \ud06c\uae30 \uc124\uc815\uc774 \uc2e4",
-"\ubb3c\uacfc \ub2ec\ub77c \uc778\uc2dd\uc774 \ud2c0\uc5b4\uc84c\ub2e4.\",\"path\":[\"cause-recipe\",\"component-vision\",\"d-shift\"],\"plus\":[\"\ud55c",
-" \uc885\ub958\uc5d0\uc11c\ub9cc \ub098\uc628 \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"Reflow \uc804 \uc704\uce58\uac00 \uc815\uc0c1\uc774\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reflow \uc804 Strip\uc5d0\uc11c \uc774\ubbf8 ",
-"\uac19\uc740 \ubc29\ud5a5\uc73c\ub85c \uc5b4\uae0b\ub098 \uc788\ub2e4.\",\"tests\":[[\"aoi\",\"Reflow \uc804\ud6c4 \uac19\uc740 \ubd80\ud488\uc758 x\u00b7y\u00b7\u03b8\ub97c \uc9dd\uc9c0\uc5b4 \ube44\uad50\"]],\"verify\":\"\ubd80\ud488",
-" \ud06c\uae30 \uc124\uc815\uacfc \uc2e4\uce21 \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"\ud2b9\uc815 Nozzle\uc774 \uce58\uc6b0\uccd0 \uc7a1\uc74c\",\"lv\":2,\"claim\":\"\ub2f3\uc740 Nozzle\uc774 \ubd80\ud488",
-"\uc744 \uce58\uc6b0\uccd0 \uc7a1\uc544 \ub193\uc744 \ub54c \uc5b4\uae0b\ub09c\ub2e4.\",\"path\":[\"nozzle\",\"d-shift\"],\"plus\":[\"\uadf8 \ubd80\ud488\uc744 \ud55c Nozzle\uc774 \ub9e1\uace0 \uc788\uc73c\uba74",
-" \ub9de\ub2e4\"],\"minus\":[\"\uc5ec\ub7ec Nozzle\uc5d0\uc11c \uace0\ub974\uac8c \ub098\uc624\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uac19\uc740 Nozzle\uc774 \ub193\uc740 \ubd80\ud488\uc5d0\uc11c\ub9cc \ub098\uc628\ub2e4.\",\"test",
-"s\":[[\"aoi\",\"Nozzle \ubc88\ud638\ubcc4 \uc704\uce58 \ubd84\ud3ec\"],[\"optical-microscope\",\"Nozzle \ub05d \ub9c8\ubaa8\"]],\"verify\":\"N",
-"ozzle\uc744 \ubc14\uafd4 \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"Reflow\uc5d0\uc11c \ud55c\ucabd\uc73c\ub85c \ub04c\ub9bc\",\"lv\":2,\"claim\":\"\uc591\ucabd Pad\uc758 \uc816\uc74c\uc774 \ub2ec\ub77c ",
-"\ub179\uc744 \ub54c \ud55c\ucabd\uc73c\ub85c \uc6c0\uc9c1\uc600\ub2e4.\",\"path\":[\"wetting\",\"self-alignment\",\"d-shift\"],\"plus\":[\"\uacf5\uc815 \uc9c0\uc2dd: \ud55c",
-"\ucabd \uc816\uc74c\uc774 \ub2a6\uc73c\uba74 \uc790\uae30\uc815\ub82c\ub85c\ub3c4 \ub3cc\uc544\uc624\uc9c0 \uc54a\ub294\ub2e4\"],\"minus\":[\"Reflow \uc804\ubd80\ud130 \uc5b4\uae0b\ub098 \uc788\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reflow \uc804\uc5d0\ub294",
-" \uc815\uc0c1\uc774\uace0, \ubc00\ub9b0 \ucabd Fillet\uc774 \ub354 \ud06c\ub2e4.\",\"tests\":[[\"aoi\",\"Reflow \uc804\ud6c4 \ube44\uad50\"],[\"spi\",\"\uc88c\uc6b0 Pad \ubd80\ud53c \ucc28\"]",
-"],\"verify\":\"\uc88c\uc6b0 Paste \ubd80\ud53c\uc640 Pad \uc124\uacc4 \ud655\uc778\"}],\"design\":\"\uac19\uc740 Strip\uc744 Reflow \uc804\ud6c4\ub85c \uc7ac\ub294 \uac83\uc774 \uccab \ub2e8\uacc4:",
-" \uc804\ubd80\ud130 \uc5b4\uae0b\ub0a8 = H1\u00b7H2(Nozzle\ubcc4\ub85c \uac00\ub984), \ub4a4\uc5d0\ub9cc = H3\",\"fillh\":1},\"d-missing\":{\"q\":\"\ud55c \ubd80\ud488 \uc790\ub9ac\uac00 \uac00",
-"\ub054 \ube44\uc5b4 \uc788\ub2e4. \ub2e4\ub978 \uc790\ub9ac\ub294 \uc815\uc0c1\uc774\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uadf8 \ubd80\ud488\ub9cc \uc0c8 Reel\ub85c \ubc14\uafbc \ub4a4\",\"list\":[{\"id\":\"H1\",\"t\"",
-":\"Feeder\u00b7\ud3ec\uc7a5\uc5d0\uc11c \ubabb \uc9d1\uc74c\",\"lv\":3,\"claim\":\"Cover Tape\uac00 \ud280\uba70 \ubc97\uaca8\uc9c0\uac70\ub098 Pocket\uc774 \ube44\uc5b4 \uc81c\ub300\ub85c \uc9d1\uc9c0 \ubabb\ud588\ub2e4.\"",
-",\"path\":[\"tape-feeder\",\"p-cover-peel\",\"d-missing\"],\"plus\":[\"\uc0c8 Reel\ub85c \ubc14\uafbc \ub4a4\ub77c\ub294 \uc810\uacfc \ub9de\ub294",
-"\ub2e4\",\"\uc870\uc0ac \uc815\ub9ac(Feeder, Tape Packaging)\uac00 \ube48 Pocket\u00b7Cover Tape\ub97c \uba3c\uc800 \ubcf8\ub2e4\"],\"minus\":[\"Feeder",
-"\ub97c \uc62e\uaca8\ub3c4 \uc790\ub9ac\ub97c \ub530\ub77c\uac00\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc124\ube44 \uae30\ub85d\uc5d0 \uc9d1\uae30 \uc2e4\ud328\uac00 \ub298\uc5c8\uace0, \ub2e4\ub978 Feeder\ub85c \uc62e\uae30\uba74 \ubd88\ub7c9\uc774 \ub530\ub77c\uac04\ub2e4.\",\"tests\"",
-":[[\"high-speed-camera\",\"\uc9d1\ub294 \uc21c\uac04 Pocket \uc548 \ubd80\ud488\"]],\"verify\":\"\uac19\uc740 Reel\uc744 \ub2e4\ub978 Feeder\ub85c \uc62e\uaca8 \ube44\uad50",
-"\"},{\"id\":\"H2\",\"t\":\"\uc9d1\uc740 \ub4a4 \ub5a8\uc5b4\ub728\ub9bc\",\"lv\":2,\"claim\":\"Nozzle\uc774 \ub9c9\ud788\uac70\ub098 \ub2f3\uc544 \uc62e\uae30\ub294 \uc911 \ub5a8\uc5b4\uc84c\ub2e4.\",\"path",
-"\":[\"nozzle\",\"p-vacuum\",\"d-missing\"],\"plus\":[\"\uacf5\uc815 \uc9c0\uc2dd: \uc9d1\uc740 \ub4a4 \ub5a8\uc5b4\ub728\ub9ac\uba74 \uc124\ube44\ub294 \ub193\uc740 \uc904 \uc548\ub2e4\"],\"mi",
-"nus\":[\"\uc9d1\uae30 \uc2e4\ud328 \uae30\ub85d\uc774 \ub9ce\uc73c\uba74 H1 \ucabd\uc774\ub2e4\"],\"sig\":\"\uc9d1\uae30 \uae30\ub85d\uc740 \uc815\uc0c1\uc774\uace0, \ub5a8\uc5b4\uc9c4 \ubd80\ud488\uc774 Strip \ub2e4\ub978 \uc790\ub9ac\uc5d0\uc11c \ubc1c\uacac\ub41c\ub2e4.\",\"",
-"tests\":[[\"aoi\",\"Nozzle \ubc88\ud638\ubcc4 Missing\"],[\"optical-microscope\",\"Nozzle \ub05d \ub9c9\ud798\"]],\"veri",
-"fy\":\"Nozzle \uc138\ucc99 \uc804\ud6c4 \uc9c4\uacf5\uac12 \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"\ub193\uc740 \ub4a4 \uc0ac\ub77c\uc9d0\",\"lv\":1,\"claim\":\"Paste \uc810\ucc29\uc774 \uc57d",
-"\ud574 \uc774\uc1a1\uc774\ub098 Oven \ubc14\ub78c\uc5d0 \ub0a0\uc544\uac14\ub2e4.\",\"path\":[\"q-time\",\"tack\",\"d-missing\"],\"plus\":[\"\uc778\uc1c4 \ub4a4 \ub300\uae30\uac00 \uae38\uc5c8",
-"\uc73c\uba74 \ub9de\ub2e4\"],\"minus\":[\"Reflow \uc804 Strip\uc5d0\uc11c \uc774\ubbf8 \uc5c6\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reflow \uc804\uc5d0\ub294 \uc788\uace0 \ub4a4\uc5d0\ub294 \uc5c6\uc73c\uba70, \ube48 ",
-"Pad\uc5d0 \ubd80\ud488 \uc790\uad6d\uc774 \ub0a8\uc544 \uc788\ub2e4.\",\"tests\":[[\"aoi\",\"Reflow \uc804\ud6c4 \uc720\ubb34 \ube44\uad50\"],[\"optical-microscope\",\"\ube48 ",
-"Pad\uc758 \ub20c\ub9b0 \uc790\uad6d\"]],\"verify\":\"\uc778\uc1c4 \ub4a4 \ub300\uae30 \uc2dc\uac04 \uae30\ub85d \ud655\uc778\"}],\"design\":\"Paste\uc5d0 \ub20c\ub9b0 \uc790\uad6d\uc774 \uc788\ub294\uc9c0(\uc788\uc73c\uba74 H3) ",
-"\u2192 \uc9d1\uae30 \uc2e4\ud328 \uae30\ub85d(\ub9ce\uc73c\uba74 H1, \uc815\uc0c1\uc774\uba74 H2). \uc0ac\ub77c\uc9c4 \ubd80\ud488\uc774 \uc5b4\ub514 \uc788\ub294\uc9c0\ub3c4 \ud568\uaed8 \ucc3e\ub294\ub2e4.\",\"fillh\":1},\"d-nonwet\":{\"q\"",
-":\"Fillet\uc774 \uc791\uc740 \ubd80\ud488\uc774 \uc788\uc5b4 Paste\ub97c \ub298\ub838\uc9c0\ub9cc \uadf8\ub300\ub85c\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \ud55c MLCC Lot\uc5d0\uc11c\ub9cc \ub098\uc634\",\"list\":[",
-"{\"id\":\"H1\",\"t\":\"\ubd80\ud488 \ub2e8\uc790\uac00 \uc798 \uc548 \uc816\uc74c\",\"lv\":3,\"claim\":\"\uadf8 Lot\uc758 \ub2e8\uc790 \ud45c\uba74\uc774 \uc0b0\ud654\ub3fc \uc194\ub354\uac00 \ud0c0\uace0 \uc624\ub974\uc9c0 \ubabb\ud55c\ub2e4.",
-"\",\"path\":[\"mlcc-termination\",\"wetting\",\"d-nonwet\"],\"plus\":[\"\ud55c \ubd80\ud488 Lot\uc5d0\uc11c\ub9cc \ub098\uc628 \uc810, Pa",
-"ste\ub97c \ub298\ub824\ub3c4 \uadf8\ub300\ub85c\uc778 \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"\ub2e4\ub978 \ubd80\ud488 Lot\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Pad \ucabd\uc740 \uc798 \uc816\uace0 \ub2e8\uc790 \ucabd\ub9cc \uc548",
-" \uc816\uc5b4 \uc788\ub2e4.\",\"tests\":[[\"wetting-balance\",\"\ub450 \ubd80\ud488 Lot\uc758 \uc816\uc74c \uc2dc\uac04\"],[\"sem-eds\",\"\uc548 \uc816\uc740 \ub2e8\uc790 \ud45c\uba74\"]",
-"],\"verify\":\"\uac19\uc740 Strip\uc5d0 \ub450 \ubd80\ud488 Lot\uc744 \uc11e\uc5b4 \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"Pad \ud45c\uba74 \uc5f4\ud654\",\"lv\":2,\"claim",
-"\":\"OSP\uac00 \uad7d\uae30\ub098 \ub300\uae30\ub85c \uc0c1\ud574 Pad \ucabd\uc774 \uc548 \uc816\ub294\ub2e4.\",\"path\":[\"surface-finish\",\"q-time\",\"d-nonwet\"],",
-"\"plus\":[\"OSP\ub294 \uc5f4 \uc774\ub825\uacfc \uad7d\uae30\uc5d0 \uc57d\ud558\ub2e4(#26)\"],\"minus\":[\"\ubd80\ud488 Lot\uc744 \ubc14\uafb8\uba74 \uc0ac\ub77c\uc9c0\ub294 \uacbd\uc6b0 \uc544\ub2c8\ub2e4\"],\"sig\":\"Pa",
-"d \ucabd\uc774 \uc548 \uc816\uc5b4 \uc788\uace0 \uae30\ud310 Lot\u00b7\ub300\uae30 \uc2dc\uac04\uc744 \ub530\ub77c\uac04\ub2e4.\",\"tests\":[[\"cross-section\",\"\uc548 \uc816\uc740 \ucabd\uc774 Pad\uc778\uc9c0 \ub2e8\uc790\uc778\uc9c0\"",
-"],[\"sem-eds\",\"Pad \ud45c\uba74\"]],\"verify\":\"\ub9c9 \uac1c\ubd09\ud55c \uae30\ud310\uacfc \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"Soak\uc5d0\uc11c Flux\uac00 \uba3c\uc800",
-" \uc18c\uc9c4\",\"lv\":1,\"claim\":\"Soak\uc774 \uae38\uc5b4 \ub179\uae30 \uc804\uc5d0 Flux \ud65c\uc131\uc774 \ubc14\ub2e5\ub0ac\ub2e4.\",\"path\":[\"p-soak\",\"flux\",\"d-n",
-"onwet\"],\"plus\":[\"Soak\uc774 \uc9c0\ub098\uce58\uba74 \ud65c\uc131\uc774 \ubbf8\ub9ac \ubc14\ub2e5\ub09c\ub2e4(#10)\"],\"minus\":[\"\ud55c \ubd80\ud488 Lot\uc5d0\uc11c\ub9cc\uc774\uba74 \uc57d\ud558\ub2e4\"],\"si",
-"g\":\"\uc5ec\ub7ec \ubd80\ud488\uc5d0\uc11c \uace0\ub974\uac8c \ub098\uc624\uace0 Soak\uc744 \uc904\uc774\uba74 \uc88b\uc544\uc9c4\ub2e4.\",\"tests\":[[\"profiler\",\"\uc2e4\uc81c Soak \uc2dc\uac04\"]],\"verify",
-"\":\"Soak\ub9cc \uc904\uc778 \ube44\uad50\"}],\"design\":\"\uc548 \uc816\uc740 \ucabd\uc774 \ub2e8\uc790\uc778\uc9c0(H1) Pad\uc778\uc9c0(H2)\ubd80\ud130 \ub2e8\uba74\uc73c\ub85c \ud655\uc778 \u2192 \uc5ec\ub7ec \ubd80\ud488\uc5d0 \uace0\ub974\uba74 H3",
-". Paste \uc591\ubd80\ud130 \ub298\ub9ac\uba74 Bridge\ub9cc \ub298 \uc218 \uc788\ub2e4(\uc870\uc0ac \uc815\ub9ac Solderability).\",\"fillh\":1},\"d-void\":{\"q\":\"",
-"Paste\ub97c \ubc14\uafbc \ub4a4 X-ray Void\uc728\uc774 \uc62c\ub77c\uac14\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 Profile\uc740 \uc774\uc804 Paste \uac83 \uadf8\ub300\ub85c\",\"list\":[",
-"{\"id\":\"H1\",\"t\":\"Profile\uc774 \uc0c8 Paste\uc640 \ub9de\uc9c0 \uc54a\uc74c\",\"lv\":3,\"claim\":\"\uc6a9\uc81c\uac00 \ub2e4 \ub0a0\uc544\uac00\uae30 \uc804\uc5d0 \ub179\uc544 \uac00\uc2a4\uac00 \uac07\ud614",
-"\ub2e4.\",\"path\":[\"p-soak\",\"p-tal\",\"d-void\"],\"plus\":[\"Paste\ub9cc \ubc14\uafb8\uace0 Profile\uc740 \uadf8\ub300\ub85c\uc778 \uc810\uacfc \ub9de\ub294\ub2e4\"",
-",\"\uae34 Soak\uc640 \uc9e7\uc740 TAL\uc5d0\uc11c Void\uac00 \uc904\uc5c8\ub2e4\ub294 \uacb0\uacfc\uac00 \uc788\ub2e4(#8)\"],\"minus\":[\"Soak\uc744 \ubc14\uafd4\ub3c4 \uadf8\ub300\ub85c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":",
-"\"Soak\uc744 \ub298\ub9ac\uba74 \uc904\uace0, \ubaa8\ub4e0 \ubd80\ud488\uc5d0\uc11c \uace0\ub974\uac8c \uc62c\ub77c\uac14\ub2e4.\",\"tests\":[[\"xray\",\"Profile \uc870\uac74\ubcc4 Void\uc728\"]],\"verify",
-"\":\"Soak \ub450\uc138 \uc218\uc900\uc73c\ub85c \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"\uae30\ud310\u00b7Paste\uc758 \uc218\ubd84\",\"lv\":2,\"claim\":\"\uae30\ud310\uc774\ub098 Paste\uc5d0 \ub4e0",
-" \uc218\ubd84\uc774 \uc99d\uae30\uac00 \ub418\uc5b4 \uac07\ud614\ub2e4.\",\"path\":[\"moisture-bake\",\"d-void\"],\"plus\":[\"\uc2b5\ud55c \ub0a0\uc774\ub098 \ub300\uae30\uac00 \uae34 \uae30\ud310\uc5d0 \ubab0\ub9ac",
-"\uba74 \ub9de\ub2e4\"],\"minus\":[\"Bake\ud55c \uae30\ud310\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uad7d\uae30\ub97c \ud55c \uae30\ud310\uc5d0\uc11c \uc904\uc5b4\ub4e0\ub2e4.\",\"tests\":[[\"xray\",\"",
-"\uad7d\uae30 \uc720\ubb34\ubcc4 Void\uc728\"]],\"verify\":\"\uad7d\uae30\ud55c \uae30\ud310\uacfc \ube44\uad50\"},{\"id\":\"H3\",\"t\":\"Pad\uac00 \ub35c \uc816\uc5b4 \uac00\uc2a4\uac00 \uac78\ub9bc\",\"lv\":1,",
-"\"claim\":\"\uc816\uc9c0 \uc54a\uc740 \uc790\ub9ac\uc5d0 \ubc29\uc6b8\uc774 \ubd99\uc5b4 \ub0a8\uc558\ub2e4.\",\"path\":[\"wetting\",\"d-void\"],\"plus\":[\"\uc816\uc9c0 \uc54a\uc740 \uacf3\uc5d0 \ubc29\uc6b8",
-"\uc774 \ubd99\uc5b4 \ub0a8\uc744 \uc218 \uc788\ub2e4(#8)\"],\"minus\":[\"Void\uac00 \uc194\ub354 \uc548\ucabd\uc5d0 \uace0\ub974\uac8c \uc788\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Void\uac00 Pad \uacc4\uba74\uc5d0 \ubd99\uc5b4 ",
-"\uc788\ub2e4.\",\"tests\":[[\"cross-section\",\"Void \uc704\uce58\uc640 \uacc4\uba74\"]],\"verify\":\"Void\uac00 \ud070 \uc790\ub9ac \ub2e8\uba74\"}],\"desig",
-"n\":\"\uac19\uc740 \uae30\ud310\uc5d0 \ub450 Paste\ub97c \ub098\ub220 \ube44\uad50\ud574 Paste \ud0d3\uc778\uc9c0 \ud655\uc815 \u2192 Soak \ube44\uad50(H1) \u2192 \uad7d\uae30 \ube44\uad50(H2) \u2192 \ub2e8\uba74 \uc704\uce58(H3)\",\"",
-"fillh\":1},\"d-graping\":{\"q\":\"\uac00\uc7a5 \uc791\uc740 \ubd80\ud488 Pad\uc758 \uc194\ub354\uac00 \ud3ec\ub3c4\uc1a1\uc774\ucc98\ub7fc \uac70\uce60\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 Soak\uc744 ",
-"\uae38\uac8c \ubc14\uafbc \ub4a4, \ud070 \ubd80\ud488\uc740 \uc815\uc0c1\",\"list\":[{\"id\":\"H1\",\"t\":\"\uc791\uc740 Paste\uac00 \uc0b0\ud654\ub428\",\"lv\":3,\"claim\":\"Soak\uc774 ",
-"\uae38\uc5b4\uc838 \ud45c\uba74\uc801\uc774 \ud070 \uc791\uc740 Paste\uc758 \uac89 \uc54c\uac31\uc774\uac00 \uc0b0\ud654\ub418\uace0 Flux\uac00 \ubaa8\uc790\ub790\ub2e4.\",\"path\":[\"p-soak\",\"oxide-removal\",\"",
-"d-graping\"],\"plus\":[\"\uc791\uc740 \ubd80\ud488\uc5d0\uc11c\ub9cc, Soak\uc744 \ub298\ub9b0 \ub4a4 \ub098\uc628 \uc810\uacfc \ub9de\ub294\ub2e4\",\"\uc0b0\ud654\ub41c \uaecd\uc9c8\uc774 \ub179\uc740 \ub4a4\uc5d0\ub3c4 \uc54c\uac31\uc774 \ubaa8\uc591\uc744 \uc9c0\ud0a8\ub2e4",
-"(#19)\"],\"minus\":[\"\ud070 \ubd80\ud488\uc5d0\uc11c\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Soak\uc744 \ub418\ub3cc\ub9ac\uba74 \uc0ac\ub77c\uc9c4\ub2e4.\",\"tests\":[[\"optical-",
-"microscope\",\"Pad \ud06c\uae30\ubcc4 \ud45c\uba74\"],[\"profiler\",\"\uc2e4\uc81c Soak \uc2dc\uac04\u00b7\uc628\ub3c4\"]],\"verify\":\"Soak \uae38\uc774\ub9cc \ubc14\uafd4 \ube44\uad50",
-"\"},{\"id\":\"H2\",\"t\":\"\uc5f4\uc774 \ubaa8\uc790\ub780 \ub0c9\ub55c\",\"lv\":2,\"claim\":\"\uadf8 \uc790\ub9ac\uac00 \ucda9\ubd84\ud788 \ub370\uc6cc\uc9c0\uc9c0 \uc54a\uc544 \ub35c \ub179\uc558\ub2e4.\",\"path\":[",
-"\"p-peak\",\"thermal-mass\",\"d-graping\"],\"plus\":[\"\uac89\ubaa8\uc2b5\uc774 \ube44\uc2b7\ud574 \ud5f7\uac08\ub9ac\uae30 \uc27d\ub2e4\"],\"minus\":[\"\uadf8 \uc790\ub9ac ",
-"\uc628\ub3c4\uac00 \ucda9\ubd84\ud558\uba74 Graping \ucabd\uc774\ub2e4(#19)\"],\"sig\":\"\uc5f4\uc774 \ub2a6\uac8c \ub4dc\ub294 \uc790\ub9ac\uc758 \ud070 \ubd80\ud488\ub3c4 \ud568\uaed8 \uac70\uce60\ub2e4.\",\"tests\":[[\"profil",
-"er\",\"\ubb38\uc81c \uc790\ub9ac Peak\u00b7TAL \uc2e4\uce21\"],[\"cross-section\",\"\uc548\ucabd\uae4c\uc9c0 \ub179\uc558\ub294\uc9c0\"]],\"verify\":\"\ubb38\uc81c \uc790\ub9ac\uc5d0 \uc5f4\uc804\ub300\ub97c \ubd99\uc5ec",
-" \ud655\uc778\"},{\"id\":\"H3\",\"t\":\"Paste\uac00 \uc624\ub798\ub428\",\"lv\":1,\"claim\":\"\ubd84\ub9d0\uc774 \uc0b0\ud654\ub418\uac70\ub098 Flux\uac00 \uc57d\ud574\uc9c4 Paste\ub2e4.\",\"",
-"path\":[\"paste-handling\",\"powder-type\",\"d-graping\"],\"plus\":[\"Paste Lot\uc774\ub098 \uc0ac\uc6a9 \uc2dc\uac04\uc744 \ub530",
-"\ub77c\uac00\uba74 \ub9de\ub2e4\"],\"minus\":[\"\uc0c8 Paste\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc0c8 Paste\ub85c \ubc14\uafb8\uba74 \uc0ac\ub77c\uc9c4\ub2e4.\",\"tests\":[[\"opti",
-"cal-microscope\",\"\uc0c8 Paste\uc640 \ube44\uad50\"]],\"verify\":\"\uac19\uc740 Profile\uc5d0\uc11c \uc0c8 Paste \ube44\uad50\"}],\"design\":\"\ubb38",
-"\uc81c \uc790\ub9ac \uc628\ub3c4 \uc2e4\uce21\uc73c\ub85c \ub0c9\ub55c\ubd80\ud130 \uc9c0\uc6c0(H2) \u2192 Soak \ube44\uad50(H1) \u2192 \uc0c8 Paste(H3)\",\"fillh\":1},\"d-residue\":{\"q",
-"\":\"\ubab0\ub529 \ub4a4 MLCC \ub458\ub808\uc5d0\uc11c \ubc15\ub9ac\uac00 \ubcf4\uc778\ub2e4. Flux \uc794\uc0ac \ud0d3\uc778\uac00?\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \ubb34\uc138\uc815 Paste, \ubab0\ub529 \uc804 \ud50c\ub77c\uc988\ub9c8 \uc788\uc74c\"",
-",\"list\":[{\"id\":\"H1\",\"t\":\"\ubd80\ud488 \ub458\ub808\uc5d0 \ub0a8\uc740 Flux \uc794\uc0ac\",\"lv\":3,\"claim\":\"MLCC \uc544\ub798\u00b7\ub458\ub808\uc758 \uc794\uc0ac\uac00 \ubab0\ub529 \uc7ac",
-"\ub8cc\uac00 \ubd99\ub294 \uac83\uc744 \ub9c9\uc558\ub2e4.\",\"path\":[\"flux\",\"plasma-clean\",\"d-residue\"],\"plus\":[\"\ubc15\ub9ac\uac00 \ubd80\ud488 \ub458\ub808\uc5d0 \ubab0\ub9b0",
-" \uc810\uacfc \ub9de\ub294\ub2e4\",\"\uacf5\uc815 \uc9c0\uc2dd: \uc794\uc0ac\uac00 \ubab0\ub529 \ubc00\ucc29\uc744 \ubc29\ud574\ud560 \uc218 \uc788\ub2e4 [\ucd94\ub860]\"],\"minus\":[\"\uc794\uc0ac\uac00 \uc5c6\ub294 \uc790\ub9ac\ub3c4 \ubc15\ub9ac\ub418\uba74 \uc57d\ud558\ub2e4\"],\"sig",
-"\":\"\ubc15\ub9ac \uc790\ub9ac\uc640 Reflow \ub4a4 \uc794\uc0ac \uc790\ub9ac\uac00 \uacb9\uce5c\ub2e4.\",\"tests\":[[\"optical-microscope\",\"Reflow \ub4a4 \uc794\uc0ac Map\"",
-"],[\"cross-section\",\"\ubc8c\uc5b4\uc9c4 \uba74\uc5d0 \uc794\uc0ac\uac00 \uc788\ub294\uc9c0\"]],\"verify\":\"\uc138\uc815\ud55c Strip\uacfc \ub098\ub780\ud788 \ubab0\ub529\ud574 \ube44\uad50\"},{\"id\":\"H",
-"2\",\"t\":\"Oven\uc5d0\uc11c \ub5a8\uc5b4\uc9c4 \uc751\ucd95\ubb3c\",\"lv\":2,\"claim\":\"Oven\uc5d0 \uc313\uc778 Flux\uac00 \ubc29\uc6b8\ub85c \ub5a8\uc5b4\uc838 Strip\uc744 \uc624\uc5fc\uc2dc\ucf30\ub2e4.\",\"p",
-"ath\":[\"reflow-oven\",\"d-residue\"],\"plus\":[\"\ubd80\ud488\uacfc \uad00\uacc4\uc5c6\ub294 \uc790\ub9ac\uc5d0\ub3c4 \uc790\uad6d\uc774 \uc788\uc73c\uba74 \ub9de\ub2e4\"],\"minus\":[\"\ubd80",
-"\ud488 \ub458\ub808\uc5d0\ub9cc \uc788\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc790\uad6d\uc774 \ubd80\ud488\uacfc \uad00\uacc4\uc5c6\uc774 \ubc29\uc6b8 \ubaa8\uc591\uc73c\ub85c \ub4dc\ubb38\ub4dc\ubb38 \uc788\ub2e4.\",\"tests\":[[\"optical-micros",
-"cope\",\"\uc790\uad6d \ubaa8\uc591\uacfc \uc704\uce58\"],[\"sem-eds\",\"\uc790\uad6d \uc131\ubd84\"]],\"verify\":\"Oven \uccad\uc18c \uc804\ud6c4 \ube44\uad50\"},{\"id\":\"H3\",\"t\"",
-":\"\ud50c\ub77c\uc988\ub9c8\uac00 \uc57d\ud574\uc9d0\",\"lv\":2,\"claim\":\"\uc794\uc0ac \uc591\uc740 \uac19\uc740\ub370 \ud50c\ub77c\uc988\ub9c8 \uc138\uc815\uc774 \ub35c \ub410\ub2e4.\",\"path\":[\"plasma-clean\",\"d",
-"-residue\"],\"plus\":[\"\ubc15\ub9ac\uac00 \ud2b9\uc815 \ub0a0\uc9dc\u00b7\uc124\ube44\uc5d0\uc11c \ub298\uc5c8\ub2e4\uba74 \ub9de\ub2e4\"],\"minus\":[\"\ud50c\ub77c\uc988\ub9c8 \uc870\uac74\u00b7\uc124\ube44\uac00 \uadf8\ub300\ub85c\uba74 \uc57d\ud558\ub2e4\"],\"s",
-"ig\":\"\ud50c\ub77c\uc988\ub9c8 \uc124\ube44\ub098 Strip \uc790\ub9ac\uc5d0 \ub530\ub77c \ubc15\ub9ac\uac00 \ub2ec\ub77c\uc9c4\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\ud50c\ub77c\uc988\ub9c8 \ub4a4 \uc794\uc0ac\"",
-"]],\"verify\":\"\ud50c\ub77c\uc988\ub9c8 \ub4a4 \ubb3c\ubc29\uc6b8\uc774 \ud37c\uc9c0\ub294 \uc815\ub3c4 \ube44\uad50\"}],\"design\":\"\uc794\uc0ac \uc790\ub9ac\uc640 \ubc15\ub9ac \uc790\ub9ac \uacb9\uce58\uae30(\uacb9\uce58\uba74 H1, \ubc29\uc6b8 \ubaa8\uc591\uc774\uba74",
-" H2) \u2192 \ud50c\ub77c\uc988\ub9c8 \uc124\ube44\ubcc4 \ube44\uad50(H3)\",\"fillh\":1},\"d-handling\":{\"q\":\"Strip \uc544\ub7ab\uba74 Ball Land\uc5d0 \uac19\uc740 \uac04\uaca9",
-"\uc73c\ub85c \ucc0d\ud798\uc774 \uc788\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \ub4a4 SBA \uacf5\uc815\uc5d0\uc11c \ucc98\uc74c \ubc1c\uacac\",\"list\":[{\"id\":\"H1\",\"t\":\"\uc778\uc1c4 \ubc1b\uce68 Block",
-"\uc5d0 \uc774\ubb3c\",\"lv\":3,\"claim\":\"Support Block \uc704\uc5d0 \uad73\uc740 Paste\ub098 \uc774\ubb3c\uc774 \uc788\uc5b4 \ub204\ub97c \ub54c\ub9c8\ub2e4 \ucc0d\ud614\ub2e4.\",\"path\":[\"p-",
-"support\",\"d-handling\"],\"plus\":[\"\uac19\uc740 \uac04\uaca9 \ubc18\ubcf5\uacfc \ub9de\ub294\ub2e4\",\"\uacf5\uc815 \uc9c0\uc2dd: Block \uc774\ubb3c\uc740 Ball Land \ucc0d\ud798\uc73c\ub85c ",
-"\uc774\uc5b4\uc9c4\ub2e4\"],\"minus\":[\"\ucc0d\ud78c \uc790\ub9ac\uac00 Block\uacfc \uacb9\uce58\uc9c0 \uc54a\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\ucc0d\ud78c \uc790\ub9ac\uac00 \ubc1b\uce68 Block \uc704\uce58\uc640 \uacb9\uce58\uace0, Str",
-"ip\ub9c8\ub2e4 \uac19\uc740 \uc790\ub9ac\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\ucc0d\ud78c \ubaa8\uc591\u00b7\uae4a\uc774\uc640 Block \uc704 \uc774\ubb3c\"]],\"verify\":\"",
-"Block \uccad\uc18c \uc804\ud6c4 Strip \uc544\ub7ab\uba74 \ube44\uad50\"},{\"id\":\"H2\",\"t\":\"Rail\u00b7Slot\uc5d0 \uac78\ub9bc\",\"lv\":2,\"claim\":\"Unload",
-"er Slot\uc774\ub098 Rail \ub192\uc774\uac00 \ub9de\uc9c0 \uc54a\uc544 \uac00\uc7a5\uc790\ub9ac\uac00 \uae01\ud614\ub2e4.\",\"path\":[\"unloader\",\"d-handling\"],\"plus\":[\"\uc790",
-"\uad6d\uc774 Strip \uac00\uc7a5\uc790\ub9ac\uc5d0 \uc788\uc73c\uba74 \ub9de\ub2e4\"],\"minus\":[\"\uc548\ucabd Ball Land\ub9cc \ucc0d\ud614\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\uc790\uad6d\uc774 \uac00\uc7a5\uc790\ub9ac\uc5d0 \uc9c4\ud589 \ubc29",
-"\ud5a5\uc73c\ub85c \uae38\uac8c \uc788\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\uc790\uad6d \ubc29\ud5a5\uacfc \uae38\uc774\"]],\"verify\":\"Slot \ub192\uc774 \ud655\uc778\"},",
-"{\"id\":\"H3\",\"t\":\"SMT \ubc16\uc5d0\uc11c \uc0dd\uae40\",\"lv\":1,\"claim\":\"SMT \uc804 \uc785\uace0\ub098 SMT \ub4a4 \uacf5\uc815\uc5d0\uc11c \ucc0d\ud614\ub2e4.\",\"path\":[\"",
-"substrate-fab\",\"d-handling\"],\"plus\":[\"SMT \uc804 \uae30\ud310\uc5d0\ub3c4 \uc788\uc73c\uba74 \ub9de\ub2e4\"],\"minus\":[\"SMT \uc9c1\ud6c4 \ucc98\uc74c \ubcf4\uc774",
-"\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\ud22c\uc785 \uc804 \uae30\ud310 \uc544\ub7ab\uba74\uc5d0\uc11c\ub3c4 \uac19\uc740 \uc790\uad6d\uc774 \ubcf4\uc778\ub2e4.\",\"tests\":[[\"optical-microscope\",\"\ud22c\uc785 \uc804 ",
-"\uae30\ud310 \uc544\ub7ab\uba74\"]],\"verify\":\"\ud22c\uc785 \uc804\u00b7SMT \uc9c1\ud6c4 \uc544\ub7ab\uba74 \ucd2c\uc601\"}],\"design\":\"\ud22c\uc785 \uc804\uacfc SMT \uc9c1\ud6c4 \uc544\ub7ab\uba74\uc744 \ube44\uad50\ud574 \uc5b4\ub290 \uad6c\uac04\uc778",
-"\uc9c0 \ud655\uc815(H3) \u2192 \uc790\uad6d \uc790\ub9ac\ub97c \uc124\ube44 \uc811\ucd09 \uc790\ub9ac\uc640 \uacb9\uce58\uae30(Block = H1, Rail = H2)\",\"fillh\":1},\"d-wrong-part",
-"\":{\"q\":\"\uc804\uae30 \uc2dc\ud5d8\uc5d0\uc11c \ud55c \uc790\ub9ac\uc758 \uc6a9\ub7c9 \uac12\uc774 \ubaa8\ub450 \ub2e4\ub974\uac8c \ub098\uc654\ub2e4.\",\"ctx\":\"\uac00\uc0c1 \uc0ac\ub840 \u00b7 \uc678\uad00\u00b7AOI\ub294 \uc815\uc0c1, \uad50\ub300 \ub54c Reel\uc744 \ubc14",
-"\uafe8\uc74c\",\"list\":[{\"id\":\"H1\",\"t\":\"\ub2e4\ub978 Reel\uc744 \uaf42\uc74c\",\"lv\":3,\"claim\":\"\ud06c\uae30\uac00 \uac19\uc740 \ub2e4\ub978 \uac12 Reel\uc744 \uac19\uc740 Fe",
-"eder\uc5d0 \uac78\uc5c8\ub2e4.\",\"path\":[\"cause-feeder\",\"d-wrong-part\"],\"plus\":[\"Reel\uc744 \ubc14\uafbc \ub4a4\ub77c\ub294 \uc810, \uc678\uad00\uc774 ",
-"\uc815\uc0c1\uc778 \uc810\uacfc \ub9de\ub294\ub2e4\"],\"minus\":[\"\ubc14\uafb8\uae30 \uc804 Strip\ub3c4 \uac19\uc73c\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"Reel\uc744 \ubc14\uafbc \uc2dc\uac01\ubd80\ud130 \uadf8 Feeder\uac00 \ub9e1\uc740 ",
-"\ubaa8\ub4e0 \uc790\ub9ac\uc758 \uac12\uc774 \ud2c0\ub9ac\ub2e4.\",\"tests\":[[\"aoi\",\"\ubd80\ud488 \ud06c\uae30\u00b7\ub192\uc774 \ucc28\uc774(\ud06c\uae30\uac00 \ub2e4\ub97c \ub54c\ub9cc)\"]],\"verify\":\"Reel \uad50\uccb4 \uae30\ub85d\uacfc",
-" \ubd88\ub7c9 \uc2dc\uc791 Strip \ub300\uc870, \ub0a8\uc740 Reel \uc2e4\uce21\"},{\"id\":\"H2\",\"t\":\"Program\uacfc Feeder \ubc30\uce58\uac00 \ub2e4\ub984\",\"lv\":2,\"cl",
-"aim\":\"Program \ud310\uacfc Feeder \ubc30\uce58\ud45c \ud310\uc774 \ub2ec\ub77c \uc790\ub9ac\uac00 \ub4a4\ubc14\ub00c\uc5c8\ub2e4.\",\"path\":[\"cause-recipe\",\"d-wrong-pa",
-"rt\"],\"plus\":[\"\uae30\uc885\uc744 \ubc14\uafbc \uccab Strip\ubd80\ud130 \ud2c0\ub9ac\uba74 \ub9de\ub2e4\"],\"minus\":[\"Reel\uc744 \ubc14\uafbc \ub4a4\ubd80\ud130\uba74 \uc544\ub2c8\ub2e4\"],\"sig\":\"\ub450 \uc790",
-"\ub9ac\uc758 \uac12\uc774 \uc11c\ub85c \ubc14\ub00c\uc5b4 \uc788\ub2e4.\",\"tests\":[[\"aoi\",\"\uc790\ub9ac\ubcc4 \ubd80\ud488 \ud06c\uae30\"]],\"verify\":\"BOM\u00b7Program\u00b7Feeder \ubc30\uce58\ud45c",
-"\uc758 \ud310 \ubc88\ud638 \ub300\uc870\"},{\"id\":\"H3\",\"t\":\"Reel \ud45c\uc2dc\uc640 \ub0b4\uc6a9\ubb3c\uc774 \ub2e4\ub984\",\"lv\":1,\"claim\":\"\uacf5\uae09\ucc98\ub098 \uc18c\ubd84 \uacfc\uc815\uc5d0\uc11c \ud45c\uc2dc\uac00 \uc798",
-"\ubabb \ubd99\uc5c8\ub2e4.\",\"path\":[\"cause-material\",\"d-wrong-part\"],\"plus\":[\"\uad50\uccb4 \uae30\ub85d\uacfc \ud45c\uc2dc\uac00 \ubaa8\ub450 \ub9de\uc73c\uba74 \uc758\uc2ec\ud55c\ub2e4",
-"\"],\"minus\":[\"\ud45c\uc2dc\ubd80\ud130 \ud2c0\ub838\uc73c\uba74 H1\uc774\ub2e4\"],\"sig\":\"Reel \ud45c\uc2dc\ub294 \ub9de\ub294\ub370 \ubd80\ud488 \uc2e4\uce21\uac12\uc774 \ub2e4\ub974\ub2e4.\",\"tests\":[[\"sem-e",
-"ds\",\"\ubd80\ud488 \uad6c\uc131 \ucc28\uc774(\ud544\uc694\ud560 \ub54c)\"]],\"verify\":\"\uac19\uc740 Reel \ubd80\ud488\uc758 \uc6a9\ub7c9 \uc2e4\uce21\"}],\"design\":\"\uc5b8\uc81c\ubd80\ud130 \ud2c0\ub838\ub294\uc9c0(Reel ",
-"\uad50\uccb4 \ub4a4 = H1, \uae30\uc885 \ubcc0\uacbd \uccab Strip = H2) \u2192 \ud45c\uc2dc\uc640 \uc2e4\uce21\uc774 \ub2e4\ub974\uba74 H3. \ubc94\uc704\ub294 \ubc14\ub010 \uc2dc\uc810\ubd80\ud130 \uadf8 Feeder\uac00 \ub9e1\uc740 \ubaa8\ub4e0 \uc790\ub9ac\ub2e4",
-".\",\"fillh\":1}}}"]
-</script>
-
 
 
 <script data-main>
-window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4\uad6c","leaf":"\uc9c4\ub2e8 \ub3c4\uad6c","ver":"0.1","back":"#/smt/defect/t","keys":[],"hub":"../../index.html","gb":"2.8.0","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line":"#d9dee5"
-,"accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220","accent-bg"
-:"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink":"#6a7489"
-,"err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000","top":"#000000"
-,"topink":"#ffffff"},"mono-lo":{"bg":"#efefef","card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink":"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper":{"bg":"#f6f0e4"
-,"card":"#fffaf0","ink":"#3b3226","muted":"#66584a","line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top":"#efe4cf","topink":"#3b3226"},"forest":{"bg":"#f1f6f2","card":"#ffffff","ink":"#1e2b22","muted":
-"#4b5d50","line":"#cfe0d4","accent":"#2a7348","accent-ink":"#ffffff","accent-bg":"#e0efe5","off":"#e8f0ea","offink":"#6c7d70","err":"#b3261e","ok":"#2a7348","top":"#2a7348","topink":"#ffffff"},"night":{"bg":"#0f1a2b","card":"#16233a","ink":"#dbe4f3","muted":"#9fb0c8","line":"#2a3a55","accent":"#f0b429"
-,"accent-ink":"#1a1300","accent-bg":"#2a3550","off":"#1b2a44","offink":"#7d8ea8","err":"#f2b8b5","ok":"#7fd39a","top":"#16233a","topink":"#dbe4f3"}},"nav":{"p":"smt","P":"SMT","menu":"defect","mname":"\ubd88\ub7c9 \ubd84\uc11d","menus":[["concept","\uacf5\uc815 \uc0c1\uc138 Step","Process"],["atlas",
-"\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","Process"],["equipment","\uc124\ube44","Equipment"],["tools","Tool","Equipment"],["newcheck","\uc2e0\uc81c\ud488 \uc810\uac80","Product"],["material","\uc18c\uc7ac","Material"],["report","MTS Report","Data Analysis"],["warp","Expanding / Warpage","Data Analysis"
+window.PGB_APP = {"path":"SMT \u203a Product \u203a \uc2e0\uc81c\ud488 \uc810\uac80","leaf":"\uc2e0\uc81c\ud488 \uc810\uac80","ver":"0.2","back":"#/smt/newcheck","keys":[],"hub":"../../index.html","gb":"2.9.1","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line"
+:"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220"
+,"accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink"
+:"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000"
+,"top":"#000000","topink":"#ffffff"},"mono-lo":{"bg":"#efefef","card":"#fafafa","ink":"#333333","muted":"#555555","line":"#d0d0d0","accent":"#4d4d4d","accent-ink":"#ffffff","accent-bg":"#e2e2e2","off":"#e8e8e8","offink":"#6e6e6e","err":"#7a2a2a","ok":"#2f5f3a","top":"#e4e4e4","topink":"#333333"},"paper"
+:{"bg":"#f6f0e4","card":"#fffaf0","ink":"#3b3226","muted":"#66584a","line":"#e0d4bd","accent":"#8f5426","accent-ink":"#ffffff","accent-bg":"#f3e3cf","off":"#efe6d4","offink":"#857762","err":"#a3261e","ok":"#3d6b2f","top":"#efe4cf","topink":"#3b3226"},"forest":{"bg":"#f1f6f2","card":"#ffffff","ink":"#1e2b22"
+,"muted":"#4b5d50","line":"#cfe0d4","accent":"#2a7348","accent-ink":"#ffffff","accent-bg":"#e0efe5","off":"#e8f0ea","offink":"#6c7d70","err":"#b3261e","ok":"#2a7348","top":"#2a7348","topink":"#ffffff"},"night":{"bg":"#0f1a2b","card":"#16233a","ink":"#dbe4f3","muted":"#9fb0c8","line":"#2a3a55","accent"
+:"#f0b429","accent-ink":"#1a1300","accent-bg":"#2a3550","off":"#1b2a44","offink":"#7d8ea8","err":"#f2b8b5","ok":"#7fd39a","top":"#16233a","topink":"#dbe4f3"}},"nav":{"p":"smt","P":"SMT","menu":"newcheck","mname":"\uc2e0\uc81c\ud488 \uc810\uac80","menus":[["concept","\uacf5\uc815 \uc0c1\uc138 Step","Process"
+],["atlas","\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","Process"],["equipment","\uc124\ube44","Equipment"],["tools","Tool","Equipment"],["newcheck","\uc2e0\uc81c\ud488 \uc810\uac80","Product"],["material","\uc18c\uc7ac","Material"],["report","MTS Report","Data Analysis"],["warp","Expanding / Warpage","Data Analysis"
 ],["dbana","DB \ubd84\uc11d","Data Analysis"],["defect","\ubd88\ub7c9 \ubd84\uc11d","Failure Analysis"],["commonality","Commonality","Failure Analysis"],["ref","\ucc38\uace0\uc790\ub8cc","Reference"]],"com":[["product","\uc81c\ud488\uc815\ubcf4"],["eqp","\uc124\ube44"],["standard","\ud45c\uc900\uc815\ubcf4"
 ],["sop","SOP"],["term","\uc6a9\uc5b4 \uc0ac\uc804"],["refs","\ubb38\ud5cc"]],"procs":[["BL","Back Lap"],["SAW","Wafer Saw"],["SMT","MLCC SMT"],["DA","Die Attach"],["WB","Wire Bonding"],["FCM","Flip Chip Mount"],["UF","Under Fill"],["C-MD","Compression Mold"],["T-MD","Transfer Mold"],["MK","Marking"]
 ,["SBA","Solder Ball Attach"],["SS","Saw Sorter"],["SHD","EMI Shield"]],"groups":[["process","Process"],["equip","Equipment"],["product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"gall":[["process","Process"],["equip","Equipment"],[
-"product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"defect","gname":"Failure Analysis","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect"
-,"ref":"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138 Step","apps/smt/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/smt/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/common/mindmap.html?p=smt&solo=1&from=hub#mindmap"
-,"active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/smt/diag.html?m=atlas&solo=1&from=hub#flow","active"],["\uacf5\uc815 \ube44\uad50","#/smt/atlas/cmp","active"],["\uc5f0\uacc4","#/smt/atlas/link","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/smt/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4"
-,"#/smt/equipment","active"],["Contact Map","apps/smt/tools.html?from=hub#contact","active"]],"product":[["\uc2e0\uc81c\ud488 \uc810\uac80","#/smt/newcheck","active"],["Tombstone \uc704\ud5d8 \uacc4\uc0b0","apps/smt/diag.html?m=newcheck&from=hub#tomb","active"],["Area Ratio \u00b7 Stencil \ud310\uc815"
-,"apps/smt/diag.html?m=newcheck&from=hub#ar","active"]],"material":[["Material Information","#/smt/material","active"]],"data":[],"defect":[["\ubd88\ub7c9 \uc720\ud615","#/smt/defect","active"],["\uc601\ud5a5\uc778\uc790","#/smt/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/smt/defect/r","active"
-],["\ubd84\uc11d \uc124\ube44","#/smt/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/smt/defect/t","active"],["\uc790\uc8fc \ubb3b\ub294 \uc9c8\ubb38","#/smt/defect/q","active"],["Commonality","#/smt/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/smt/ref/std","active"],["SOP","#/smt/ref/sop"
-,"active"],["\uc571","#/smt/ref/apps","active"],["\ucc38\uace0\ubb38\ud5cc","#/smt/ref","active"]]}},"skin":"hub","home":"#/smt"};
+"product","Product"],["material","Material"],["data","Data Analysis"],["defect","Failure Analysis"],["ref","Reference"]],"group":"product","gname":"Product","mg":{"concept":"process","atlas":"process","newcheck":"product","equipment":"equip","report":"data","defect":"defect","commonality":"defect","ref"
+:"ref","tools":"equip","material":"material","warp":"data","dbana":"data"},"rows":{"process":[["\uacf5\uc815 \uc0c1\uc138 Step","apps/smt/concept.html?from=hub","active"],["\uc6d0\ub9ac \uba54\ucee4\ub2c8\uc998","#/smt/atlas","active"],["\ub9c8\uc778\ub4dc\ub9f5","apps/common/mindmap.html?p=smt&solo=1&from=hub#mindmap"
+,"active"],["\uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4","apps/common/mindmap.html?p=smt&solo=1&from=hub#mechanism","active"],["\uacf5\uc815 \ube44\uad50","#/smt/atlas/cmp","active"],["\uc5f0\uacc4","#/smt/atlas/link","active"],["Reflow Profile","apps/smt/reflow.html?solo=1&from=hub#profile","active"
+],["IMC Growth","apps/smt/reflow.html?solo=1&from=hub#imc","active"],["\uc6a9\uc5b4 \uc0ac\uc804","#/smt/atlas/term","active"]],"equip":[["\uc124\ube44 \uc815\ubcf4","#/smt/equipment","active"],["Contact Map","apps/smt/tools.html?from=hub#contact","active"]],"product":[["\uc2e0\uc81c\ud488 \uc810\uac80"
+,"#/smt/newcheck","active"],["Tombstone \uc704\ud5d8 \uacc4\uc0b0","apps/smt/diag.html?m=newcheck&from=hub#tomb","active"],["Area Ratio \u00b7 Stencil \ud310\uc815","apps/smt/diag.html?m=newcheck&from=hub#ar","active"]],"material":[["Material Information","#/smt/material","active"]],"data":[],"defect"
+:[["\ubd88\ub7c9 \uc720\ud615","#/smt/defect","active"],["\uc601\ud5a5\uc778\uc790","#/smt/defect/f","active"],["\uc5f0\uacb0\uad00\uacc4","#/smt/defect/r","active"],["\ubd84\uc11d \uc124\ube44","#/smt/defect/m","active"],["\uc9c4\ub2e8 \ub3c4\uad6c","#/smt/defect/t","active"],["\uc790\uc8fc \ubb3b\ub294 \uc9c8\ubb38"
+,"#/smt/defect/q","active"],["Commonality","#/smt/commonality","active"]],"ref":[["\ud45c\uc900\uc815\ubcf4","#/smt/ref/std","active"],["SOP","#/smt/ref/sop","active"],["\uc571","#/smt/ref/apps","active"],["\ucc38\uace0\ubb38\ud5cc","#/smt/ref","active"]]}},"skin":"hub","home":"#/smt"};
 // \uacb0\uacfc \uc22b\uc790\uc758 \uc18c\uc218\uc810 \uc790\ub9ac\uc218 (BK 2026-12-24): \uacc4\uc0b0 \uc571 \u00b7 Tool Kit \ud654\uba74\ub9c8\ub2e4 [\uc18c\uc218\uc810] \uace0\ub974\uae30. \uc774 PC \uc5d0 \ub0a8\ub294\ub2e4 (pgb.digits \uc758 app \uce78).
 // \uc790\ub3d9 = \uc571\uc774 \uac12 \ud06c\uae30\uc5d0 \ub9de\ucdb0 \uc815\ud55c \uc790\ub9ac\uc218. \ud45c\uc2dc\ub9cc \ubc14\uafb8\uace0, \ud310\uc815\uacfc \uacc4\uc0b0\uc740 \ub298 \ubc18\uc62c\ub9bc \uc804 \uac12\uc73c\ub85c \ud55c\ub2e4.
 (function () {
@@ -2255,7 +1450,8 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
     var id = b.getAttribute('data-ppt'), el = document.getElementById(id); if (!el) return;
     var card = b.closest('.card'), cap = card && card.querySelector('.cap span');
     var head = (document.title || '').split(' - ')[0].trim(), t = cap ? cap.textContent.trim() : '';
-    var title = head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
+    var pb = document.querySelector('button[data-png="' + id + '"][data-title]'); // \uc81c\ubaa9\uc744 \ub530\ub85c \uc801\uc740 \uadf8\ub9bc
+    var title = pb ? pb.getAttribute('data-title') : head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
     if (window.CK && window.CK.ppt) { window.CK.ppt(el, name, title); return; }
     if (/canvas/i.test(el.tagName)) { el.toBlob(function (bl) { window.PGB_PPT.fromPng(bl, { title: title, name: name, w: el.width, h: el.height }); }); return; }
     var root = document.documentElement, th = root.getAttribute('data-theme');
@@ -2310,15 +1506,16 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function fx(v, n) { return (+v).toFixed(n); }
-  var HUB = (window.PGB_APP && window.PGB_APP.hub) || '../../index.html';
 
   // ================= \ud0ed \u00b7 \uc8fc\uc18c =================
-  // #flow \u00b7 #flow/<\ubd88\ub7c9 id> \u00b7 #tomb \u00b7 #ar  (\uc8fc\uc18c \ud574\uc2dc\uc5d0 \uae30\ub85d \u2192 \ub4a4\ub85c = \ubc14\ub85c \uc804 \ud654\uba74)
-  var TABS = { flow: 'pFlow', tomb: 'pTomb', ar: 'pAr' };
-  var tab = 'flow';
+  // #tomb \u00b7 #ar  (\uc8fc\uc18c \ud574\uc2dc\uc5d0 \uae30\ub85d \u2192 \ub4a4\ub85c = \ubc14\ub85c \uc804 \ud654\uba74)
+  var TABS = { tomb: 'pTomb', ar: 'pAr' };
+  var tab = 'tomb';
   function parseHash() {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
-    return { tab: TABS[h[0]] ? h[0] : 'flow', arg: h.slice(1).join('/') };
+    // \uc61b \ud750\ub984\ub3c4 \uc8fc\uc18c\ub294 \uacf5\ud1b5 \ud750\ub984\ub3c4\ub85c \ubcf4\ub0b8\ub2e4
+    if (h[0] === 'flow') location.replace('../common/mindmap.html?p=smt#mechanism' + (h[1] ? '/' + encodeURIComponent(h[1]) : ''));
+    return { tab: TABS[h[0]] ? h[0] : 'tomb' };
   }
   function showTab(t) {
     tab = t;
@@ -2328,12 +1525,12 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
   function applyHash() {
     var r = parseHash();
     showTab(r.tab);
-    if (r.tab === 'flow') flowRoute(r.arg); else if (r.tab === 'tomb') drawTomb(); else drawAr();
+    if (r.tab === 'tomb') drawTomb(); else drawAr();
   }
   $('tabs').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-tab]'); if (!b) return;
     var t = b.getAttribute('data-tab');
-    if (t !== tab) location.hash = t === 'flow' && FL.def ? 'flow/' + FL.def : t;
+    if (t !== tab) location.hash = t;
   });
 
   // ================= PNG (\ubc30\uacbd \ube7c\uae30 \uc635\uc158) =================
@@ -2399,275 +1596,7 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
   var LV_AR = ['OK', '\uc8fc\uc758', 'NG'];
 
   // =====================================================================
-  // 1. \uba54\ucee4\ub2c8\uc998 \ud750\ub984\ub3c4
-  // =====================================================================
-  var K = null;
-  try {
-    var raw = JSON.parse(($('smt-know') || {}).textContent || 'null');
-    K = Array.isArray(raw) ? JSON.parse(raw.join('')) : raw;
-  } catch (e) { K = null; }
-  // \uc5f4 (SBA \ud750\ub984\ub3c4\uc640 \uac19\uc740 \uc21c\uc11c): \u2460 \uc6d0\uc778 \u2461 \uba54\ucee4\ub2c8\uc998 \u2462 \ubd88\ub7c9 \u2463 \uac80\ucd9c \u2464 \uc601\ud5a5
-  var COLS = [
-    ['\u2460 \uc6d0\uc778', '\ud30c\ub77c\ubbf8\ud130 \u00b7 \uc18c\uc7ac \u00b7 \uc124\uacc4 \u00b7 \uc124\ube44 \u00b7 \uc6b4\uc601'],
-    ['\u2461 \uba54\ucee4\ub2c8\uc998', '\uc6d0\ub9ac \u00b7 \ud604\uc0c1'],
-    ['\u2462 \ubd88\ub7c9', '\ubd88\ub7c9 \uac00\uc871\ubcc4'],
-    ['\u2463 \uac80\ucd9c', '\uac80\uc0ac \u00b7 \ubd84\uc11d'],
-    ['\u2464 \uc601\ud5a5', '\uc2e0\ub8b0\uc131 \u00b7 \ub4a4 \ubd88\ub7c9']
-  ];
-  var TYPE_GRP = { param: '\ud30c\ub77c\ubbf8\ud130 X', material: '\uc18c\uc7ac', design: '\uc124\uacc4', equipment: '\uc124\ube44', process: '\uacf5\uc815', ops: '\uc6b4\uc601', trend: '\ud2b8\ub80c\ub4dc', cause: '\uc6d0\uc778 \uccb4\uacc4', linked: '\uc5f0\uacc4 \uacf5\uc815', 'defect-up': '\uc55e \ubd88\ub7c9'
-, analysis: '\ubd84\uc11d', 'equipment-d': '\uac80\uc0ac \uc124\ube44', reliability: '\uc2e0\ub8b0\uc131', 'defect-down': '\ub4a4 \ubd88\ub7c9', concept: '\uc6d0\ub9ac \u00b7 \ud604\uc0c1' };
-  var KIND_KO = { cause: '\uc6d0\uc778', mech: '\uba54\ucee4\ub2c8\uc998', affect: '\uc601\ud5a5 \uc694\uc778', detect: '\uac80\ucd9c', impact: '\uc601\ud5a5', mitig: '\uc644\ud654', trade: '\ud2b8\ub808\uc774\ub4dc\uc624\ud504' };
-  var FL = { def: '', dir: SET.flDir || 'both', weak: !!SET.flWeak, fam: '', sel: '', q: '' };
-  function item(id) { return (K && K.items[id]) || { ko: id, type: '' }; }
-  function isDef(id) { return item(id).type === 'defect'; }
-  function weak(e) { var m = e[4] || {}; return m.acc === '\ub0ae\uc74c' || /\[\ucd94\ub860\]/.test(e[3] || ''); }
-  // \uad00\uacc4 \ud558\ub098 \u2192 [\uc67c\ucabd \uc5f4 \ud0a4, \uc624\ub978\ucabd \uc5f4 \ud0a4] (\uadf8\ub9bc\uc740 \ub298 \uc67c\ucabd \u2192 \uc624\ub978\ucabd)
-  function colOf(id, kind, side, focus) {
-    var t = item(id).type;
-    if (t === 'defect') {
-      if (focus && id !== focus) return side === 'src' ? 1 : 5;
-      return 3;
-    }
-    if (t === 'reliability') return 5;
-    if (kind === 'detect') return 4;
-    if (t === 'concept' || kind === 'mech') return 2;
-    return 1;
-  }
-  function grpOf(id, col) {
-    var t = item(id).type;
-    if (col === 1 && t === 'defect') return 'defect-up';
-    if (col === 5 && t === 'defect') return 'defect-down';
-    if (col === 4) return t === 'analysis' ? 'analysis' : 'equipment-d';
-    if (col === 2) return 'concept';
-    if (col === 3) return (K.fams[item(id).fam] || '\ubd88\ub7c9');
-    if (col === 5) return 'linked';
-    return TYPE_GRP[t] ? t : 'cause';
-  }
-  // \uadf8\ub9bc\uc5d0 \uc62c\ub9b4 \uad00\uacc4 (focus = \ubd88\ub7c9 \ud558\ub098\ub9cc \ubcfc \ub54c)
-  function graph(focus) {
-    var E = [], nodes = {}, defs = K.defects.slice();
-    var famDefs = FL.fam ? defs.filter(function (d) { var x = item(d); return x.fam === FL.fam || (x.fams || []).indexOf(FL.fam) >= 0; }) : defs;
-    var inDef = {};
-    (focus ? [focus] : famDefs).forEach(function (d) { inDef[d] = 1; });
-    function add(e, a, b) {
-      var ka = a[0] + ':' + a[1], kb = b[0] + ':' + b[1];
-      nodes[ka] = nodes[ka] || { key: ka, id: a[1], col: a[0] };
-      nodes[kb] = nodes[kb] || { key: kb, id: b[1], col: b[0] };
-      E.push({ a: ka, b: kb, e: e, kind: e[1], weak: weak(e) });
-    }
-    var mechConcepts = {};
-    K.edges.forEach(function (e) {
-      if (FL.weak && weak(e)) return;
-      var s = e[0], k = e[1], d = e[2];
-      if (!K.items[s] || !K.items[d]) return;
-      if (k === 'assoc' || k === 'analog') return;
-      if (inDef[d] && k !== 'impact') {
-        if (isDef(s) && !focus) return; // \ubd88\ub7c9 \u2192 \ubd88\ub7c9 \uc740 \uc804\uccb4 \ubcf4\uae30\uc5d0\uc11c \uc624\ub978\ucabd \uce78 \ubaa9\ub85d\uc73c\ub85c
-        if (k === 'detect') add(e, [3, d], [4, s]);
-        else { var c = colOf(s, k, 'src', focus); add(e, [c, s], [3, d]); if (c === 2) mechConcepts[s] = 1; }
-      } else if (inDef[s] && (k === 'impact' || (k === 'cause' && isDef(d)))) {
-        if (!focus && isDef(d)) return;
-        add(e, [3, s], [5, d]);
-      }
-    });
-    // \ub450 \ubc88\uc9f8 \uace0\ub9ac: \ud30c\ub77c\ubbf8\ud130 \u00b7 \uc18c\uc7ac \u2192 \uc6d0\ub9ac (\uba54\ucee4\ub2c8\uc998 \uce78\uc5d0 \uc62c\ub77c\uc628 \uac83\ub9cc)
-    K.edges.forEach(function (e) {
-      if (FL.weak && weak(e)) return;
-      var s = e[0], k = e[1], d = e[2];
-      if (!mechConcepts[d] || !K.items[s] || isDef(s) || k === 'detect' || k === 'assoc' || k === 'analog') return;
-      var c = colOf(s, k, 'src', focus);
-      if (c === 2) add(e, [2, s], [2, d]); else add(e, [1, s], [2, d]);
-    });
-    return { E: E, nodes: nodes };
-  }
-  function flowRoute(arg) {
-    if (!K) { $('flCols').innerHTML = '<p class="small">\uc9c0\uc2dd \ub370\uc774\ud130\uac00 \uc5c6\uc2b5\ub2c8\ub2e4 (\ube4c\ub4dc\uac00 \ub123\uc74c).</p>'; return; }
-    var d = arg && K.items[arg] && isDef(arg) ? arg : '';
-    if (FL.def !== d) { FL.def = d; FL.sel = d ? '3:' + d : ''; }
-    $('flDef').value = d;
-    drawFlow();
-  }
-  var G = null, LAST = null;
-  function drawFlow() {
-    G = graph(FL.def);
-    var byCol = [[], [], [], [], [], []];
-    Object.keys(G.nodes).forEach(function (k) { byCol[G.nodes[k].col].push(G.nodes[k]); });
-    // \uc21c\uc11c: \ubd88\ub7c9 \uce78\uc740 \uc9c0\uc2dd \uc21c\uc11c, \ub098\uba38\uc9c0\ub294 \uc774\uc5b4\uc9c4 \ubd88\ub7c9 \uc704\uce58\uc758 \ud3c9\uade0 (\uc120\uc774 \ub35c \uc5c9\ud0a4\uac8c)
-    var defPos = {};
-    K.defects.forEach(function (d, i) { defPos['3:' + d] = i; });
-    var nb = {};
-    G.E.forEach(function (x) { (nb[x.a] = nb[x.a] || []).push(x.b); (nb[x.b] = nb[x.b] || []).push(x.a); });
-    function bary(n) {
-      var ps = (nb[n.key] || []).map(function (k) { return defPos[k]; }).filter(function (v) { return v != null; });
-      if (!ps.length) (nb[n.key] || []).forEach(function (k) { (nb[k] || []).forEach(function (k2) { if (defPos[k2] != null) ps.push(defPos[k2]); }); });
-      return ps.length ? ps.reduce(function (a, b) { return a + b; }, 0) / ps.length : 99;
-    }
-    var html = '';
-    for (var c = 1; c <= 5; c++) {
-      var list = byCol[c], groups = {}, order = [];
-      list.forEach(function (n) { n.g = grpOf(n.id, c); n.b = c === 3 ? (defPos[n.key] || 0) : bary(n); if (!groups[n.g]) { groups[n.g] = []; order.push(n.g); } groups[n.g].push(n); });
-      var gOrder = Object.keys(TYPE_GRP);
-      order.sort(function (a, b) {
-        var ia = gOrder.indexOf(a), ib = gOrder.indexOf(b);
-        if (c === 3) { var ma = Math.min.apply(null, groups[a].map(function (n) { return n.b; })), mb = Math.min.apply(null, groups[b].map(function (n) { return n.b; })); return ma - mb; }
-        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-      });
-      html += '<div class="fl-col" data-col="' + c + '"><h3>' + COLS[c - 1][0] + '</h3><div class="sub">' + COLS[c - 1][1] + '</div>';
-      order.forEach(function (g) {
-        var ns = groups[g].sort(function (a, b) { return a.b - b.b; });
-        html += '<div class="fl-grp">' + esc(TYPE_GRP[g] || g) + ' \u00b7 ' + ns.length + '</div>';
-        ns.forEach(function (n) {
-          var x = item(n.id);
-          html += '<button type="button" class="nd c' + c + '" data-key="' + esc(n.key) + '" title="' + esc((x.en || '') + (x.def ? ' \u2014 ' + x.def : '')) + '"><i></i><span>' + esc(x.ko) + '</span>' +
-            (c === 3 && K.hyps && K.hyps[n.id] ? '<span class="h" title="\uacbd\uc7c1 \uac00\uc124 \uc788\uc74c">H</span>' : '') + '</button>';
-        });
-      });
-      if (!list.length) html += '<p class="small">\uc5c6\uc74c</p>';
-      html += '</div>';
-    }
-    $('flCols').innerHTML = html;
-    $('flCount').textContent = '\uc6a9\uc5b4 ' + Object.keys(G.nodes).length + '\uac1c \u00b7 \uad00\uacc4 ' + G.E.length + '\uac1c \u00b7 \uc6a9\uc5b4\ub97c \ub204\ub974\uba74 \uacbd\ub85c\ub97c \ucd94\uc801\ud569\ub2c8\ub2e4';
-    Array.prototype.forEach.call($('flFam').querySelectorAll('.chip'), function (b) { b.classList.toggle('on', b.getAttribute('data-fam') === FL.fam); });
-    $('flFam').classList.toggle('hide', !!FL.def);
-    Array.prototype.forEach.call($('flDir').children, function (b) { b.classList.toggle('on', b.getAttribute('data-dir') === FL.dir); });
-    $('flWeak').checked = FL.weak;
-    if (FL.sel && !G.nodes[FL.sel]) FL.sel = '';
-    lines();
-    trace();
-    panel();
-  }
-  function lines() {
-    var wrap = $('flWrap'), svg = $('flSvg'), r0 = wrap.getBoundingClientRect(), sl = wrap.scrollLeft;
-    var cols = $('flCols');
-    svg.setAttribute('width', cols.scrollWidth); svg.setAttribute('height', cols.scrollHeight);
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var pos = {};
-    Array.prototype.forEach.call(cols.querySelectorAll('.nd'), function (b) {
-      var r = b.getBoundingClientRect();
-      pos[b.getAttribute('data-key')] = { l: r.left - r0.left + sl, r: r.right - r0.left + sl, y: r.top - r0.top + r.height / 2 };
-    });
-    LAST = [];
-    G.E.forEach(function (x, i) {
-      var a = pos[x.a], b = pos[x.b]; if (!a || !b) return;
-      var d;
-      if (G.nodes[x.a].col === G.nodes[x.b].col) { var o = 30; d = 'M' + a.r + ' ' + a.y + ' C' + (a.r + o) + ' ' + a.y + ' ' + (b.r + o) + ' ' + b.y + ' ' + b.r + ' ' + b.y; }
-      else { var mx = (a.r + b.l) / 2; d = 'M' + a.r + ' ' + a.y + ' C' + mx + ' ' + a.y + ' ' + mx + ' ' + b.y + ' ' + b.l + ' ' + b.y; }
-      var p = mk('path', { d: d, 'class': 'k-' + x.kind + (x.weak ? ' weak' : ''), 'data-i': i }, svg);
-      mk('title', {}, p, item(x.e[0]).ko + ' \u2192 ' + item(x.e[2]).ko + ' : ' + (x.e[3] || ''));
-      LAST.push(p);
-    });
-  }
-  // \uace0\ub978 \uc6a9\uc5b4\uc5d0\uc11c \ubc29\ud5a5\ub300\ub85c \ub530\ub77c\uac04 \uc6a9\uc5b4 \u00b7 \uad00\uacc4
-  function reach(key) {
-    var on = {}, onE = {};
-    if (!key) return { on: on, onE: onE };
-    on[key] = 1;
-    function walk(dir) {
-      var q = [key], seen = {}; seen[key] = 1;
-      while (q.length) {
-        var k = q.shift();
-        G.E.forEach(function (x, i) {
-          var from = dir === 'up' ? x.b : x.a, to = dir === 'up' ? x.a : x.b;
-          if (from !== k) return;
-          onE[i] = 1; on[to] = 1;
-          if (!seen[to]) { seen[to] = 1; q.push(to); }
-        });
-      }
-    }
-    if (FL.dir !== 'down') walk('up');
-    if (FL.dir !== 'up') walk('down');
-    return { on: on, onE: onE };
-  }
-  function trace() {
-    var r = reach(FL.sel), any = !!FL.sel, q = FL.q;
-    Array.prototype.forEach.call($('flCols').querySelectorAll('.nd'), function (b) {
-      var k = b.getAttribute('data-key'), x = item(k.split(':').slice(1).join(':'));
-      b.classList.toggle('sel', k === FL.sel);
-      b.classList.toggle('dim', any && !r.on[k]);
-      b.classList.toggle('hit', !!q && ((x.ko || '') + ' ' + (x.en || '')).toLowerCase().indexOf(q) >= 0);
-    });
-    (LAST || []).forEach(function (p) {
-      var i = +p.getAttribute('data-i');
-      p.classList.toggle('on', any && !!r.onE[i]);
-      p.classList.toggle('off', any && !r.onE[i]);
-    });
-  }
-  function relList(key) {
-    var ins = [], outs = [];
-    G.E.forEach(function (x) {
-      if (x.b === key) ins.push(x); if (x.a === key) outs.push(x);
-    });
-    function li(x, other) {
-      var o = item(G.nodes[other].id);
-      return '<li class="rl"><a href="#" data-goto="' + esc(other) + '">' + esc(o.ko) + '</a> <em>' + esc(KIND_KO[x.kind] || x.kind) + (x.weak ? ' \u00b7 \uc57d\ud568' : '') + '</em><br>' + esc(x.e[3] || '') + '</li>';
-    }
-    return { ins: ins.map(function (x) { return li(x, x.a); }), outs: outs.map(function (x) { return li(x, x.b); }) };
-  }
-  function hubLink(id) { return HUB + '#/smt/' + (isDef(id) ? 'defect/d/' : 'atlas/i/') + encodeURIComponent(id); }
-  function list(v) { return '<ul>' + (Array.isArray(v) ? v : [v]).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'; }
-  function panel() {
-    var p = $('flPanel');
-    if (!FL.sel) {
-      p.innerHTML = '<h2>' + (FL.def ? esc(item(FL.def).ko) : '\ubd88\ub7c9\uc744 \uace0\ub974\uac70\ub098 \uc6a9\uc5b4\ub97c \ub204\ub974\uc138\uc694') + '</h2>' +
-        '<p class="small">\ubd88\ub7c9 \ud558\ub098\ub97c \uace0\ub974\uba74 \uadf8 \ubd88\ub7c9\uc5d0 \ub2ff\ub294 \uc6d0\uc778 \u00b7 \uba54\ucee4\ub2c8\uc998 \u00b7 \uac80\ucd9c \u00b7 \uc601\ud5a5\ub9cc \ub0a8\uae41\ub2c8\ub2e4. \uc6a9\uc5b4\ub97c \ub204\ub974\uba74 ' +
-        '\ucd94\uc801 \ubc29\ud5a5(\uc6d0\uc778 \ucabd = \uac70\uafb8\ub85c)\ub300\ub85c \uc774\uc5b4\uc9c4 \uacbd\ub85c\uac00 \uc9c4\ud574\uc9d1\ub2c8\ub2e4.</p>' +
-        '<div class="sec"><b>\ubd88\ub7c9 ' + K.defects.length + '\uc885</b>' + K.defects.map(function (d) { return '<a class="tag" href="#flow/' + esc(d) + '">' + esc(item(d).ko) + '</a>'; }).join(' ') + '</div>';
-      return;
-    }
-    var n = G.nodes[FL.sel], x = item(n.id), rl = relList(FL.sel);
-    var h = '<h2>' + esc(x.ko) + '</h2><div class="en">' + esc(x.en || '') + '</div>';
-    if (x.def) h += '<div class="sec"><p>' + esc(x.def) + '</p></div>';
-    if (isDef(n.id)) {
-      if (x.found) h += '<div class="sec"><b>\ubc1c\uacac \uacf5\uc815</b><p>' + esc(x.found) + '</p></div>';
-      if (x.causeProc) h += '<div class="sec"><b>\uc6d0\uc778 \uacf5\uc815</b><p>' + esc(x.causeProc) + '</p></div>';
-      var hy = K.hyps && K.hyps[n.id];
-      if (hy) {
-        h += '<div class="sec"><b>\uacbd\uc7c1 \uac00\uc124 (' + esc(hy.ctx || '') + ')</b><p class="small">' + esc(hy.q || '') + '</p>';
-        (hy.list || []).forEach(function (H) { h += '<div class="hyp"><b>' + esc(H.id) + '</b> ' + esc(H.t) + (H.sig ? '<br><span class="small">\uc2e0\ud638: ' + esc(H.sig) + '</span>' : '') + '</div>'; });
-        h += '</div>';
-      }
-      if (x.fix) h += '<div class="sec"><b>\ub300\ucc45</b>' + list(x.fix) + '</div>';
-      if (x.raise) h += '<div class="sec"><b>\uba3c\uc800 \uadf8\ub824 \ubcfc \uac83</b><p>' + esc(x.raise) + '</p></div>';
-      if (FL.def !== n.id) h += '<p><a class="btn" href="#flow/' + esc(n.id) + '">\uc774 \ubd88\ub7c9\ub9cc \ubcf4\uae30</a></p>';
-    } else if (x.key) h += '<div class="sec"><b>\ud575\uc2ec</b>' + list(x.key) + '</div>';
-    if (rl.ins.length) h += '<div class="sec"><b>\ub4e4\uc5b4\uc624\ub294 \uad00\uacc4 ' + rl.ins.length + ' (\uc6d0\uc778 \ucabd)</b><ul>' + rl.ins.join('') + '</ul></div>';
-    if (rl.outs.length) h += '<div class="sec"><b>\ub098\uac00\ub294 \uad00\uacc4 ' + rl.outs.length + ' (\uc601\ud5a5 \ucabd)</b><ul>' + rl.outs.join('') + '</ul></div>';
-    h += '<p><a class="lk" href="' + esc(hubLink(n.id)) + '">\uacf5\uc815 \uc9c0\uc2dd\uc5d0\uc11c \uc790\uc138\ud788 \u203a</a>' + (FL.def ? ' \u00b7 <a class="lk" href="#flow">\uc804\uccb4 \ud750\ub984\ub3c4</a>' : '') + '</p>';
-    p.innerHTML = h;
-  }
-  function bindFlow() {
-    if (!K) return;
-    $('flDef').innerHTML = '<option value="">\uc804\uccb4 \ubd88\ub7c9 ' + K.defects.length + '\uc885</option>' + K.defects.map(function (d) { return '<option value="' + esc(d) + '">' + esc(item(d).ko) + '</option>'; }).join('');
-    var fams = [];
-    K.defects.forEach(function (d) { var f = item(d).fam; if (f && fams.indexOf(f) < 0) fams.push(f); });
-    $('flFam').innerHTML = '<span class="lb">\uac00\uc871</span><button type="button" class="chip" data-fam="">\uc804\uccb4</button>' + fams.map(function (f) { return '<button type="button" class="chip" data-fam="' + esc(f) + '">' + esc(K.fams[f] || f) + '</button>'; }).join('');
-    $('flDef').addEventListener('change', function () { location.hash = this.value ? 'flow/' + this.value : 'flow'; });
-    $('flFam').addEventListener('click', function (e) { var b = e.target.closest('[data-fam]'); if (!b) return; FL.fam = b.getAttribute('data-fam'); FL.sel = ''; drawFlow(); });
-    $('flDir').addEventListener('click', function (e) { var b = e.target.closest('[data-dir]'); if (!b) return; FL.dir = SET.flDir = b.getAttribute('data-dir'); save(); drawFlow(); });
-    $('flWeak').addEventListener('change', function () { FL.weak = SET.flWeak = this.checked; save(); drawFlow(); });
-    $('flQ').addEventListener('input', function () {
-      FL.q = this.value.trim().toLowerCase(); trace();
-    });
-    $('flQ').addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter') return;
-      var hit = $('flCols').querySelector('.nd.hit'); if (hit) { FL.sel = hit.getAttribute('data-key'); trace(); panel(); hit.scrollIntoView({ block: 'center', inline: 'center' }); }
-    });
-    $('flCols').addEventListener('click', function (e) {
-      var b = e.target.closest('.nd'); if (!b) return;
-      var k = b.getAttribute('data-key');
-      FL.sel = FL.sel === k ? '' : k; trace(); panel();
-    });
-    $('flPanel').addEventListener('click', function (e) {
-      var a = e.target.closest('[data-goto]'); if (!a) return;
-      e.preventDefault(); FL.sel = a.getAttribute('data-goto'); trace(); panel();
-      var b = $('flCols').querySelector('.nd[data-key="' + FL.sel.replace(/"/g, '') + '"]'); if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-    var rt = 0;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (tab === 'flow' && G) { lines(); trace(); } }, 120); });
-  }
-
-  // =====================================================================
-  // 2. Tombstone \uc704\ud5d8 \uacc4\uc0b0 (\ub2e8\uc21c \ud1a0\ud06c \ubaa8\ub378)
+  // 1. Tombstone \uc704\ud5d8 \uacc4\uc0b0 (\ub2e8\uc21c \ud1a0\ud06c \ubaa8\ub378)
   // =====================================================================
   // \ubd80\ud488 \uce58\uc218 (metric, mm): L \uae38\uc774 \u00b7 W \ud3ed \u00b7 H \ub192\uc774 \u00b7 Lt \ub2e8\uc790 \uae38\uc774 \u00b7 E0 \uae30\ubcf8 Pad \ubc14\uae65 \uc5f0\uc7a5 (\uac00\uc0c1 \uae30\ubcf8\uac12)
   var SIZES = [
@@ -2816,7 +1745,7 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
   }
 
   // =====================================================================
-  // 3. Area Ratio \u00b7 Stencil \ud310\uc815
+  // 2. Area Ratio \u00b7 Stencil \ud310\uc815
   // =====================================================================
   // Area Ratio = \ubc14\ub2e5 \uba74\uc801 \u00f7 \ubcbd \uba74\uc801 = L\u00b7W \u00f7 (2(L+W)\u00b7T) (\uc6d0: D \u00f7 4T), Aspect Ratio = W \u00f7 T
   var WALLS = [['laser', 'Laser', 0.66], ['nano', 'Laser + Nano \ucf54\ud305', 0.6], ['ef', 'Electroform', 0.55]];
@@ -2970,7 +1899,7 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
     function fallback(t) { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { /* \ubcf5\uc0ac \ubd88\uac00 */ } ta.remove(); }
   }
 
-  bindFlow(); bindTomb(); bindAr();
+  bindTomb(); bindAr();
   runBatch();
   window.addEventListener('hashchange', applyHash);
   applyHash();
@@ -2978,8 +1907,6 @@ window.PGB_APP = {"path":"SMT \u203a Failure Analysis \u203a \uc9c4\ub2e8 \ub3c4
   // \ud14c\uc2a4\ud2b8\u00b7\uc9c4\ub2e8\uc6a9 \ucc3d\uad6c
   window.__smtDiag = {
     tab: function () { return tab; },
-    flow: function () { return { def: FL.def, sel: FL.sel, nodes: G ? Object.keys(G.nodes).length : 0, edges: G ? G.E.length : 0, cols: G ? [1, 2, 3, 4, 5].map(function (c) { return Object.keys(G.nodes).filter(function (k) { return G.nodes[k].col === c; }).length; }) : [] }; },
-    lit: function () { return Array.prototype.map.call($('flCols').querySelectorAll('.nd:not(.dim)'), function (b) { return b.getAttribute('data-key'); }); },
     tomb: function (v) { var r = tombModel(Object.assign({}, TOMB0, v || {})); return { R: r.R, dt: r.dt, lvR: r.lvR, lvT: r.lvT, lv: r.lv }; },
     ar: function (v) { var r = arModel(Object.assign({}, AR0, v || {})); return { ar: r.ar, asp: r.asp, nP: r.nP, te: r.te, tMax: r.tMax, lv: r.lv, lvA: r.lvA }; },
     batch: function () { return BROWS.map(function (b) { return [b[0], +b[5].ar.toFixed(3), LV_AR[b[5].lv]]; }); }

@@ -336,11 +336,11 @@ textarea.batch { width: 100%; min-height: 96px; font: 12px/1.5 ui-monospace, Con
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 139273, c: 1024, h: '39a85c958a82e9c6d64f781643b260a80a7be01dab0c3d3af686aac767446e75ac3cfcdceb0b87094a2dbb13fe734e0da7a890ed33149257eb56750e5a6c70eaf462621a8c37d1de6d1467bc7f938dbbde2dfb3f16f3496b64b805647703e321a9f885d85fee31c24dac909accf067234efdcf53d7d2ef0e2316748638b39f9d' +
+  var shown = false, EXP = { n: 139453, c: 1024, h: '9fe3f7618a82e9c6d64f781643b260a80a7be01dab0c3d3af686aac767446e75ac3cfcdceb0b87094a2dbb13fe734e0da7a890ed33149257eb56750e5a6c70eaf462621a8c37d1de6d1467bc7f938dbbde2dfb3f16f3496b64b805647703e321a9f885d85fee31c24dac909accf067234efdcf53d7d2ef0e2316748638b39f9d' +
     '92e774dd09343e8f27e27768c736c45908f26b1019447cc4520cca207df9c1a3354f8b46d87da517bb1ee434736f1a9027a787a0b4cf3dd556f837f10f42f94ba75bd1a459e3e7b721fcf1125fc5c894114b1ae0697126657fc4c641b5b10ff513cdcc6e981947ce44c144ff3cfdf08e08e17f4e8deda7975469f59f5443c660' +
-    '7a3e71a8dad6fd884450a866efcb919b7bfd5b9196aea805ec0a9d04d50b19d690b6e1c212505a84506725064747288e1b6a91629a220615557ce4f416e7b71861800035b376f78adde3aaa91358bdf760032fc71024bf27a18ed151a0b8ff09866fc842ea9935eaa570bae3e70ef8e76b3e26d4cc0328cfc937f9f238025f82' +
-    'b05bff6e9c62d1f4ec9176fc2c77d14d614c9facc0907958acba83a25cce63268c3e10f5650b32f3a8070bd1dba9dee534beb595631f4c1e5f0dd29839bc0a4ab7dd9bf47f58e53737cd46c746a281ab5b765237f4b8b61758cb62773dc184914ec0fc8e067e3ba3ed73ae4ba7594a38610ecbe34c0f876585d071abd0b391f7' +
-    'f5d529db9d839e908dd971ede157df5091c128cff477de0d239be024104b989a3a3bc7a8' };
+    '7a3e71a8dad6fd884450a866efcb919b7bfd5b9196aea805ec0a9d04d50b19d690b6e1c212505a84506725064747288e1b6a91629a220615557ce4f416e7b71861800035b376f78adde3aaa91358bdf760032fc71024bf27a18ed151a0b8ff09f092c9bcd42823968dbe3b5e081a208534f317647761b2676cdbe091f32b4061' +
+    '7bc1b12ca5fd235bd288dc6bace691153c4cb7b225261317df8d81242ae70b6e57403f374b61773b56b6aed79f0b5a1f09c3c9a060f4b7501d846ec1302d28b40053132cb1c6c98ef8eab8f3bb92385979e6e0525c3b03e72ff8fc41c485020cd649363a63ab4c97338b432542d6fb4465c5301f918aa238cbbfb0a1af12dceb' +
+    'e82e428ba3b7413888440ae0c049b6ba2c9bdffc64ab8c089bd3797f7276bc2561106121' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -452,7 +452,7 @@ textarea.batch { width: 100%; min-height: 96px; font: 12px/1.5 ui-monospace, Con
 
 
 <script data-main>
-window.PGB_APP = {"path":"SAW \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Wafer Saw Calculator","leaf":"Wafer Saw Calculator","ver":"0.1","back":"#/saw/newcheck","keys":[],"hub":"../../index.html","gb":"2.8.0","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line"
+window.PGB_APP = {"path":"SAW \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Wafer Saw Calculator","leaf":"Wafer Saw Calculator","ver":"0.1","back":"#/saw/newcheck","keys":[],"hub":"../../index.html","gb":"2.9.1","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line"
 :"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220"
 ,"accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink"
 :"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000"
@@ -1472,7 +1472,8 @@ window.PGB_APP = {"path":"SAW \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Wafe
     var id = b.getAttribute('data-ppt'), el = document.getElementById(id); if (!el) return;
     var card = b.closest('.card'), cap = card && card.querySelector('.cap span');
     var head = (document.title || '').split(' - ')[0].trim(), t = cap ? cap.textContent.trim() : '';
-    var title = head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
+    var pb = document.querySelector('button[data-png="' + id + '"][data-title]'); // \uc81c\ubaa9\uc744 \ub530\ub85c \uc801\uc740 \uadf8\ub9bc
+    var title = pb ? pb.getAttribute('data-title') : head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
     if (window.CK && window.CK.ppt) { window.CK.ppt(el, name, title); return; }
     if (/canvas/i.test(el.tagName)) { el.toBlob(function (bl) { window.PGB_PPT.fromPng(bl, { title: title, name: name, w: el.width, h: el.height }); }); return; }
     var root = document.documentElement, th = root.getAttribute('data-theme');

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2.8.0",
+  "version": "2.9.1",
   "updated": "2026-12-09",
   "processes": [
     {
@@ -140,25 +140,25 @@
     {
       "code": "MK",
       "name": "Marking",
-      "order": 11,
+      "order": 10,
       "status": "active"
     },
     {
       "code": "SBA",
       "name": "Solder Ball Attach",
-      "order": 12,
+      "order": 11,
       "status": "active"
     },
     {
       "code": "SS",
       "name": "Saw Sorter",
-      "order": 13,
+      "order": 12,
       "status": "active"
     },
     {
       "code": "SHD",
       "name": "EMI Shield",
-      "order": 10,
+      "order": 13,
       "status": "active",
       "only": [
         "concept",
@@ -542,6 +542,13 @@
       "status": "active",
       "label": "Area Ratio · Stencil 판정",
       "desc": "Aperture · 두께 · 분말로 Area Ratio · Aspect · 전사율, 여러 줄 한 번에"
+    },
+    {
+      "process": "MK",
+      "menu": "newcheck",
+      "kind": "check",
+      "status": "active",
+      "desc": "신제품 때 볼 항목 · LSL · Target · USL (data/config/newcheck_mk.csv)"
     },
     {
       "process": "SS",

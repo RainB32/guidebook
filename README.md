@@ -7,7 +7,7 @@
 | 폴더 | 앱 | 버전 |
 | --- | --- | --- |
 | `Main/` | 첫 화면 | v1.3.0 |
-| `GuideBook/` | Process Guide Book | v2.8.0 |
-| `LineTour/` | Line Tour | v0.6.0 |
-| `ToolKit/` | Tool Kit | v1.27.0 |
+| `GuideBook/` | Process Guide Book | v2.9.1 |
+| `LineTour/` | Line Tour | v0.8.0 |
+| `ToolKit/` | Tool Kit | v1.28.0 |
 | `Settings/` | 네 앱 공용 설정 | |

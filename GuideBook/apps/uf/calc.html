@@ -341,11 +341,11 @@ textarea.batch { width: 100%; min-height: 96px; font: 12px/1.5 ui-monospace, Con
 </style>
 <script>
 (function () {
-  var shown = false, EXP = { n: 153356, c: 1024, h: 'e61dc2a14a0c2c873c3db129d44b4d3144f1b19ab86da93b5e3c414f8e526c66f7bc307f3b29226b5f663eec008db54905168c2304d96d2d0f5e79d32e0d1dbec2f9d89abab43fd0831d0beaea11b1b7263f50d6897bc96942c9d0970c11b0f57ed2557035419a417a9e131a9ea7b8cc22463ffa898e235fabb360b976e2f567' +
+  var shown = false, EXP = { n: 153536, c: 1024, h: 'a2cad3ad4a0c2c873c3db129d44b4d3144f1b19ab86da93b5e3c414f8e526c66f7bc307f3b29226b5f663eec008db54905168c2304d96d2d0f5e79d32e0d1dbec2f9d89abab43fd0831d0beaea11b1b7263f50d6897bc96942c9d0970c11b0f57ed2557035419a417a9e131a9ea7b8cc22463ffa898e235fabb360b976e2f567' +
     'a85bb32144625ad644309e875f3a71310555cc00a7855b004db7365eb505416e10ff90242eaf04432f8f86191b01b01a0f0be60bedc7adc771cca53e6a300595f1b6a8817939b995ae8d97ef9f57c47b6682fdd029ab36bcc7b05851fd1e37aaec3b015b899c162ca739c780e668812c10786c9c79802c5bbd59598e3f007f35' +
-    '996e067a7080297ceeada31dbc30e895254e3d0d3a554323245c6c5853d4706b148bcb57c63e8453a4e00254ffce9a38f95b9ea2e7301796525b3758fbdca9289ef5a6c5db6c7d85b0783a8491447ca2e06d4cea51e59956ce5e0d7b771e8b27b22be024089e88f3824cfabf86f6ca0368613cfd89994ca2990f11bd18896950' +
-    '516e63a3e3715b7921df95f3d39452bd027c35905011db2323595812d338d0e20a5e28bed5f6005677e6000f56dfdca1e71a1912f5c072f499d0cfe065521721a7248188edf93e8cac93e1678e48ff55e17edad7dec7153529f0fa6e22d0c5fc369e48f8e88cdaa45247d54858277c8c415c920f6275db76f8e40a418fb5cc38' +
-    'da6f328d36232c9b6ae875dda9d9447e264efab51c210d9fd10b2f56a39641ce1ea636c2b8508dba16cbe6f7b13407aa7ccba99077162763ff1f12c998fa4b82ce61cbfb0c4295b144e9da5949938153f9fc520b7d760bd9' };
+    '996e067a7080297ceeada31dbc30e895254e3d0d3a554323245c6c5853d4706b148bcb57c63e8453a4e00254ffce9a38f95b9ea2e7301796525b3758fbdca9289ef5a6c5db6c7d85b0783a8491447ca2e06d4cea51e59956ce5e0d7b771e8b278b3b3293b401c8b23828542c4238666e8f9c5cbdb91034d0583b13e88553e716' +
+    'a0a438f7e9c4fe301f9e36c0d4eed04edb7a54e9b052e5599dea5fe01144bdcbc43d1b92d93608c575b261abd0e8d345f5aa2840e62f1d5b9c9e47d66cb18b6b46f7515d016c50e130cfbfc96ec4ecd4e7b950630070419d6c3d4414e311c9b28fcdd9a9476a02ea64516c50cb334f0918f86e420ee202fbbf5eecb1dd8dfddc' +
+    '89ee6b319e7072e7ba04431fdd61387d5f28ab39f185d12f4b373f6ca4aaf31c6f082915aa895e9110b5b2dbc745781dc9f31dc4aa0c88e8cf54d0b7528362d657091c729ca0a32b03f24f4e77fa419ee597e63a180ac34d' };
   function show(title, detail, extra) {
     if (shown) return; shown = true;
     var box = document.getElementById('bootMsg');
@@ -469,7 +469,7 @@ textarea.batch { width: 100%; min-height: 96px; font: 12px/1.5 ui-monospace, Con
 
 
 <script data-main>
-window.PGB_APP = {"path":"UF \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Underfill Calculator","leaf":"Underfill Calculator","ver":"0.1","back":"#/uf/newcheck","keys":[],"hub":"../../index.html","gb":"2.8.0","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line"
+window.PGB_APP = {"path":"UF \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Underfill Calculator","leaf":"Underfill Calculator","ver":"0.1","back":"#/uf/newcheck","keys":[],"hub":"../../index.html","gb":"2.9.1","themes":{"light":{"bg":"#f6f7f9","card":"#ffffff","ink":"#1d232b","muted":"#56606c","line"
 :"#d9dee5","accent":"#2457a6","accent-ink":"#ffffff","accent-bg":"#e8effa","off":"#eceff3","offink":"#6b7480","err":"#b3261e","ok":"#1e7b3a","top":"#ffffff","topink":"#1d232b"},"dark":{"bg":"#14181d","card":"#1c2128","ink":"#e6e9ee","muted":"#a3adb9","line":"#2c333c","accent":"#7fa8e8","accent-ink":"#0b1220"
 ,"accent-bg":"#223147","off":"#232931","offink":"#8a939e","err":"#f2b8b5","ok":"#7fd39a","top":"#1c2128","topink":"#e6e9ee"},"corp":{"bg":"#eef2fa","card":"#ffffff","ink":"#14213d","muted":"#4a5670","line":"#c9d3ea","accent":"#1f3c88","accent-ink":"#ffffff","accent-bg":"#dde5f6","off":"#e6ebf5","offink"
 :"#6a7489","err":"#b3261e","ok":"#1e7b3a","top":"#1f3c88","topink":"#ffffff"},"mono-hi":{"bg":"#ffffff","card":"#ffffff","ink":"#000000","muted":"#303030","line":"#000000","accent":"#000000","accent-ink":"#ffffff","accent-bg":"#e0e0e0","off":"#f0f0f0","offink":"#555555","err":"#000000","ok":"#000000"
@@ -1489,7 +1489,8 @@ window.PGB_APP = {"path":"UF \u203a \uc2e0\uc81c\ud488 \uc810\uac80 \u203a Under
     var id = b.getAttribute('data-ppt'), el = document.getElementById(id); if (!el) return;
     var card = b.closest('.card'), cap = card && card.querySelector('.cap span');
     var head = (document.title || '').split(' - ')[0].trim(), t = cap ? cap.textContent.trim() : '';
-    var title = head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
+    var pb = document.querySelector('button[data-png="' + id + '"][data-title]'); // \uc81c\ubaa9\uc744 \ub530\ub85c \uc801\uc740 \uadf8\ub9bc
+    var title = pb ? pb.getAttribute('data-title') : head + (t ? ' \u00b7 ' + t : ''), pc = (((window.PGB_APP || {}).path || '').split(' ')[0]) || 'PGB', name = pc + '_' + id;
     if (window.CK && window.CK.ppt) { window.CK.ppt(el, name, title); return; }
     if (/canvas/i.test(el.tagName)) { el.toBlob(function (bl) { window.PGB_PPT.fromPng(bl, { title: title, name: name, w: el.width, h: el.height }); }); return; }
     var root = document.documentElement, th = root.getAttribute('data-theme');
